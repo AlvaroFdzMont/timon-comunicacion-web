@@ -1895,14 +1895,51 @@ html:has(.pop[open]) { overflow: hidden; }
 
   /* Ligado al scroll (navegadores que lo admiten; en el resto no pasa nada) */
   @supports (animation-timeline: view()) {
-    /* Los bloques oscuros se abren hasta ocupar todo el ancho según entran */
-    .anima main > .sec.dark { animation: a-hoja linear backwards; animation-timeline: view(); animation-range: entry 0% entry 62vh; }
-    /* La foto de Algeciras se desliza dentro de su tarjeta */
-    .anima .fact--pic img { scale: 1.14; animation: a-foto linear both; animation-timeline: view(); animation-range: cover; }
-    /* Portada de escritorio (una sola pantalla): el fondo se queda atrás y el texto se adelanta */
+    /* Solo desde 1000 px: en móvil recortar un bloque entero o escalar una foto en cada fotograma de scroll se nota */
     @media (min-width: 1000px) {
+      /* Los bloques oscuros se abren hasta ocupar todo el ancho según entran */
+      .anima main > .sec.dark { animation: a-hoja linear backwards; animation-timeline: view(); animation-range: entry 0% entry 62vh; }
+      /* La foto de Algeciras se desliza dentro de su tarjeta */
+      .anima .fact--pic img { scale: 1.14; animation: a-foto linear both; animation-timeline: view(); animation-range: cover; }
+      /* Portada de escritorio (una sola pantalla): el fondo se queda atrás y el texto se adelanta */
       .anima .hero__bg, .anima .hero__vid { animation: a-fondo linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
       .anima .hero__copy { animation: a-texto linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
     }
   }
 }
+
+/* ---------- Móvil fluido (26/12/2026) ----------
+   Por debajo de 1000 px se quita lo que obliga a repintar en cada fotograma de scroll: los paneles de cristal
+   (desenfocar lo que hay detrás de una barra fija o de un panel es lo más caro que hay en un teléfono) pasan a un
+   fondo casi opaco, y lo que gira sin fin se queda quieto. El aspecto apenas cambia. */
+@media (max-width: 999px) {
+  .nav.is-solid .nav__bar, .menu-open .nav__bar, .mbar, .hero__proof, .hbar, .btn--glass, .pq__panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav.is-solid .nav__bar, .menu-open .nav__bar, .mbar { background: rgba(14, 15, 18, .96); }
+  .hero__proof, .hbar { background: rgba(12, 13, 15, .74); }
+  .btn--glass { background: rgba(255, 255, 255, .16); }
+  .pq__panel { background: radial-gradient(90% 60% at 6% 0, rgba(255, 255, 255, .07), transparent 62%), linear-gradient(180deg, rgba(30, 34, 40, .94), rgba(14, 15, 18, .96)); }
+  .fact__wm { animation: none; }
+}
+
+/* ---------- «Por qué elegirnos» en móvil: acordeón (con JavaScript; sin él, todo abierto) ----------
+   Las cuatro razones quedan a la vista de un vistazo y solo la abierta enseña su texto y su tarjeta: el bloque pasa
+   de unas tres pantallas a poco más de una. */
+@media (max-width: 719px) {
+  .pq--acc { overflow-anchor: none; }
+  .pq--acc .pq__item { gap: 0; padding: 0; }
+  .pq--acc .pq__item:last-child { border-bottom: 1px solid var(--dline); }
+  .pq--acc .pq__row { grid-template-columns: minmax(0, 1fr) 24px; align-items: center; padding: 20px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pq--acc .pq__btn { outline: 0; }
+  .pq--acc .pq__btn:focus-visible { border-radius: 6px; box-shadow: 0 0 0 2px var(--blue-l); }
+  .pq--acc .pq__go { display: block; width: 22px; height: 22px; color: var(--light-2); transform: rotate(90deg); transition: transform .35s var(--ease), color .25s; }
+  .pq--acc .pq__item:not(.is-ab) .pq__t { color: rgba(240, 240, 237, .62); }
+  .pq--acc .pq__item.is-ab .pq__go { color: var(--blue-l); transform: rotate(-90deg); }
+  .pq--acc .pq__item:not(.is-ab) :is(.pq__dw, .pq__view) { display: none; }
+  .pq--acc .pq__item.is-ab .pq__dw { padding-top: 8px; }
+  .pq--acc .pq__item.is-ab .pq__view { padding-bottom: 22px; }
+}
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+  .pq--acc.pq--toc .pq__item.is-ab :is(.pq__dw, .pq__view) { animation: acc-abre .45s var(--ease) backwards; }
+  .pq--acc.pq--toc .pq__item.is-ab .pq__view { animation-delay: .06s; }
+}
+@keyframes acc-abre { from { opacity: 0; transform: translateY(-10px); } }

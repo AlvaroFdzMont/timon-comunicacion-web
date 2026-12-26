@@ -72,7 +72,9 @@
   /* Tarjeta «Empresas»: el mismo vídeo, muy de fondo. Se pide al acercarse la tarjeta (reutiliza el archivo que ya
      bajó la portada), empieza por otro punto y solo corre mientras se ve. Sin vídeo queda la foto. */
   var fvid = $('.fact__vid');
-  if (fvid && !reduce && !ahorro && 'IntersectionObserver' in window) {
+  /* En móvil no se pone: es un segundo vídeo decodificándose a la vez y ahí apenas se aprecia */
+  var pantallaChica = !!(window.matchMedia && window.matchMedia('(max-width: 999px)').matches);
+  if (fvid && !reduce && !ahorro && !pantallaChica && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) { fvid.pause(); return; }
       if (!fvid.src) {
@@ -124,9 +126,11 @@
   }
   var io = null;
   if ('IntersectionObserver' in window) {
+    /* El margen de arriba llega hasta el principio de la página: lo que queda por encima de la pantalla también cuenta como
+       visto (saltos con enlaces, recargas a media página) sin tener que medir nada en cada scroll */
     io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { ver(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 });
+    }, { rootMargin: '100000px 0px -7% 0px', threshold: 0.06 });
     rv.forEach(function (el) { io.observe(el); });
     /* Las animaciones sin fin se paran fuera de pantalla */
     var ioOff = new IntersectionObserver(function (es) {
@@ -149,7 +153,20 @@
   }
 
   /* Todo lo que depende del scroll, en un solo fotograma */
-  var form = $('main [data-pf]'), foot = $('.foot'), pend = false, yAntes = window.scrollY, navFuera = false;
+  /* En cada fotograma de scroll NO se mide nada (medir obliga a recalcular toda la página y en móvil se nota): la
+     posición del manifiesto se guarda al cargar y al cambiar de tamaño, y lo que esconde la barra flotante (formulario,
+     chat y pie) lo avisan observadores de intersección */
+  var form = $('main [data-pf]'), megas = $$('[data-mega]'), pend = false, yAntes = window.scrollY, navFuera = false;
+  var mfTop = 0, mfAlto = 0, nAntes = -1, tapa = { form: false, chat: false, pie: false };
+  function medirMf() {
+    if (!palabras.length) return;
+    var r = mf.getBoundingClientRect();
+    mfTop = r.top + window.scrollY; mfAlto = r.height;
+  }
+  function vigilar(el, clave, margen) {
+    if (!el || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) { tapa[clave] = es[es.length - 1].isIntersecting; pedir(); }, { rootMargin: margen }).observe(el);
+  }
   function frame() {
     pend = false;
     var y = window.scrollY, vh = window.innerHeight;
@@ -157,32 +174,43 @@
       nav.classList.toggle('is-solid', y > 24);
       /* La cabecera se esconde al bajar y vuelve al subir: cuenta el sentido desde el último cambio de más de 8 px.
          Arriba del todo, con el menú móvil abierto o con un desplegable abierto, se queda siempre a la vista */
-      if (y < 120 || doc.classList.contains('menu-open') || $('[data-mega].is-open')) { navFuera = false; yAntes = y; }
+      if (y < 120 || doc.classList.contains('menu-open') || megas.some(function (m) { return m.classList.contains('is-open'); })) { navFuera = false; yAntes = y; }
       else if (Math.abs(y - yAntes) > 8) { navFuera = y > yAntes; yAntes = y; }
       nav.classList.toggle('is-off', navFuera);
     }
     if (palabras.length) {
-      var r = mf.getBoundingClientRect();
-      var p = (vh * 0.86 - r.top) / (r.height + vh * 0.3);
+      var p = (vh * 0.86 - (mfTop - y)) / (mfAlto + vh * 0.3);
       var n = Math.round(Math.max(0, Math.min(1, p)) * palabras.length * 1.08);
-      for (var i = 0; i < palabras.length; i++) palabras[i].classList.toggle('on', i < n);
+      if (n !== nAntes) { for (var i = 0; i < palabras.length; i++) palabras[i].classList.toggle('on', i < n); nAntes = n; }
     }
     if (mbar) {
-      var on = y > Math.min(520, vh * 0.7);
-      if (on && form) { var fr = form.getBoundingClientRect(); if (fr.top < vh * 0.8 && fr.bottom > 80) on = false; }
-      /* En móvil tampoco sale mientras el chat de preguntas ocupa la pantalla: taparía su campo de escribir */
-      var cj = on && window.innerWidth < 1000 && $('[data-chat]');
-      if (cj) { var cr = cj.getBoundingClientRect(); if (cr.top < vh * 0.6 && cr.bottom > vh * 0.5) on = false; }
-      /* Como en Dodox: se retira en cuanto asoma el pie, que ya trae su propia llamada */
-      if (on && foot && foot.getBoundingClientRect().top < vh - 90) on = false;
+      /* No sale junto al formulario ni, en móvil, mientras el chat de preguntas ocupa la pantalla (taparía su campo de
+         escribir). Como en Dodox, se retira en cuanto asoma el pie, que ya trae su propia llamada */
+      var on = y > Math.min(520, vh * 0.7) && !tapa.form && !tapa.pie && !(tapa.chat && window.innerWidth < 1000);
       mbar.classList.toggle('is-on', on);
     }
-    /* Red de seguridad: lo que queda por encima de la pantalla se muestra */
-    for (var j = 0; j < rv.length; j++) if (!rv[j].classList.contains('in') && rv[j].getBoundingClientRect().bottom < 0) ver(rv[j]);
   }
   function pedir() { if (!pend) { pend = true; requestAnimationFrame(frame); } }
-  window.addEventListener('scroll', pedir, { passive: true });
-  window.addEventListener('resize', pedir);
+  function alMedir() { medirMf(); nAntes = -1; pedir(); }
+  var chat = $('[data-chat]'), foot = $('.foot'), tQuieta = 0;
+  vigilar(form, 'form', '-80px 0px -20% 0px');
+  vigilar(chat, 'chat', '-50% 0px -40% 0px');
+  vigilar(foot, 'pie', '0px 0px -90px 0px');
+  /* Con la página ya quieta, una medida de verdad: si algún aviso se hubiera perdido, la barra queda como debe */
+  function comprobar() {
+    var vh = window.innerHeight, r;
+    if (form) { r = form.getBoundingClientRect(); tapa.form = r.top < vh * 0.8 && r.bottom > 80; }
+    if (chat) { r = chat.getBoundingClientRect(); tapa.chat = r.top < vh * 0.6 && r.bottom > vh * 0.5; }
+    if (foot) tapa.pie = foot.getBoundingClientRect().top < vh - 90;
+    pedir();
+  }
+  function alScroll() { pedir(); clearTimeout(tQuieta); tQuieta = setTimeout(comprobar, 160); }
+  if (palabras.length && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) alMedir(); }, { rootMargin: '50% 0px' }).observe(mf);
+  window.addEventListener('scroll', alScroll, { passive: true });
+  window.addEventListener('resize', alMedir);
+  window.addEventListener('load', function () { alMedir(); comprobar(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alMedir);
+  medirMf();
   frame();
 
   /* Servicios: la fila activa cambia la pieza de la derecha */
@@ -745,7 +773,8 @@
    Desde 1000 px hay una razón activa: pasar el cursor por una fila, enfocarla o tocarla la activa y cambia la vista
    del escenario. Si nadie toca y el escenario está en pantalla, rota sola: la línea de progreso de la fila activa es
    el reloj (al terminar su animación pasa a la siguiente) y se detiene para siempre en cuanto alguien interviene.
-   Por debajo de 1000 px no hay nada que activar: cada tarjeta hace su entrada cuando llega a la pantalla.
+   Por debajo de 720 px es un acordeón: las cuatro razones a la vista y solo una abierta (se abre al tocarla).
+   Entre 720 y 1000 px no hay nada que activar: cada tarjeta hace su entrada cuando llega a la pantalla.
    Sin JavaScript todo queda a la vista. */
 (function () {
   var pq = document.querySelector('.pq');
@@ -757,6 +786,7 @@
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ancho = window.matchMedia('(min-width: 1000px)');
+  var acorde = window.matchMedia('(max-width: 719px)'), acc = false, abierta = 0;   /* móvil: acordeón, una razón abierta */
   var SALIDA = 700;   /* ms que la vista anterior sigue entera debajo de la nueva (el fundido dura 600) */
   var vivo = false, tocado = false, visto = false, turno = 0, relojes = [];
 
@@ -781,8 +811,24 @@
     });
   }
 
+  /* Acordeón de móvil: se abre la razón i y se cierra la que hubiera. Si la abre un toque, la fila tocada no se mueve
+     de donde está el dedo aunque la de arriba se cierre (se compensa el scroll) */
+  function abrir(i, tocada) {
+    var antes = tocada ? filas[i].getBoundingClientRect().top : 0;
+    abierta = i;
+    items.forEach(function (it, k) {
+      it.classList.toggle('is-ab', k === i);
+      btns[k].setAttribute('aria-expanded', k === i ? 'true' : 'false');
+    });
+    if (!tocada) return;
+    pq.classList.add('pq--toc');
+    var salto = filas[i].getBoundingClientRect().top - antes;
+    if (Math.abs(salto) > 1) window.scrollBy({ top: salto, behavior: 'instant' });
+  }
+
   /* Alguien interviene: se acaba la rotación automática */
   function tocar(i) {
+    if (acc) { if (i !== abierta) abrir(i, true); return; }
     if (!vivo) return;
     tocado = true;
     pq.classList.remove('pq--auto');
@@ -793,11 +839,17 @@
      El cambio de modo se hace sin transiciones (.pq--mov vuelve dos fotogramas después) */
   function modo() {
     vivo = ancho.matches;
+    acc = !vivo && acorde.matches;
     pq.classList.remove('pq--mov');
+    pq.classList.toggle('pq--acc', acc);
     btns.forEach(function (b) {
-      if (vivo) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); }
-      else { b.removeAttribute('role'); b.removeAttribute('tabindex'); b.removeAttribute('aria-current'); }
+      if (vivo || acc) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); }
+      else { b.removeAttribute('role'); b.removeAttribute('tabindex'); }
+      if (!vivo) b.removeAttribute('aria-current');
+      if (!acc) b.removeAttribute('aria-expanded');
     });
+    if (acc) abrir(abierta);
+    else items.forEach(function (it) { it.classList.remove('is-ab'); });
     pq.classList.toggle('pq--en', vivo && vistas[0].classList.contains('is-en'));
     vistas.forEach(function (v, k) {
       if (vivo && k !== turno) retirar(k, true);
@@ -818,11 +870,11 @@
   }
 
   filas.forEach(function (f, i) {
-    f.addEventListener('mouseenter', function () { tocar(i); });
+    f.addEventListener('mouseenter', function () { if (vivo) tocar(i); });
     f.addEventListener('click', function () { tocar(i); });
-    btns[i].addEventListener('focus', function () { tocar(i); });
+    btns[i].addEventListener('focus', function () { if (vivo) tocar(i); });
     btns[i].addEventListener('keydown', function (e) {
-      if (!vivo || (e.key !== 'Enter' && e.key !== ' ')) return;
+      if ((!vivo && !acc) || (e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault();
       tocar(i);
     });
@@ -844,6 +896,8 @@
   modo();
   if (ancho.addEventListener) ancho.addEventListener('change', modo);
   else if (ancho.addListener) ancho.addListener(modo);
+  if (acorde.addEventListener) acorde.addEventListener('change', modo);
+  else if (acorde.addListener) acorde.addListener(modo);
 
   /* Se mira el panel (no el escenario entero): su entrada tiene que verse, no ocurrir bajo el borde de la pantalla */
   if ('IntersectionObserver' in window) {
@@ -1024,4 +1078,62 @@
     if (!(parseInt(el.getAttribute('data-cuenta'), 10) > 0)) return;
     io.observe(el);
   });
+})();
+
+/* Servicios en móvil (una columna, menos de 640 px): acordeón. Los seis títulos a la vista y una sola tarjeta abierta,
+   con su escena, su texto, lo que incluye y el enlace a su página. Tocar un título abre ese servicio (o lo cierra si
+   ya estaba abierto) y la fila tocada no se mueve de donde está el dedo. En pantallas más anchas no hace nada. */
+(function () {
+  var sx = document.querySelector('.sx');
+  if (!sx || !window.matchMedia) return;
+  var cards = Array.prototype.slice.call(sx.querySelectorAll('.sx__c'));
+  var enlaces = cards.map(function (c) { return c.querySelector('.sx__t a'); });
+  if (!cards.length || enlaces.some(function (a) { return !a; })) return;
+  var mq = window.matchMedia('(max-width: 639px)'), acc = false, abierta = 0;
+
+  cards.forEach(function (c, i) {
+    var a = document.createElement('a');
+    a.className = 'link sx__mas';
+    a.href = enlaces[i].getAttribute('href');
+    a.innerHTML = 'Ver el servicio <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg>';
+    c.appendChild(a);
+  });
+
+  function poner(i, tocada) {
+    var ref = tocada && i > -1 ? cards[i] : null, antes = ref ? ref.getBoundingClientRect().top : 0;
+    abierta = i;
+    cards.forEach(function (c, k) {
+      c.classList.toggle('is-ab', k === i);
+      enlaces[k].setAttribute('aria-expanded', k === i ? 'true' : 'false');
+    });
+    if (!tocada) return;
+    sx.classList.add('sx--toc');
+    if (ref) {
+      var salto = ref.getBoundingClientRect().top - antes;
+      if (Math.abs(salto) > 1) window.scrollBy({ top: salto, behavior: 'instant' });
+    }
+  }
+  function modo() {
+    acc = mq.matches;
+    sx.classList.toggle('sx--acc', acc);
+    enlaces.forEach(function (a) {
+      if (acc) a.setAttribute('role', 'button');
+      else { a.removeAttribute('role'); a.removeAttribute('aria-expanded'); }
+    });
+    if (acc) poner(abierta);
+    else cards.forEach(function (c) { c.classList.remove('is-ab'); });
+  }
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function (e) {
+      if (!acc) return;
+      var ya = i === abierta;
+      /* En la tarjeta abierta solo responde la cabecera (título y flecha): el enlace «Ver el servicio» sigue siendo un enlace */
+      if (ya && !e.target.closest('.sx__t, .sx__go')) return;
+      e.preventDefault();
+      poner(ya ? -1 : i, true);
+    });
+  });
+  modo();
+  if (mq.addEventListener) mq.addEventListener('change', modo);
+  else if (mq.addListener) mq.addListener(modo);
 })();

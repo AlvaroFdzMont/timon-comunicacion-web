@@ -123,3 +123,35 @@
 .sx-hover .sx__c.is-viva:not(.is-estatica) .sx__inc li.is-ahora { opacity: 1; transition-delay: 0s; }
 /* El fundido de entrada y de salida es corto: la escena responde al cursor sin hacerse esperar */
 .sx-hover .sx__art { transition-duration: .18s; }
+
+/* ---------- Móvil fluido (26/12/2026) ---------- */
+/* La lista «Qué incluye» no cambia nunca de alto, tampoco en táctil: antes se plegaba a un solo punto al arrancar la
+   escena y, en una columna, cada escena que arrancaba o paraba movía todo lo que había debajo en la página */
+.sx__c.is-viva:not(.is-estatica) .sx__inc { gap: 6px; padding-top: 14px; }
+.sx__c.is-viva:not(.is-estatica) .sx__inc li { grid-area: auto; opacity: .36; transform: none; transition: opacity .45s; }
+.sx__c.is-viva:not(.is-estatica) .sx__inc li.is-hecho { opacity: 1; transform: none; }
+.sx__c.is-viva:not(.is-estatica) .sx__inc li.is-ahora { opacity: 1; transition-delay: 0s; }
+
+/* En una columna (menos de 640 px) y con JavaScript, acordeón: los seis servicios caben en una pantalla y solo el
+   abierto enseña su escena, su texto y lo que incluye (así corre una sola animación a la vez). Lo pone main.js
+   (.sx--acc en la lista, .is-ab en la tarjeta abierta); sin JavaScript quedan las seis tarjetas enteras. */
+.sx__mas { display: none; }
+@media (max-width: 639px) {
+  .sx--acc { overflow-anchor: none; }
+  .sx--acc .sx__c { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-radius: 20px; -webkit-tap-highlight-color: transparent; }
+  .sx--acc .sx__c:not(.is-ab) { cursor: pointer; box-shadow: 0 1px 1px rgba(12, 13, 15, .05), 0 12px 22px -20px rgba(12, 13, 15, .3); }
+  .sx--acc .sx__b { display: contents; }
+  .sx--acc .sx__t { padding: 13px 0 13px 12px; font-size: 19px; }
+  .sx--acc .sx__t a::after { content: none; }
+  .sx--acc .sx__go { margin: 0 12px 0 8px; transform: rotate(90deg); }
+  .sx--acc .sx__c.is-ab .sx__go { transform: rotate(-90deg); color: var(--cta); }
+  .sx--acc :is(.sx__stage, .sx__d, .sx__inc, .sx__mas) { grid-column: 1 / -1; }
+  .sx--acc .sx__stage { order: 1; margin-top: 2px; }
+  .sx--acc .sx__d { order: 2; padding: 16px 12px 0; }
+  .sx--acc .sx__inc { order: 3; margin: 14px 12px 0; padding: 14px 0 2px; }
+  .sx--acc .sx__mas { order: 4; display: inline-flex; justify-self: start; margin: 14px 12px 14px; color: var(--cta); }
+  .sx--acc .sx__c:not(.is-ab) :is(.sx__stage, .sx__d, .sx__inc, .sx__mas) { display: none; }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .sx--acc.sx--toc .sx__c.is-ab :is(.sx__stage, .sx__d, .sx__inc, .sx__mas) { animation: acc-abre .45s var(--ease) backwards; }
+}
