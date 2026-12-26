@@ -338,6 +338,8 @@
       if (!$('button:not(.is-done)', ops)) return;
       menuT.textContent = texto;
       sacar(menu, false, ancla);
+      /* Otra vez al acabar la entrada de los botones, por si el alto ha cambiado mientras bajaba */
+      if (!ancla) setTimeout(function () { if (!menu.hidden) mover(); }, 420 * K);
     }
     function saludar() {
       if (saludado) return;
@@ -361,8 +363,9 @@
           setTimeout(function () {
             if (ocupado) return;
             if (hechas === qs.length) escribir(800, function () { sacar(fin, false, fin); });
-            else ofrecer('¿Algo más? Toca otra pregunta 👇', q);
-          }, 700 * K);
+            /* Las preguntas que quedan salen con la conversación bajada del todo, para que se vean todas */
+            else ofrecer('¿Algo más? Toca otra pregunta 👇');
+          }, 1100 * K);
         });
       }, 650 * K);
     }

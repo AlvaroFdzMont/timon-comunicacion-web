@@ -609,9 +609,11 @@ main > :last-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0
 /* ---------- Pie ---------- */
 /* ---------- Pie: cierre a pantalla completa con vídeo del puerto, lema y onda de voz; debajo, franja de enlaces ---------- */
 /* El vídeo no empieza con un corte: nace fundido desde el color del bloque anterior (claro, u oscuro si la página acaba en bloque oscuro) y se monta un poco sobre su margen inferior */
-.foot { position: relative; margin-top: calc(var(--foot-f) * -.4); background: var(--dark); color: var(--light); --foot-desde: var(--bg); --foot-f: clamp(140px, 17vw, 260px); }
+.foot { position: relative; margin-top: calc(var(--foot-f) * -.4); background: linear-gradient(180deg, transparent calc(var(--foot-f) * .4), var(--dark) calc(var(--foot-f) * .4)); color: var(--light); --foot-desde: var(--bg); --foot-f: clamp(140px, 17vw, 260px); }
 main:has(> :is(.dark, .e404, .ph, .phero):last-child) ~ .foot { --foot-desde: var(--dark); }
-.foot__hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(880px, 96vh); overflow: clip; background: var(--foot-desde); }
+.foot__hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(880px, 96vh); overflow: clip; background: linear-gradient(180deg, transparent 0, var(--foot-desde) calc(var(--foot-f) * .4)); }
+/* El pie se monta sobre el final del bloque anterior (el margen negativo de arriba): en ese tramo su fondo es transparente
+   y va apareciendo, para no cortar en seco lo que quede debajo (en móvil, la sombra del teléfono de las preguntas) */
 .foot__v { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 .foot__velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 13, 15, .64) 0%, rgba(12, 13, 15, .42) 34%, rgba(12, 13, 15, .6) 58%, rgba(12, 13, 15, .8) 76%, rgba(12, 13, 15, .93) 89%, rgba(12, 13, 15, .985) 96%, var(--dark) 100%); }
 .foot__v, .foot__velo { -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, .06) calc(var(--foot-f) * .15), rgba(0, 0, 0, .2) calc(var(--foot-f) * .3), rgba(0, 0, 0, .4) calc(var(--foot-f) * .45), rgba(0, 0, 0, .63) calc(var(--foot-f) * .6), rgba(0, 0, 0, .83) calc(var(--foot-f) * .75), rgba(0, 0, 0, .96) calc(var(--foot-f) * .9), #000 var(--foot-f)); mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, .06) calc(var(--foot-f) * .15), rgba(0, 0, 0, .2) calc(var(--foot-f) * .3), rgba(0, 0, 0, .4) calc(var(--foot-f) * .45), rgba(0, 0, 0, .63) calc(var(--foot-f) * .6), rgba(0, 0, 0, .83) calc(var(--foot-f) * .75), rgba(0, 0, 0, .96) calc(var(--foot-f) * .9), #000 var(--foot-f)); }
@@ -674,6 +676,8 @@ main:has(> :is(.dark, .e404, .ph, .phero):last-child) ~ .foot { --foot-desde: va
   .foot__ls a::after, .foot__lg a::after { bottom: 10px; }
 }
 @media (max-width: 720px) {
+  /* En móvil el fundido de entrada es más largo en proporción (190 px): con 140 se leía como un corte */
+  .foot { --foot-f: 190px; }
   .foot__hero { min-height: min(720px, 92vh); }
   .foot__k { font-size: 11.5px; }
   .foot__lema { font-size: 14vw; }
@@ -1318,7 +1322,9 @@ html:has(.pop[open]) { overflow: hidden; }
 .wa__brillo { display: none; }
 @keyframes wafade { from { opacity: 0; } }
 
-@media (min-width: 700px) {
+/* (27/12/2026) El teléfono entero se dibuja en todos los anchos, también en móvil: antes, por debajo de 700 px, era un
+   marco simple a todo el ancho y se veía ancho y bajo, sin forma de teléfono. El tamaño de móvil va al final del bloque */
+@media all {
   /* Un iPhone 17 a escala, algo más bajo que el de verdad. Medidas de Apple: cuerpo de 71,5 × 149,6 mm (7,95 de
      grosor) y pantalla de 6,3" a 2622 × 1206 px, que son 402 × 874 puntos. En esos mismos puntos el cuerpo mide
      431,6 × 903, con 14,6 de marco por lado. Aquí el ancho, el marco, la isla y los botones son los del iPhone 17,
@@ -1366,6 +1372,11 @@ html:has(.pop[open]) { overflow: hidden; }
   .wa__bar .wa__f { fill: currentColor; stroke: none; }
   .wa__home { height: calc(var(--k) * 26); }
   .wa__home::after { width: calc(var(--k) * 140); }
+}
+/* En móvil manda el alto libre de la pantalla (88svh, entre 540 y 660 px) y, si la pantalla es muy estrecha, el ancho:
+   así el teléfono conserva siempre su proporción y cabe entero en la pantalla */
+@media (max-width: 699px) {
+  .wa { --alto: min(clamp(540px, 88svh, 660px), (100vw - 2 * var(--gut)) * 1.946); --u: calc(var(--k) * 402 / 312); }
 }
 /* En reposo queda un poco girado hacia las preguntas; main.js lo mueve con el cursor y lo endereza al entrar en él */
 @media (hover: hover) and (pointer: fine) and (min-width: 1000px) { .wa__phone { --ry: -10deg; --rx: 3deg; } .wa__phone:hover, .wa__phone:focus-within { --ry: 0deg; --rx: 0deg; } }
@@ -1946,3 +1957,15 @@ html:has(.pop[open]) { overflow: hidden; }
   .js .hbar__car .hbar__s li { animation: none; }
 }
 @keyframes hbar-va { to { transform: translateX(-50%); } }
+
+/* ---------- Cifras de la portada en móvil (27/12/2026) ----------
+   En tres columnas el texto quedaba en cuatro o cinco líneas de letra muy pequeña y el «550 €» no se alineaba con los
+   otros dos números. Por debajo de 600 px, una fila por dato, como en escritorio: el número grande a la izquierda y
+   su explicación a la derecha, en una o dos líneas y con más contraste. */
+@media (max-width: 599px) {
+  .hero__proof { grid-template-columns: 1fr; background: rgba(12, 13, 15, .8); }
+  .hero__proof li { grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 14px; padding: 10px 16px; border-left: 0; border-top: 1px solid var(--dline); font-size: 14px; line-height: 1.35; color: rgba(240, 240, 237, .88); text-wrap: pretty; }
+  .hero__proof li:first-child { border-top: 0; }
+  .hero__proof b { font-size: 28px; }
+  .hero__proof b small { margin-bottom: 3px; font-size: 10px; }
+}
