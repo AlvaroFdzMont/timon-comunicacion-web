@@ -1,0 +1,15 @@
+Videos de las tarjetas "Con quien trabajamos" (portada). Descargados de Pexels el 25/12/2026.
+Licencia de Pexels: uso gratuito, tambien comercial, sin atribucion obligatoria (https://www.pexels.com/license/).
+Van tal cual se bajaron (version SD); sin recortar ni recomprimir.
+
+navieras.mp4        https://www.pexels.com/video/majestic-cargo-ship-on-tranquil-sea-at-twilight-36522169/   540x960, 7 s
+consignatarios.mp4  https://www.pexels.com/video/dropping-an-anchor-at-sea-2850617/                           640x360, 16 s
+instituciones.mp4   https://www.pexels.com/video/nighttime-view-of-cargo-ship-cranes-at-port-34711278/        360x640, 15 s
+asociaciones.mp4    https://www.pexels.com/video/silhouettes-of-young-people-enjoying-sunset-at-the-beach-8695010/  506x960, 12 s
+sindicatos.mp4      https://www.pexels.com/video/people-listening-to-the-speaker-8717005/                     540x960, 14 s
+pymes.mp4           https://www.pexels.com/video/team-having-a-meeting-while-using-laptop-7989420/            540x960, 8 s
+
+En index.html cada tarjeta lleva data-vid (el video) y, si hace falta, data-vid-pos (que parte del video se ve,
+igual que object-position en CSS). Para cambiar un video basta con sustituir el .mp4 con el mismo nombre.
+
+Transitarios usa assets/video/puerto-v720.mp4, el video vertical de la portada, que ya estaba en el proyecto.
