@@ -773,8 +773,7 @@
    Desde 1000 px hay una razón activa: pasar el cursor por una fila, enfocarla o tocarla la activa y cambia la vista
    del escenario. Si nadie toca y el escenario está en pantalla, rota sola: la línea de progreso de la fila activa es
    el reloj (al terminar su animación pasa a la siguiente) y se detiene para siempre en cuanto alguien interviene.
-   Por debajo de 720 px es un acordeón: las cuatro razones a la vista y solo una abierta (se abre al tocarla).
-   Entre 720 y 1000 px no hay nada que activar: cada tarjeta hace su entrada cuando llega a la pantalla.
+   Por debajo de 1000 px no hay nada que activar: cada tarjeta hace su entrada cuando llega a la pantalla.
    Sin JavaScript todo queda a la vista. */
 (function () {
   var pq = document.querySelector('.pq');
@@ -786,7 +785,6 @@
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ancho = window.matchMedia('(min-width: 1000px)');
-  var acorde = window.matchMedia('(max-width: 719px)'), acc = false, abierta = 0;   /* móvil: acordeón, una razón abierta */
   var SALIDA = 700;   /* ms que la vista anterior sigue entera debajo de la nueva (el fundido dura 600) */
   var vivo = false, tocado = false, visto = false, turno = 0, relojes = [];
 
@@ -811,24 +809,8 @@
     });
   }
 
-  /* Acordeón de móvil: se abre la razón i y se cierra la que hubiera. Si la abre un toque, la fila tocada no se mueve
-     de donde está el dedo aunque la de arriba se cierre (se compensa el scroll) */
-  function abrir(i, tocada) {
-    var antes = tocada ? filas[i].getBoundingClientRect().top : 0;
-    abierta = i;
-    items.forEach(function (it, k) {
-      it.classList.toggle('is-ab', k === i);
-      btns[k].setAttribute('aria-expanded', k === i ? 'true' : 'false');
-    });
-    if (!tocada) return;
-    pq.classList.add('pq--toc');
-    var salto = filas[i].getBoundingClientRect().top - antes;
-    if (Math.abs(salto) > 1) window.scrollBy({ top: salto, behavior: 'instant' });
-  }
-
   /* Alguien interviene: se acaba la rotación automática */
   function tocar(i) {
-    if (acc) { if (i !== abierta) abrir(i, true); return; }
     if (!vivo) return;
     tocado = true;
     pq.classList.remove('pq--auto');
@@ -839,17 +821,11 @@
      El cambio de modo se hace sin transiciones (.pq--mov vuelve dos fotogramas después) */
   function modo() {
     vivo = ancho.matches;
-    acc = !vivo && acorde.matches;
     pq.classList.remove('pq--mov');
-    pq.classList.toggle('pq--acc', acc);
     btns.forEach(function (b) {
-      if (vivo || acc) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); }
-      else { b.removeAttribute('role'); b.removeAttribute('tabindex'); }
-      if (!vivo) b.removeAttribute('aria-current');
-      if (!acc) b.removeAttribute('aria-expanded');
+      if (vivo) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); }
+      else { b.removeAttribute('role'); b.removeAttribute('tabindex'); b.removeAttribute('aria-current'); }
     });
-    if (acc) abrir(abierta);
-    else items.forEach(function (it) { it.classList.remove('is-ab'); });
     pq.classList.toggle('pq--en', vivo && vistas[0].classList.contains('is-en'));
     vistas.forEach(function (v, k) {
       if (vivo && k !== turno) retirar(k, true);
@@ -870,11 +846,11 @@
   }
 
   filas.forEach(function (f, i) {
-    f.addEventListener('mouseenter', function () { if (vivo) tocar(i); });
+    f.addEventListener('mouseenter', function () { tocar(i); });
     f.addEventListener('click', function () { tocar(i); });
-    btns[i].addEventListener('focus', function () { if (vivo) tocar(i); });
+    btns[i].addEventListener('focus', function () { tocar(i); });
     btns[i].addEventListener('keydown', function (e) {
-      if ((!vivo && !acc) || (e.key !== 'Enter' && e.key !== ' ')) return;
+      if (!vivo || (e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault();
       tocar(i);
     });
@@ -896,8 +872,6 @@
   modo();
   if (ancho.addEventListener) ancho.addEventListener('change', modo);
   else if (ancho.addListener) ancho.addListener(modo);
-  if (acorde.addEventListener) acorde.addEventListener('change', modo);
-  else if (acorde.addListener) acorde.addListener(modo);
 
   /* Se mira el panel (no el escenario entero): su entrada tiene que verse, no ocurrir bajo el borde de la pantalla */
   if ('IntersectionObserver' in window) {
@@ -1080,60 +1054,20 @@
   });
 })();
 
-/* Servicios en móvil (una columna, menos de 640 px): acordeón. Los seis títulos a la vista y una sola tarjeta abierta,
-   con su escena, su texto, lo que incluye y el enlace a su página. Tocar un título abre ese servicio (o lo cierra si
-   ya estaba abierto) y la fila tocada no se mueve de donde está el dedo. En pantallas más anchas no hace nada. */
+/* Portada: los sectores («Más de una década trabajando con») pasan en carrusel en móvil. Aquí solo se prepara el
+   marcado (una envoltura que recorta y los sectores duplicados para que la vuelta no tenga costura); que se mueva,
+   y solo por debajo de 760 px, lo decide la hoja de estilos. Las copias no se leen ni cuentan como contenido. */
 (function () {
-  var sx = document.querySelector('.sx');
-  if (!sx || !window.matchMedia) return;
-  var cards = Array.prototype.slice.call(sx.querySelectorAll('.sx__c'));
-  var enlaces = cards.map(function (c) { return c.querySelector('.sx__t a'); });
-  if (!cards.length || enlaces.some(function (a) { return !a; })) return;
-  var mq = window.matchMedia('(max-width: 639px)'), acc = false, abierta = 0;
-
-  cards.forEach(function (c, i) {
-    var a = document.createElement('a');
-    a.className = 'link sx__mas';
-    a.href = enlaces[i].getAttribute('href');
-    a.innerHTML = 'Ver el servicio <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg>';
-    c.appendChild(a);
+  var lista = document.querySelector('.hero .hbar__s');
+  if (!lista || lista.parentNode.classList.contains('hbar__car')) return;
+  var car = document.createElement('div');
+  car.className = 'hbar__car';
+  lista.parentNode.insertBefore(car, lista);
+  car.appendChild(lista);
+  Array.prototype.slice.call(lista.children).forEach(function (li) {
+    var copia = li.cloneNode(true);
+    copia.classList.add('is-copia');
+    copia.setAttribute('aria-hidden', 'true');
+    lista.appendChild(copia);
   });
-
-  function poner(i, tocada) {
-    var ref = tocada && i > -1 ? cards[i] : null, antes = ref ? ref.getBoundingClientRect().top : 0;
-    abierta = i;
-    cards.forEach(function (c, k) {
-      c.classList.toggle('is-ab', k === i);
-      enlaces[k].setAttribute('aria-expanded', k === i ? 'true' : 'false');
-    });
-    if (!tocada) return;
-    sx.classList.add('sx--toc');
-    if (ref) {
-      var salto = ref.getBoundingClientRect().top - antes;
-      if (Math.abs(salto) > 1) window.scrollBy({ top: salto, behavior: 'instant' });
-    }
-  }
-  function modo() {
-    acc = mq.matches;
-    sx.classList.toggle('sx--acc', acc);
-    enlaces.forEach(function (a) {
-      if (acc) a.setAttribute('role', 'button');
-      else { a.removeAttribute('role'); a.removeAttribute('aria-expanded'); }
-    });
-    if (acc) poner(abierta);
-    else cards.forEach(function (c) { c.classList.remove('is-ab'); });
-  }
-  cards.forEach(function (c, i) {
-    c.addEventListener('click', function (e) {
-      if (!acc) return;
-      var ya = i === abierta;
-      /* En la tarjeta abierta solo responde la cabecera (título y flecha): el enlace «Ver el servicio» sigue siendo un enlace */
-      if (ya && !e.target.closest('.sx__t, .sx__go')) return;
-      e.preventDefault();
-      poner(ya ? -1 : i, true);
-    });
-  });
-  modo();
-  if (mq.addEventListener) mq.addEventListener('change', modo);
-  else if (mq.addListener) mq.addListener(modo);
 })();
