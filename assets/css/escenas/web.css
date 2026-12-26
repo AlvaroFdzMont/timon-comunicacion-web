@@ -1,0 +1,256 @@
+/* Escena «web» · servicio 06 «Actualización web y newsletters» (prefijo ew-).
+   Lienzo de 44 x 30 em. A la izquierda (eje x = 8.6em), lo que prepara la agencia: borradores, boletín y sobre;
+   a la derecha, adónde llega: tu web y, al final, tus destinatarios.
+   F1 se redactan y publican una noticia y un artículo en la web · F2 las piezas de la web montan el boletín ·
+   F3 el boletín se ensobra y sale hacia clientes, colaboradores y proveedores. */
+.ew { position: absolute; inset: 0; }
+.ew img { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* ---------- La web: ventana con la sección «Noticias» ----------
+   .ew-sitio agrupa la ventana y las dos piezas nuevas (que entran desde fuera de ella): en F2 se encoge
+   hacia la derecha (escala .92) para dejar sitio al boletín y en F3 se retira. */
+.ew-sitio { position: absolute; left: 14.8em; top: 4.2em; width: 27.6em; height: 21.6em; z-index: 2; transform-origin: 100% 50%; transition: transform .8s cubic-bezier(.5, 0, .2, 1), opacity .4s; }
+.f2 .ew-sitio { transform: scale(.92); }
+.ew.is-envia .ew-sitio { opacity: 0; transform: translateX(2.6em) scale(.8); transition: transform .6s cubic-bezier(.5, 0, .8, .5), opacity .3s ease-in; }
+.ew-web { inset: 0; opacity: 0; transform: translateY(1.8em) scale(.97); transition: transform .85s var(--e-ease), opacity .45s; }
+.f1 .ew-web { opacity: 1; transform: none; }
+.ew-url { flex: 1; display: flex; align-items: center; gap: .5em; height: 1.5em; margin-left: .7em; padding: 0 .6em; border-radius: 99px; background: #f0f4f9; }
+.ew-url__p { flex: none; width: .56em; height: .56em; border-radius: 50%; background: var(--e-azul-2); }
+.ew-url .e-sk { width: 7.5em; height: .5em; transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--e-ease) .3s; }
+.f1 .ew-url .e-sk { transform: none; }
+.ew-cab { display: flex; align-items: center; gap: .7em; height: 2.9em; padding: 0 1.3em; border-bottom: .1em solid var(--e-raya); }
+.ew-logo { flex: none; width: 1.5em; height: 1.5em; border-radius: .45em; background: var(--e-azul); }
+.ew-cab .e-sk { height: .6em; }
+.ew-cab__m { width: 3.8em; }
+.ew-nav { display: flex; gap: .9em; margin-left: auto; }
+.ew-nav .e-sk { width: 2.5em; }
+.ew-tit { display: flex; align-items: center; justify-content: space-between; height: 3.4em; padding: 0 1.3em .5em; }
+.ew-tit__t { font-size: 1.9em; font-weight: 700; line-height: 1; letter-spacing: -.035em; opacity: 0; transform: translateY(.4em); transition: transform .6s var(--e-ease) .3s, opacity .4s .3s; }
+.f1 .ew-tit__t { opacity: 1; transform: none; }
+/* «Actualizado»: el punto late siempre y da un golpe cada vez que se publica algo */
+.ew-est { display: inline-flex; align-items: center; gap: .5em; padding: .3em .75em .3em .6em; border-radius: 99px; background: #f0f5fa; color: var(--e-gris); font-size: 1.2em; font-weight: 600; line-height: 1.2; white-space: nowrap; transform: scale(0); transition: transform .5s var(--e-rebote) .62s; }
+.f1 .ew-est { transform: none; }
+.ew-est__p { position: relative; flex: none; width: .6em; height: .6em; border-radius: 50%; background: var(--e-ok); }
+.ew-est__p::before, .ew-est__p::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--e-ok); opacity: 0; }
+.f1 .ew-est__p::after { animation: ew-late 2.4s var(--e-ease) 1.2s infinite; }
+.ew-est.is-ping { animation: ew-bote .5s var(--e-ease); }
+.ew-est.is-ping .ew-est__p::before { animation: ew-ping .8s var(--e-ease) both; }
+@keyframes ew-late { 0% { opacity: .55; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(3); } }
+@keyframes ew-bote { 40% { transform: scale(1.12); } }
+@keyframes ew-ping { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(4.6); } }
+
+/* Rejilla: tres huecos (1.3em + 8.7em × n). Las que ya estaban van dentro de la ventana y se corren a la derecha */
+.ew-rej { position: relative; height: 8.8em; }
+.ew-o { position: absolute; top: 0; left: calc(1.3em + 8.7em * var(--i)); width: 7.6em; height: 8.8em; transition: transform .7s cubic-bezier(.45, 0, .2, 1) calc(var(--i) * 45ms); }
+.ew.is-p1 .ew-o { transform: translateX(8.7em); }
+.ew.is-p2 .ew-o { transform: translateX(17.4em); }
+.ew-o .ew-t { opacity: 0; transform: translateY(1.2em); transition: transform .7s var(--e-ease) calc(.42s + var(--i) * 80ms), opacity .4s calc(.42s + var(--i) * 80ms); }
+.f1 .ew-o .ew-t { opacity: 1; transform: none; }
+.ew-mas { position: absolute; left: 1.3em; top: 19em; display: flex; gap: 1.1em; opacity: 0; transition: opacity .5s .7s; }
+.f1 .ew-mas { opacity: 1; }
+.ew-mas i { width: 7.6em; height: 4em; border-radius: 1em 1em 0 0; background: #fff; box-shadow: 0 0 0 .1em var(--e-raya); }
+.ew-mas i::before { content: ""; display: block; height: 3.4em; margin: .4em .4em 0; border-radius: .65em .65em 0 0; background: #eef3f9; }
+
+/* Tarjeta de noticia: foto 2:1, antetítulo y dos líneas */
+.ew-t { position: relative; width: 7.6em; height: 8.8em; padding-top: .4em; border-radius: 1em; background: #fff; box-shadow: 0 0 0 .1em var(--e-raya), 0 .7em 1em -.8em rgba(15, 60, 130, .4); }
+.ew-t__f { display: block; height: 3.4em; margin: 0 .4em; border-radius: .65em; overflow: hidden; background: var(--e-raya); }
+.ew-t__k { display: block; min-height: 1.15em; margin: .5em .55em .42em; font-size: 1.15em; font-weight: 700; line-height: 1.15; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; color: var(--e-azul); }
+.ew-t > .e-sk { height: .68em; margin: 0 .65em .46em; }
+.ew-t > .ew-t__k0 { width: 2.8em; height: .6em; margin: .95em .65em .85em; }
+/* «Nuevo»: pegatina en la esquina, salta al aterrizar la tarjeta */
+.ew-t__n { position: absolute; left: -.4em; top: -.5em; padding: .16em .58em .2em; border-radius: 99px; background: var(--e-azul); color: #fff; font-size: 1.1em; font-weight: 600; line-height: 1.2; letter-spacing: 0; box-shadow: 0 0 0 .14em #fff, 0 .5em .7em -.2em rgba(15, 60, 130, .55); transform: scale(0); transform-origin: 30% 70%; }
+
+/* Las dos piezas nuevas: nacen como borradores a la izquierda (apiladas y giradas), se terminan de escribir y vuelan
+   a su hueco. El desplazamiento en X va en .ew-n y el resto (Y, escala y giro) en .ew-n__y, con curvas distintas:
+   la trayectoria sale curva */
+.ew-n { position: absolute; left: 1.3em; top: 9.1em; width: 7.6em; height: 8.8em; z-index: 2; opacity: 0; transform: translateX(-18em); transition: transform .75s var(--e-ease), opacity .3s; }
+.ew-n--1 { z-index: 3; }
+.ew-n__y { transform: translateY(-3.6em) scale(1.38) rotate(-15deg); transition: transform .75s var(--e-rebote); }
+.ew-n .ew-t::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--e-s2); transition: opacity .45s .42s; }
+.ew-n .ew-t > .e-sk { transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--e-ease) .48s; }
+.ew-n .ew-t > .e-sk + .e-sk { transition-delay: .6s; }
+.ew-n--2 .ew-t > .e-sk { transition-delay: .72s; }
+.ew-n--2 .ew-t > .e-sk + .e-sk { transition-delay: .84s; }
+.ew-n.is-atras { opacity: 1; transform: translateX(-12.4em); }
+.ew-n.is-atras .ew-n__y { transform: translateY(-6.7em) scale(1.28) rotate(-9deg); }
+.ew-n.is-borr { opacity: 1; transform: translateX(-11.3em); }
+.ew-n.is-borr .ew-n__y { transform: translateY(-5.7em) scale(1.38) rotate(-3deg); }
+.ew-n.is-borr .ew-t > .e-sk { transform: none; }
+.ew-n.is-alza .ew-n__y { transform: translateY(-6.1em) scale(1.44) rotate(-1deg); transition: transform .18s ease-out; }
+.ew-n.is-pub { transform: translateX(0); transition: transform .8s cubic-bezier(.3, .1, .2, 1); }
+.ew-n.is-pub .ew-n__y { transform: translateY(0) scale(1) rotate(0deg); transition: transform .8s cubic-bezier(.6, 0, .25, 1); }
+.ew-n.is-pub .ew-t::after { opacity: 0; }
+.ew-n.is-emp { transform: translateX(8.7em); transition: transform .7s cubic-bezier(.45, 0, .2, 1); }
+.ew-n.is-nuevo .ew-t__n { transform: none; transition: transform .5s var(--e-rebote); }
+/* en F2 la web pasa a segundo plano: las pegatinas se recogen */
+.f2 .ew-n .ew-t__n { transform: scale(0); transition: transform .3s var(--e-ease) .2s; }
+
+/* ---------- Acción de la columna izquierda: Publicar → Enviar → Enviado. El ancla baja en F2 (bajo el boletín)
+   y sube en F3 (bajo el sobre). «Publicado» va aparte: ocupa el sitio que dejan los borradores ---------- */
+.ew-acc { position: absolute; left: 8.6em; top: 21.5em; width: 0; height: 0; z-index: 7; transition: transform .75s var(--e-ease); }
+.f2 .ew-acc { transform: translateY(5.4em); }
+.ew.is-envia .ew-acc { transform: translateY(.9em); transition: transform .8s cubic-bezier(.5, 0, .2, 1) .1s; }
+.ew-b, .ew-g { position: absolute; left: 0; top: 0; translate: -50% -50%; opacity: 0; transform: scale(.5); transition: transform .25s var(--e-ease), opacity .2s, background-color .15s; }
+.ew-b { padding: .55em 1.15em; border-radius: .75em; font-size: 1.35em; box-shadow: 0 .8em 1.2em -.7em rgba(26, 111, 214, .85); }
+.ew-b .ic { width: 1.05em; height: 1.05em; stroke-width: 2.2; }
+.ew-g { font-size: 1.3em; }
+.ew-g--pub { left: 6.615em; top: 11.54em; z-index: 7; }
+.ew-b.is-on, .ew-g.is-on { opacity: 1; transform: none; transition: transform .5s var(--e-rebote), opacity .25s, background-color .15s; }
+.ew-b.is-sobre { background-color: #2c82e8; }
+.ew-b.is-on.is-pres { background-color: #155fbb; transform: scale(.93); transition: transform .12s ease-out, background-color .12s; }
+
+/* ---------- Cursor: una parada por clase, en orden. Se mueve con la propiedad translate (no con transform):
+   el clic del motor usa scale, que se aplica por fuera de transform y, si no, arrastraría el cursor hacia el origen.
+   El origen de la escala es la punta de la flecha ---------- */
+.ew .e-cur { opacity: 0; transform-origin: .44em .28em; translate: 12.06em 27.32em; transition: translate .8s var(--e-ease), opacity .3s; }
+.f1 .ew .e-cur { opacity: 1; }
+.ew .e-cur.is-c1 { translate: 9.06em 21.62em; }
+.ew .e-cur.is-c2 { translate: 10.5em 23.2em; transition: translate .65s var(--e-ease); }
+.ew .e-cur.is-c3 { translate: 9.06em 21.62em; transition: translate .5s var(--e-ease); }
+.ew .e-cur.is-c4 { translate: 20.66em 15.72em; transition: translate .8s cubic-bezier(.5, 0, .2, 1); }
+.ew .e-cur.is-c5 { translate: 22.367em 15.639em; transition: translate .8s cubic-bezier(.5, 0, .2, 1), scale .2s; }
+.ew .e-cur.is-c6 { translate: 10.101em 11.34em; transition: translate .85s cubic-bezier(.45, 0, .15, 1), scale .2s; }
+.ew .e-cur.is-c7 { translate: 12.96em 13.92em; transition: translate .6s var(--e-ease), scale .2s; }
+/* mientras arrastra, sigue pulsado */
+.ew .e-cur.is-arrastra { scale: .86; }
+.ew .e-cur.is-c8 { translate: 9.06em 27.02em; transition: translate .85s cubic-bezier(.5, 0, .2, 1); }
+.ew .e-cur.is-c9 { opacity: 0; translate: 4.5em 30.6em; transition: translate .7s cubic-bezier(.5, 0, .8, .5), opacity .35s .3s; }
+.ew-onda { z-index: 8; }
+.ew-onda--1 { left: 9.5em; top: 21.9em; }
+.ew-onda--2 { left: 22.81em; top: 15.92em; }
+.ew-onda--3 { left: 9.5em; top: 27.3em; }
+
+/* ---------- Boletín: la edición nueva llega delante y las anteriores asoman por detrás, apiladas (nacen ocultas tras ella) ---------- */
+.ew-ed { position: absolute; left: 2em; top: 4.2em; width: 13.2em; height: 9em; border-radius: 1.4em; z-index: 3; opacity: 0; transform-origin: 50% 0; transform: translateY(1.4em) scale(.9); box-shadow: 0 0 0 .1em rgba(26, 111, 214, .1), 0 1.2em 2em -1.2em rgba(15, 60, 130, .4); transition: transform .65s var(--e-rebote), opacity .2s; }
+.ew-ed::before { content: ""; position: absolute; left: 1.15em; top: .3em; width: .52em; height: .52em; border-radius: .16em; background: var(--e-azul-2); }
+.ew-ed::after { content: ""; position: absolute; left: 2em; top: .41em; width: 3.2em; height: .3em; border-radius: 99px; background: var(--e-raya-2); }
+.ew-ed--2 { background: #e4edf9; }
+.ew-ed--1 { background: #f1f6fc; }
+.ew-ed.is-on { opacity: 1; }
+.ew-ed--2.is-on { transform: translateY(-2.15em) scale(.88); }
+.ew-ed--1.is-on { transform: translateY(-1.1em) scale(.94); }
+.ew-ed--2.is-eco { animation: ew-eco-2 .8s var(--e-ease); }
+.ew-ed--1.is-eco { animation: ew-eco-1 .8s var(--e-ease) .09s; }
+@keyframes ew-eco-2 { 40% { transform: translateY(-2.75em) scale(.88); } }
+@keyframes ew-eco-1 { 40% { transform: translateY(-1.5em) scale(.94); } }
+.ew.is-envia .ew-ed { opacity: 0; transform: translateY(1em) scale(.84); transition: transform .45s ease-in, opacity .3s; }
+
+/* .ew-correo ocupa la caja del sobre (12 x 8.3em); el boletín vive dentro, entre el fondo y el frente del sobre, para poder ensobrarse */
+.ew-correo { position: absolute; left: 2.6em; top: 10.85em; width: 12em; height: 8.3em; z-index: 5; }
+.ew-bol { position: absolute; left: -.6em; top: -6.65em; width: 13.2em; height: 20.4em; border-radius: 1.4em; background: #fff; box-shadow: var(--e-s2); opacity: 0; transform-origin: 50% 0; transform: translateY(6em) scale(.92); transition: transform .75s cubic-bezier(.2, .8, .2, 1), opacity .35s; }
+.ew-bol.is-on { opacity: 1; transform: none; }
+.ew-bol__cab { position: absolute; left: 1.1em; right: 1.1em; top: .85em; display: flex; align-items: center; gap: .65em; height: 2.2em; }
+.ew-bol .ew-logo { width: 1.9em; height: 1.9em; border-radius: .55em; }
+.ew-bol__t { font-size: 1.5em; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; transition: opacity .2s; }
+/* en miniatura (camino del sobre) el título pasa a ser una barra: nada de texto ilegible */
+.ew-bol__tk { position: absolute; left: 2.55em; top: .65em; width: 5.3em; height: .9em; opacity: 0; transition: opacity .2s; }
+.ew-bol.is-p1 .ew-bol__t { opacity: 0; }
+.ew-bol.is-p1 .ew-bol__tk { opacity: 1; transition-delay: .1s; }
+/* Periodicidad: el icono de repetición da media vuelta, se para y sigue */
+.ew-ciclo { position: absolute; right: -.7em; top: -1.1em; z-index: 4; display: grid; place-items: center; width: 2.9em; height: 2.9em; border-radius: 50%; background: #fff; box-shadow: 0 .7em 1.2em -.5em rgba(15, 60, 130, .55), 0 0 0 .1em var(--e-raya); transform: scale(0); transition: transform .3s var(--e-ease); }
+.ew-ciclo svg { width: 1.7em; height: 1.7em; fill: none; stroke: var(--e-azul); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.ew-ciclo.is-on { transform: none; transition: transform .5s var(--e-rebote); }
+.ew-ciclo.is-on svg { animation: ew-gira 2.2s cubic-bezier(.6, 0, .2, 1) infinite; }
+@keyframes ew-gira { 0% { transform: rotate(0deg); } 42%, 50% { transform: rotate(180deg); } 92%, 100% { transform: rotate(360deg); } }
+/* Huecos del boletín y sus líneas (crecen desde la izquierda cuando encaja cada bloque) */
+.ew-hueco { position: absolute; left: 1.1em; border: .12em dashed var(--e-raya-2); background: #f6f9fd; transition: opacity .2s; }
+.ew-hueco--1 { top: 3.7em; width: 11em; height: 5.5em; border-radius: 1.05em; }
+.ew-hueco--2 { top: 13em; width: 4.4em; height: 2.2em; border-radius: .42em; }
+.ew-hueco--3 { top: 16em; width: 4.4em; height: 2.2em; border-radius: .42em; }
+.ew-l { position: absolute; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--e-ease); }
+.ew-l--1a { left: 1.1em; top: 9.95em; width: 9.4em; height: .8em; }
+.ew-l--1b { left: 1.1em; top: 11.2em; width: 5.8em; height: .8em; }
+.ew-l--2a { left: 6.2em; top: 13.35em; width: 5.9em; height: .7em; }
+.ew-l--2b { left: 6.2em; top: 14.55em; width: 3.6em; height: .7em; }
+.ew-l--3a { left: 6.2em; top: 16.35em; width: 5.9em; height: .7em; }
+.ew-l--3b { left: 6.2em; top: 17.55em; width: 3.6em; height: .7em; }
+.ew-bol.is-b1 .ew-hueco--1, .ew-bol.is-b2 .ew-hueco--2, .ew-bol.is-b3 .ew-hueco--3 { opacity: 0; }
+.ew-bol.is-b1 .ew-l--1a, .ew-bol.is-b2 .ew-l--2a, .ew-bol.is-b3 .ew-l--3a { transform: none; }
+.ew-bol.is-b1 .ew-l--1b, .ew-bol.is-b2 .ew-l--2b, .ew-bol.is-b3 .ew-l--3b { transform: none; transition-delay: .09s; }
+.ew-pie { position: absolute; left: 4.35em; top: 19.05em; width: 4.5em; height: .5em; }
+.ew-bol.is-b1 { animation: ew-encaja .34s var(--e-ease); }
+@keyframes ew-encaja { 40% { transform: scale(.985); } }
+
+/* Copias de las fotos de la web que vuelan al boletín. Su sitio natural es el hueco de llegada; salen desde
+   encima de la foto de origen (--ax, --ay, escala .92 = la de la web en F2), se levantan un poco y aterrizan
+   a la escala del hueco (--sb). Origen de la escala: la esquina de la foto (.4em, .4em).
+   Foto de origen en el lienzo: x = 42.4 − (27.6 − 1.7 − 8.7·n)·.92 ; y = 15 + (9.5 − 10.8)·.92 */
+.ew-v { position: absolute; left: .7em; width: 7.6em; height: 8.8em; z-index: 3; opacity: 0; transform: translateX(var(--ax)); }
+.ew-v--1 { top: 3.3em; --ax: 15.472em; --ay: 5.904em; --sb: 1.6176; }
+.ew-v--2 { top: 12.6em; --ax: 23.476em; --ay: -3.396em; --sb: .64706; }
+.ew-v--3 { top: 15.6em; --ax: 31.48em; --ay: -6.396em; --sb: .64706; }
+.ew-v__y { transform-origin: .4em .4em; transform: translateY(var(--ay)) scale(.92); }
+.ew-v__in { transform-origin: 3.8em 2.1em; transition: transform .2s var(--e-ease); }
+.ew-v__f { position: absolute; left: .4em; top: .4em; width: 6.8em; height: 3.4em; }
+.ew-v__s { position: absolute; inset: 0; border-radius: .65em; box-shadow: 0 .9em 1.3em -.5em rgba(15, 60, 130, .55); transition: opacity .3s; }
+.ew-v__c { position: absolute; inset: 0; border-radius: .65em; overflow: hidden; }
+.ew-v.is-coge { opacity: 1; }
+.ew-v.is-coge .ew-v__in { transform: rotate(-3deg) scale(1.1); }
+.ew-v.is-va { transform: translateX(0); transition: transform .85s cubic-bezier(.45, 0, .15, 1); }
+.ew-v.is-va .ew-v__y { transform: translateY(0) scale(var(--sb)); transition: transform .85s cubic-bezier(.45, 0, .15, 1); }
+/* La segunda y la tercera vuelan solas, en arco: la X se adelanta y la Y espera */
+.ew-v--2.is-va, .ew-v--3.is-va { transition: transform .8s cubic-bezier(.35, .1, .2, 1); }
+.ew-v--2.is-va .ew-v__y, .ew-v--3.is-va .ew-v__y { transition: transform .8s cubic-bezier(.6, 0, .25, 1); }
+.ew-v.is-suelta .ew-v__in { transform: none; transition: transform .35s var(--e-rebote); }
+.ew-v.is-suelta .ew-v__s { opacity: 0; }
+
+/* ---------- Sobre: fondo y solapa abierta por detrás del boletín; frente y solapa cerrada por delante.
+   Blanco por fuera y azul por dentro. Las dos caras de la solapa son piezas distintas que giran a la vez
+   (cada una se ve solo mientras mira al frente), así la carta queda siempre entre medias ---------- */
+.ew-sb { position: absolute; left: 0; width: 100%; overflow: visible; opacity: 0; translate: 0 1.8em; transition: translate .5s var(--e-rebote), opacity .3s; }
+.ew-sb--fondo, .ew-sb--frente { top: 0; height: 100%; }
+.ew-sb--fondo { fill: #1764c2; filter: drop-shadow(0 1.3em 1.2em rgba(15, 60, 130, .36)); }
+.ew-sb--frente { fill: #fff; stroke: #cbd8ec; stroke-width: 1; }
+.ew-sb--frente .ew-sb__c { fill: #f1f6fc; stroke: none; }
+.ew-sb--frente .ew-sb__p { fill: none; stroke: #d6e1f1; }
+.ew-sb--in { bottom: 100%; height: 4.842em; margin-bottom: -.06em; fill: #2a7de2; transform-origin: 50% 100%; transform: perspective(46em) rotateX(0deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ew-sb--out { top: 0; height: 4.842em; fill: #fff; stroke: #bccde6; stroke-width: 1; transform-origin: 50% 0; transform: perspective(46em) rotateX(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ew-sb--out .ew-sb__s { fill: rgba(15, 60, 130, .13); stroke: none; }
+.ew-correo.is-sobre .ew-sb { opacity: 1; translate: 0 0; }
+.ew-correo.is-cierra .ew-sb--in { transform: perspective(46em) rotateX(-180deg); transition: transform .46s cubic-bezier(.45, 0, .3, 1), translate .5s var(--e-rebote), opacity .3s; }
+.ew-correo.is-cierra .ew-sb--out { transform: perspective(46em) rotateX(0deg); transition: transform .46s cubic-bezier(.45, 0, .3, 1), translate .5s var(--e-rebote), opacity .3s; }
+/* Lacre: la misma marca que la cabecera de la web y del boletín */
+.ew-sello { position: absolute; left: 5.15em; top: 3.55em; width: 1.7em; height: 1.7em; border-radius: .5em; background: var(--e-azul); box-shadow: 0 0 0 .2em #fff, 0 .5em .8em -.2em rgba(15, 60, 130, .6); transform: scale(0) rotate(-30deg); }
+.ew-sello.is-on { transform: none; transition: transform .5s var(--e-rebote); }
+/* El boletín se encoge sobre la boca del sobre (is-p1) y se mete dentro (is-p2) */
+.ew-bol.is-p1 { transform: translateY(-.83em) scale(.44); transition: transform .55s cubic-bezier(.55, 0, .25, 1); }
+.ew-bol.is-p1 .ew-ciclo { transform: scale(0); transition: transform .25s var(--e-ease); }
+.ew-bol.is-p2 { transform: translateY(7.43em) scale(.34); transition: transform .42s cubic-bezier(.5, 0, .3, 1); }
+.ew-correo.is-asienta { animation: ew-asienta .45s var(--e-ease); }
+.ew-correo.is-lanza { animation: ew-lanza .62s var(--e-ease); }
+.ew-correo.is-lanza .ew-bol { opacity: 0; }
+.fin .ew-correo { animation: ew-flota 3.4s ease-in-out infinite; }
+@keyframes ew-asienta { 35% { transform: scale(1.05); } }
+@keyframes ew-lanza { 0%, 26%, 52%, 78%, 100% { transform: none; } 10%, 36%, 62% { transform: translateX(-.28em) scale(.97); } }
+@keyframes ew-flota { 50% { transform: translateY(-.32em); } }
+
+/* ---------- Destinatarios ---------- */
+.ew-d { left: 24.4em; display: flex; align-items: center; gap: .85em; width: 18em; height: 5.6em; padding: 0 1.05em 0 .9em; z-index: 3; opacity: 0; transform: translateX(7em); transition: transform .65s var(--e-ease), opacity .4s; }
+.ew-d--1 { top: 3.6em; }
+.ew-d--2 { top: 12.2em; }
+.ew-d--3 { top: 20.8em; }
+.ew-d.is-on { opacity: 1; transform: none; }
+.ew-d__ic { position: relative; flex: none; display: grid; place-items: center; width: 3.2em; height: 3.2em; border-radius: .95em; background: var(--e-azul-s); color: var(--e-azul); }
+.ew-d__ic .ic { width: 1.8em; height: 1.8em; }
+.ew-d__on { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--e-azul); color: #fff; opacity: 0; transition: opacity .3s; }
+.ew-d__t { font-size: 1.3em; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+.ew-d .e-ok { margin-left: auto; }
+.ew-d.is-ok { animation: ew-recibe .5s var(--e-ease); }
+.ew-d.is-ok .ew-d__on { opacity: 1; }
+@keyframes ew-recibe { 35% { transform: translateX(.55em); } }
+
+/* Trayectorias: se descubren de izquierda a derecha y luego los trazos avanzan despacio */
+.ew-ruta { position: absolute; left: 14.6em; top: 5.4em; width: 9.8em; height: 19.2em; z-index: 1; overflow: visible; fill: none; stroke: rgba(26, 111, 214, .5); stroke-width: .16; stroke-linecap: round; stroke-dasharray: .5 .55; opacity: 0; clip-path: inset(-1em 100% -1em 0); transition: clip-path .55s cubic-bezier(.4, 0, .2, 1), opacity .1s; }
+.ew-ruta.is-on { opacity: 1; clip-path: inset(-1em 0 -1em 0); }
+.ew-ruta.is-on path { animation: ew-fluye 1.5s linear infinite; }
+@keyframes ew-fluye { to { stroke-dashoffset: -1.05; } }
+
+/* Sobres que viajan: puntos muestreados sobre cada curva (la misma que la trayectoria dibujada), con arranque y frenada */
+.ew-m { position: absolute; left: 12.8em; top: 13.75em; width: 3.6em; height: 2.5em; z-index: 2; opacity: 0; filter: drop-shadow(0 .45em .45em rgba(15, 60, 130, .32)); }
+.ew-m svg { width: 100%; height: 100%; overflow: visible; }
+.ew-m--1.is-va { animation: ew-ruta-1 .9s linear both; }
+.ew-m--2.is-va { animation: ew-ruta-2 .9s linear both; }
+.ew-m--3.is-va { animation: ew-ruta-3 .9s linear both; }
+@keyframes ew-ruta-1 { 0% { opacity: 0; transform: translate(-1.3em, -.9em) rotate(0deg) scale(.3); } 9% { opacity: 1; } 10% { transform: translate(0em, -.9em) rotate(0deg) scale(.9); } 17.6% { transform: translate(.34em, -.91em) rotate(-1.4deg) scale(1); } 25.2% { transform: translate(1.48em, -1.14em) rotate(-6.9deg) scale(1); } 32.8% { transform: translate(3.26em, -2.37em) rotate(-16.6deg) scale(1); } 40.4% { transform: translate(4.98em, -4.88em) rotate(-20.7deg) scale(1); } 48% { transform: translate(6.42em, -6.99em) rotate(-17.1deg) scale(1); } 55.6% { transform: translate(7.66em, -8.05em) rotate(-10.6deg) scale(1); } 63.2% { transform: translate(8.64em, -8.45em) rotate(-5.2deg) scale(1); } 70.8% { transform: translate(9.31em, -8.58em) rotate(-2deg) scale(1); } 78.4% { transform: translate(9.69em, -8.6em) rotate(-.4deg) scale(1); } 86% { opacity: 1; transform: translate(9.8em, -8.6em) rotate(0deg) scale(1); } 100% { opacity: 0; transform: translate(10.9em, -8.6em) rotate(0deg) scale(.5); } }
+@keyframes ew-ruta-2 { 0% { opacity: 0; transform: translate(-1.3em, 0em) rotate(0deg) scale(.3); } 9% { opacity: 1; } 10% { transform: translate(0em, 0em) rotate(0deg) scale(.9); } 17.6% { transform: translate(.34em, 0em) rotate(0deg) scale(1); } 25.2% { transform: translate(1.48em, 0em) rotate(0deg) scale(1); } 32.8% { transform: translate(3.26em, 0em) rotate(0deg) scale(1); } 40.4% { transform: translate(4.98em, 0em) rotate(0deg) scale(1); } 48% { transform: translate(6.42em, 0em) rotate(0deg) scale(1); } 55.6% { transform: translate(7.66em, 0em) rotate(0deg) scale(1); } 63.2% { transform: translate(8.64em, 0em) rotate(0deg) scale(1); } 70.8% { transform: translate(9.31em, 0em) rotate(0deg) scale(1); } 78.4% { transform: translate(9.69em, 0em) rotate(0deg) scale(1); } 86% { opacity: 1; transform: translate(9.8em, 0em) rotate(0deg) scale(1); } 100% { opacity: 0; transform: translate(10.9em, 0em) rotate(0deg) scale(.5); } }
+@keyframes ew-ruta-3 { 0% { opacity: 0; transform: translate(-1.3em, .9em) rotate(0deg) scale(.3); } 9% { opacity: 1; } 10% { transform: translate(0em, .9em) rotate(0deg) scale(.9); } 17.6% { transform: translate(.34em, .91em) rotate(1.4deg) scale(1); } 25.2% { transform: translate(1.48em, 1.14em) rotate(6.9deg) scale(1); } 32.8% { transform: translate(3.26em, 2.37em) rotate(16.6deg) scale(1); } 40.4% { transform: translate(4.98em, 4.88em) rotate(20.7deg) scale(1); } 48% { transform: translate(6.42em, 6.99em) rotate(17.1deg) scale(1); } 55.6% { transform: translate(7.66em, 8.05em) rotate(10.6deg) scale(1); } 63.2% { transform: translate(8.64em, 8.45em) rotate(5.2deg) scale(1); } 70.8% { transform: translate(9.31em, 8.58em) rotate(2deg) scale(1); } 78.4% { transform: translate(9.69em, 8.6em) rotate(.4deg) scale(1); } 86% { opacity: 1; transform: translate(9.8em, 8.6em) rotate(0deg) scale(1); } 100% { opacity: 0; transform: translate(10.9em, 8.6em) rotate(0deg) scale(.5); } }

@@ -1,0 +1,357 @@
+/* Escena «redes» (servicio 03 · Redes sociales profesionales): del calendario a la publicación y a la conversación.
+   Marcado y línea de tiempo en assets/js/escenas/redes.js. Lienzo de 44 x 30 em; todas las clases y @keyframes llevan el prefijo er-.
+   Las posiciones van en em del lienzo; donde una pieza común cambia su font-size (e-tag 1.3, e-btn 1.2, e-mini 1.1) se divide con calc().
+   Capas (z-index): calendario 1 · borrador 3 · comentarios 4 · editor y móvil 5 · pieza 6 · etiquetas y reacciones 7 · ondas 8 · cursor 9 */
+.er { position: absolute; inset: 0; }
+
+/* ---------- 1 · Calendario ---------- */
+.er-cal { left: 2.4em; top: 3em; z-index: 1; width: 39.2em; height: 24em; opacity: 0; transform: translateY(2em) scale(.96); transform-origin: 50% 100%; transition: transform .8s var(--e-ease), opacity .5s; }
+.f1 .er-cal { opacity: 1; transform: none; }
+.f2 .er-cal { opacity: .5; transform: translateX(-1.2em) scale(.95); transform-origin: 50% 50%; transition: transform .9s var(--e-ease), opacity .6s; }
+.f3 .er-cal { opacity: 0; transform: translateX(-3.4em) scale(.92); transition: transform .7s var(--e-ease), opacity .4s; }
+/* Con la publicación ya programada el calendario se retira: así el paso al móvil no mezcla tres planos */
+.er.is-prog .er-cal { opacity: 0; transition: transform .9s var(--e-ease), opacity .45s; }
+.er-cal__nav { display: flex; gap: .4em; margin-left: auto; }
+.er-cal__nav i { width: 1.9em; height: 1.2em; border-radius: .4em; background: var(--e-raya); }
+.er-sem, .er-dias { display: grid; grid-template-columns: repeat(7, 5em); gap: .3em; padding: 0 1.2em; }
+.er-sem { align-items: center; height: 2.1em; }
+.er-sem b { padding-left: .5em; font-size: 1.1em; font-weight: 600; line-height: 1; color: var(--e-gris); opacity: 0; transform: translateY(.5em); transition: opacity .4s, transform .5s var(--e-ease); transition-delay: calc(var(--c) * 45ms + 200ms); }
+.f1 .er-sem b { opacity: 1; transform: none; }
+.er-dias { grid-auto-rows: 3.3em; }
+/* Las casillas llegan en diagonal, desde el lunes de la primera semana */
+.er-d { position: relative; border-radius: .7em; background: #f1f5fa; opacity: 0; transform: scale(.8); transition: opacity .35s, transform .5s var(--e-rebote); transition-delay: calc((var(--r) + var(--c)) * 42ms + 260ms); }
+.f1 .er-d { opacity: 1; transform: none; }
+.er-d > b { position: absolute; left: .6em; top: .38em; z-index: 1; font-size: 1.05em; font-weight: 600; line-height: 1; color: var(--e-gris); font-variant-numeric: tabular-nums; }
+.er-d--o { background: #f6f8fc; }
+.er-d--f { background: #f8fafd; }
+.er-d--f > b { opacity: .4; }
+/* Hoy: el número va sobre un círculo azul */
+.er-d--hoy > b { color: #fff; }
+.er-d--hoy > b::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: 1.56em; height: 1.56em; margin: -.8em 0 0 -.78em; border-radius: 50%; background: var(--e-azul); }
+/* Publicaciones ya programadas: pastillas que caen en su día */
+.er-p, .er-plan { position: absolute; left: .35em; right: .35em; bottom: .35em; display: flex; align-items: center; gap: .3em; height: 1.45em; padding: 0 .4em; border-radius: .45em; background: var(--e-azul-s); color: var(--e-azul); }
+.er .er-p .ic, .er .er-plan .ic { width: 1em; height: 1em; stroke-width: 2.2; }
+.er-p > i, .er-plan > i { flex: 1; height: .34em; border-radius: 99px; background: currentColor; opacity: .4; }
+.er-p--a { background: var(--e-azul); color: #fff; }
+.er-p--a > i { opacity: .65; }
+.er-p { opacity: 0; }
+.f1 .er-p { animation: er-cae .62s var(--e-rebote) both; animation-delay: calc(var(--j) * 95ms + 900ms); }
+@keyframes er-cae { from { opacity: 0; transform: translateY(-1.3em) scale(.7); } 50% { opacity: 1; } to { opacity: 1; transform: none; } }
+/* Las casillas por las que pasa el borrador se encienden un instante */
+.er-d--p1::after, .er-d--p2::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(26, 111, 214, .16); opacity: 0; transition: opacity .22s; }
+.er-d.is-paso::after { opacity: 1; }
+/* El día elegido: se ofrece (hueco), recibe la pastilla y se queda marcado (aro) */
+.er-hueco { position: absolute; inset: 0; border: .14em dashed var(--e-azul); border-radius: inherit; background: rgba(26, 111, 214, .08); opacity: 0; transform: scale(.86); transition: opacity .3s, transform .5s var(--e-rebote); }
+.er-d--meta.is-diana .er-hueco { opacity: 1; transform: none; }
+.er-d--meta.is-dentro .er-hueco { opacity: 0; transition: opacity .25s; }
+.er-aro { position: absolute; inset: 0; border-radius: inherit; background: #fff; box-shadow: inset 0 0 0 .16em var(--e-azul), 0 .8em 1.4em -.8em rgba(15, 60, 130, .5); opacity: 0; transition: opacity .3s; }
+.er-d--meta.is-dentro { z-index: 2; animation: er-dia .55s var(--e-ease); }
+.er-d--meta.is-dentro .er-aro { opacity: 1; }
+@keyframes er-dia { 35% { transform: scale(1.12); } }
+.er-plan { z-index: 1; background: var(--e-azul); color: #fff; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .5s var(--e-rebote); }
+.er-plan > i { opacity: .65; }
+.er-d--meta.is-dentro .er-plan { opacity: 1; transform: none; transition-delay: .08s; }
+
+/* El borrador: espera en la esquina, el cursor lo levanta, lo lleva a su día y lo suelta */
+.er-bor { left: 30.8em; top: 23.6em; z-index: 3; width: 11.8em; height: 4.6em; border-radius: 1.2em; opacity: 0; transform: translate(3em, 3.4em) rotate(14deg); transition: transform .8s var(--e-rebote) .55s, opacity .4s .55s; }
+.er-bor::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: var(--e-s2), 0 0 0 .14em rgba(26, 111, 214, .5); opacity: 0; transition: opacity .25s; }
+.er-bor__ic { position: absolute; left: .8em; top: .8em; display: grid; place-items: center; width: 3em; height: 3em; border-radius: .8em; background: var(--e-azul-s); color: var(--e-azul); }
+.er .er-bor__ic .ic { width: 1.5em; height: 1.5em; stroke-width: 2; }
+.er-bor__t { position: absolute; left: calc(4.5em / 1.1); top: calc(1.05em / 1.1); }
+.er-bor__l { position: absolute; left: 4.5em; top: 2.85em; width: 5.2em; }
+.f1 .er-bor { opacity: 1; transform: rotate(4deg); }
+.er-bor.is-cogido { transform: translate(-.2em, -.5em) rotate(1deg) scale(1.06); transition: transform .28s var(--e-ease); }
+.er-bor.is-cogido::after { opacity: 1; }
+.er-bor.is-viaje { transform: translate(-9.4em, -9.05em) rotate(-5deg) scale(.82); transition: transform .9s cubic-bezier(.5, 0, .2, 1); }
+.er-bor.is-suelto { opacity: 0; transform: translate(-9.4em, -8.5em) scale(.36); transition: transform .3s cubic-bezier(.5, 0, .9, .5), opacity .2s .1s; }
+/* Mientras viaja, su sitio queda marcado; al soltarlo, el hueco se cierra */
+.er-bor-hueco { position: absolute; left: 30.8em; top: 23.6em; z-index: 2; width: 11.8em; height: 4.6em; border: .14em dashed rgba(26, 111, 214, .5); border-radius: 1.2em; opacity: 0; transform: rotate(4deg) scale(.94); transition: opacity .3s, transform .45s var(--e-ease); }
+.er-bor.is-viaje ~ .er-bor-hueco { opacity: 1; transform: rotate(4deg); }
+.er-bor.is-suelto ~ .er-bor-hueco { opacity: 0; transform: rotate(4deg) scale(.86); }
+
+/* Etiquetas de estado */
+.er-tag { z-index: 7; opacity: 0; transform: translateY(.5em) scale(.6); transform-origin: 0 100%; transition: opacity .2s, transform .3s var(--e-ease); }
+.er-tag.is-on { opacity: 1; transform: none; transition: opacity .25s, transform .6s var(--e-rebote); }
+.er-tag--plan { left: calc(30.4em / 1.3); top: calc(15.7em / 1.3); }
+.er-tag--plan.is-on { transform: rotate(-1deg); }
+.f2 .er-tag--plan { opacity: 0; transform: translateY(-.5em) scale(.8); transition: opacity .25s, transform .35s var(--e-ease); }
+.er-tag--pub { left: calc(22em / 1.3); top: calc(3.3em / 1.3); rotate: -2deg; transform: translateX(-2.6em) scale(.7); transform-origin: 0 50%; }
+
+/* Cursor: cada parada es una clase (las posteriores pisan a las anteriores); --t y --c son la duración y la curva del tramo.
+   Se coloca con la propiedad translate (no con transform) para que el encogido del clic, que usa scale, no lo desplace: el orden
+   es translate · scale · transform, así que con translate el cursor se encoge sobre su propia punta y no hacia el origen del lienzo */
+.er .e-cur { opacity: 0; translate: 41em 30.5em; transform-origin: 21% 14%; transition: translate var(--t, .8s) var(--c, var(--e-ease)), opacity .3s, scale .16s; }
+.er .e-cur.is-1 { opacity: 1; translate: 36.76em 26.02em; --t: .72s; }
+.er .e-cur.is-agarra { scale: .86; }
+.er .e-cur.is-2 { translate: 27.56em 17.47em; --t: .9s; --c: cubic-bezier(.5, 0, .2, 1); }
+.er .e-cur.is-3 { translate: 30.2em 20.9em; --t: .7s; --c: var(--e-ease); }
+.er .e-cur.is-3b { translate: 21.9em 23.9em; --t: .9s; }
+.er .e-cur.is-4 { translate: 14.26em 24.62em; --t: .62s; }
+.er .e-cur.is-5 { translate: 16.71em 24.62em; --t: .36s; }
+.er .e-cur.is-6 { translate: 35.56em 25.17em; --t: .8s; }
+.er .e-cur.is-7 { translate: 33.6em 27.2em; --t: 1s; }
+.er .e-cur.is-8 { translate: 29.96em 20.22em; --t: .62s; }
+/* Con todo atendido el cursor se retira: la imagen final queda limpia */
+.er .e-cur.is-9 { opacity: 0; translate: 38.6em 28.4em; --t: .8s; transition-delay: 0s, .3s, 0s; }
+.er-onda { z-index: 8; }
+.er-onda--1 { left: 27.3em; top: 16.85em; width: 4.6em; height: 4.6em; margin: -2.3em 0 0 -2.3em; }
+.er-onda--2 { left: 14.4em; top: 24.55em; }
+.er-onda--3 { left: 16.85em; top: 24.55em; }
+.er-onda--4 { left: 36em; top: 25.4em; }
+.er-onda--5 { left: 30.4em; top: 20.5em; }
+
+/* ---------- 2 · Editor: crece desde la casilla elegida (su origen es el centro de esa casilla) ---------- */
+.er-ed { left: 6.4em; top: 2.2em; z-index: 5; width: 35.2em; height: 25.6em; box-shadow: var(--e-s2); opacity: 0; transform: scale(.142, .129); transform-origin: 20.9em 14.65em; transition: transform .75s cubic-bezier(.2, .85, .25, 1), opacity .25s; }
+.f2 .er-ed { opacity: 1; transform: none; }
+.f3 .er-ed { opacity: 0; transform: translateX(2.4em) scale(.97); transition: transform .6s var(--e-ease), opacity .26s; }
+/* Mientras se abre conserva el aro azul de la casilla, que se va apagando */
+.er-ed::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 .22em var(--e-azul); opacity: 1; transition: opacity .5s .15s; pointer-events: none; }
+.f2 .er-ed::after { opacity: 0; }
+/* El contenido espera a que la ventana tenga ya su forma (así no se ve aplastado mientras crece) */
+.er-ed > * { opacity: 0; transition: opacity .3s; }
+.f2 .er-ed > * { opacity: 1; transition-delay: .2s; }
+.er-lienzo { position: absolute; left: 1.6em; top: 4.4em; width: 15.6em; height: 15.6em; border-radius: 1.03em; background: #edf2f8 radial-gradient(rgba(26, 111, 214, .2) .09em, transparent .11em) 0 0 / 1.3em 1.3em; box-shadow: inset 0 0 0 .1em var(--e-raya); }
+/* Barra de color: tres muestras y el aro que marca la elegida */
+.er-tb { position: absolute; left: 3.9em; top: 20.9em; display: flex; align-items: center; gap: .75em; width: 11em; height: 2.9em; padding: 0 .8em; border-radius: 1em; background: #f3f6fb; box-shadow: inset 0 0 0 .1em var(--e-raya); }
+.er-mu { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; transform: scale(0); transition: transform .45s var(--e-rebote); }
+.er-mu--1 { background: #131416; }
+.er-mu--2 { background: #6cb8ff; }
+.er-mu--3 { background: var(--e-azul); }
+.f2 .er-mu { transform: none; transition-delay: calc(var(--i) * 80ms + .65s); }
+.er-anillo { position: absolute; left: .5em; top: .3em; width: 2.3em; height: 2.3em; border-radius: 50%; box-shadow: inset 0 0 0 .16em var(--e-azul); opacity: 0; transform: scale(.5); transition: transform .45s var(--e-rebote), opacity .25s; }
+.f2 .er-anillo { opacity: 1; transform: none; transition-delay: 1s; }
+.er.is-c2 .er-anillo { transform: translateX(2.45em); transition-delay: 0s; }
+.er.is-c3 .er-anillo { transform: translateX(4.9em); transition-delay: 0s; }
+/* La muestra pulsada se hunde un instante */
+.er.is-c2 .er-mu--2, .er.is-c3 .er-mu--3 { animation: er-toque .45s var(--e-rebote); }
+@keyframes er-toque { 35% { transform: scale(.76); } }
+.er-tb__raya { flex: none; width: .1em; height: 1.4em; background: var(--e-raya-2); }
+.er-tb__aa { font-size: 1.2em; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: var(--e-gris); }
+/* Columna de texto: el pie que se escribe, la fecha que viene del calendario y el botón */
+.er-col__t { position: absolute; left: calc(18.8em / 1.1); top: calc(4.55em / 1.1); }
+.er-col__t--f { top: calc(15.15em / 1.1); }
+.er-pie { position: absolute; left: 18.8em; top: 6.3em; width: 14.8em; height: 7.4em; border-radius: 1em; background: #fff; box-shadow: inset 0 0 0 .1em var(--e-raya-2); }
+.er-pie::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .14em var(--e-azul), 0 0 0 .3em rgba(26, 111, 214, .14); opacity: 0; transition: opacity .3s; }
+.er.is-pie .er-pie::after { opacity: 1; }
+.er.is-pie-fin .er-pie::after { opacity: 0; }
+.er-l { position: absolute; left: 1.2em; height: .8em; border-radius: 99px; background: var(--e-raya-2); clip-path: inset(0 100% 0 0 round 99px); }
+.er-l--1 { top: 1.35em; width: 12.4em; }
+.er-l--2 { top: 3.05em; width: 9.6em; }
+.er-l--3 { top: 4.75em; width: 5.6em; background: rgba(26, 111, 214, .3); }
+/* Un segundo de escritura a ritmo de tecla: cada línea avanza a saltos y el cursor de texto va con ella */
+.er.is-pie .er-l--1 { animation: er-tecla .45s steps(18, end) both; }
+.er.is-pie .er-l--2 { animation: er-tecla .348s steps(14, end) .45s both; }
+.er.is-pie .er-l--3 { animation: er-tecla .202s steps(8, end) .798s both; }
+@keyframes er-tecla { from { clip-path: inset(0 100% 0 0 round 99px); } to { clip-path: inset(0 0 0 0 round 99px); } }
+.er-car { position: absolute; left: 1.2em; top: 1.2em; width: .16em; height: 1.1em; border-radius: .1em; background: var(--e-azul); opacity: 0; }
+.er.is-pie .er-car { animation: er-car 1s linear both, er-parpadeo .8s steps(1) 1s infinite; }
+@keyframes er-car {
+  0% { opacity: 1; transform: translate(0, 0); animation-timing-function: steps(18, end); }
+  45% { opacity: 1; transform: translate(12.55em, 0); animation-timing-function: steps(1, start); }
+  45.01% { opacity: 1; transform: translate(0, 1.7em); animation-timing-function: steps(14, end); }
+  79.8% { opacity: 1; transform: translate(9.75em, 1.7em); animation-timing-function: steps(1, start); }
+  79.81% { opacity: 1; transform: translate(0, 3.4em); animation-timing-function: steps(8, end); }
+  100% { opacity: 1; transform: translate(5.75em, 3.4em); }
+}
+@keyframes er-parpadeo { 50% { opacity: 0; } }
+.er.is-pie-fin .er-car { animation: none; opacity: 0; }
+.er-fecha { position: absolute; left: 18.8em; top: 16.9em; display: flex; align-items: center; gap: .6em; width: 14.8em; height: 2.9em; padding: 0 .9em; border-radius: .9em; box-shadow: inset 0 0 0 .1em var(--e-raya-2); color: var(--e-azul); }
+.er .er-fecha .ic { width: 1.5em; height: 1.5em; }
+/* Al abrirse el editor la fecha llega ya puesta desde el calendario: un destello lo recuerda */
+.er-fecha::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(26, 111, 214, .1); box-shadow: inset 0 0 0 .14em var(--e-azul); opacity: 0; }
+.f2 .er-fecha::after { animation: er-destello 1.1s var(--e-ease) .5s both; }
+@keyframes er-destello { 0% { opacity: 0; } 25%, 55% { opacity: 1; } 100% { opacity: 0; } }
+.er-fecha b { font-size: 1.25em; font-weight: 600; line-height: 1; color: var(--e-tinta); white-space: nowrap; }
+/* Programar → Programado: el botón se hunde al pulsarlo y cambia de rótulo con su visto bueno */
+.er-prog { position: absolute; right: calc(1.6em / 1.2); top: calc(21em / 1.2); display: inline-grid; align-items: center; justify-items: center; height: calc(2.7em / 1.2); padding: 0 1.05em; border-radius: .75em; box-shadow: 0 .9em 1.3em -.8em rgba(26, 111, 214, .9); transition: opacity .3s, transform .16s var(--e-ease), background-color .2s; }
+.f2 .er-ed > .er-prog { transition-delay: .2s, 0s, 0s; }
+.er-prog > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .45em; transition: opacity .25s, transform .4s var(--e-ease); }
+.er .er-prog .ic { width: 1.15em; height: 1.15em; stroke-width: 2.1; }
+.er-prog__b { opacity: 0; transform: translateY(.7em); }
+.er-prog .e-ok { width: 1.2em; height: 1.2em; background: #fff; color: var(--e-azul); }
+.er-prog .e-ok svg { width: .8em; height: .8em; stroke-width: 3.6; }
+.er-prog.is-sobre { background-color: #3187ea; }
+.er-prog.is-pulsado { transform: scale(.93); }
+.er.is-prog .er-prog { background-color: var(--e-azul); }
+.er.is-prog .er-prog__a { opacity: 0; transform: translateY(-.7em); transition: opacity .12s, transform .3s var(--e-ease); }
+.er.is-prog .er-prog__b { opacity: 1; transform: none; transition-delay: .1s; }
+
+/* ---------- La pieza: se compone en el lienzo del editor y, ya publicada, vuela a la pantalla del móvil ---------- */
+.er-pieza { position: absolute; left: 5.7em; top: 8.2em; z-index: 6; width: 13.6em; height: 13.6em; transform: translate(2.3em, -1.6em) scale(1.147); transform-origin: 0 0; }
+.f3 .er-pieza { transform: none; transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.er-pieza::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: .9em; box-shadow: var(--e-s2); opacity: 0; }
+.f3 .er-pieza::after { animation: er-vuelo .9s ease-in-out both; }
+@keyframes er-vuelo { 30%, 60% { opacity: 1; } to { opacity: 0; } }
+.er-pieza__in { position: absolute; inset: 0; border-radius: .9em; overflow: hidden; }
+.er-velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 20, 40, 0) 52%, rgba(8, 20, 40, .3)); opacity: 0; transition: opacity .6s .9s; }
+.f2 .er-velo { opacity: 1; }
+.er-foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; clip-path: inset(0 100% 0 0); transform: scale(1.2); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), transform 1.3s var(--e-ease); }
+.f2 .er-foto { clip-path: inset(0 0 0 0); transform: none; transition-delay: .55s; }
+.er-arco { position: absolute; right: -3em; top: -3em; z-index: 1; width: 8.4em; height: 8.4em; border-radius: 50%; box-shadow: inset 0 0 0 .2em rgba(255, 255, 255, .9); transform: scale(0); transition: transform .7s var(--e-rebote); }
+.f2 .er-arco { transform: none; transition-delay: 1.3s; }
+.er-sello { position: absolute; right: .8em; top: .8em; z-index: 1; display: grid; place-items: center; width: 2.7em; height: 2.7em; border-radius: 50%; background: #fff; color: #131416; box-shadow: 0 .5em 1em -.4em rgba(8, 20, 40, .5); transform: scale(0) rotate(-120deg); transition: transform .7s var(--e-rebote); }
+.er .er-sello .ic { width: 1.75em; height: 1.75em; stroke-width: 2; }
+.f2 .er-sello { transform: none; transition-delay: 1.2s; }
+.er.is-c2 .er-sello { color: #3d9bf0; }
+.er.is-c3 .er-sello { color: var(--e-azul); }
+.er-panel { position: absolute; left: .7em; right: .7em; bottom: .7em; z-index: 1; height: 4.9em; padding: .85em 1em 0; border-radius: .8em; background-color: #131416; color: #fff; transform: translateY(6.4em); transition: transform .7s var(--e-rebote), background-color .3s; }
+.f2 .er-panel { transform: none; transition-delay: 1s, 0s; }
+.er.is-c2 .er-panel { background-color: #6cb8ff; }
+.er.is-c3 .er-panel { background-color: var(--e-azul); }
+.er-lema { display: block; font-size: 1.42em; font-weight: 700; line-height: 1.12; letter-spacing: -.03em; white-space: nowrap; }
+.er-lema span { display: block; margin-bottom: -.12em; padding-bottom: .12em; overflow: hidden; }
+.er-lema span i { display: block; font-style: normal; transform: translateY(115%); transition: transform .6s var(--e-ease); }
+.f2 .er-lema span i { transform: none; transition-delay: 1.35s; }
+.f2 .er-lema span + span i { transition-delay: 1.45s; }
+/* Sobre el azul claro el lema va en tinta oscura: es una segunda copia que se funde encima (así no se anima el color del texto) */
+.er-lema--o { position: absolute; left: calc(1em / 1.42); top: calc(.85em / 1.42); color: #0c1b33; opacity: 0; transition: opacity .3s; }
+.er.is-c2 .er-lema--o { opacity: 1; }
+.er.is-c3 .er-lema--o { opacity: 0; }
+/* Guías de ajuste: se encienden un instante cuando el panel encaja en su sitio */
+.er-guia { position: absolute; z-index: 2; background: #2f8cff; opacity: 0; }
+.er-guia--v { left: .64em; top: 0; bottom: 0; width: .12em; }
+.er-guia--h { left: 0; right: 0; top: 7.94em; height: .12em; }
+.f2 .er-guia--v { animation: er-guia-v .8s var(--e-ease) 1.42s both; }
+.f2 .er-guia--h { animation: er-guia-h .8s var(--e-ease) 1.5s both; }
+@keyframes er-guia-v { 0% { opacity: 0; transform: scaleY(0); } 25%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes er-guia-h { 0% { opacity: 0; transform: scaleX(0); } 25%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+/* Marco de selección del panel mientras se coloca y se le prueba el color */
+.er-sel { position: absolute; inset: -.32em; border-radius: 1em; box-shadow: inset 0 0 0 .12em #2f8cff; opacity: 0; transition: opacity .2s; }
+.er-sel > i { position: absolute; width: .62em; height: .62em; border-radius: .14em; background: #fff; box-shadow: inset 0 0 0 .12em #2f8cff; }
+.er-sel > i:nth-child(1) { left: -.25em; top: -.25em; }
+.er-sel > i:nth-child(2) { right: -.25em; top: -.25em; }
+.er-sel > i:nth-child(3) { left: -.25em; bottom: -.25em; }
+.er-sel > i:nth-child(4) { right: -.25em; bottom: -.25em; }
+.f2 .er-sel { opacity: 1; transition-delay: 1.05s; }
+.er.is-pie .er-sel { opacity: 0; transition-delay: 0s; }
+
+/* ---------- 3 · Móvil: sangra por abajo; la pieza cae en su pantalla ---------- */
+.er-tel { position: absolute; left: 4.6em; top: 2.4em; z-index: 5; width: 15.8em; height: 31em; border-radius: 2.7em; background: #131416; box-shadow: var(--e-s2); opacity: 0; transform: translateY(3.4em) scale(.94); transition: transform .9s var(--e-ease) .06s, opacity .4s .1s; }
+.er-tel::before { content: ""; position: absolute; inset: .5em; border-radius: 2.2em; background: #fff; }
+.f3 .er-tel { opacity: 1; transform: none; }
+.er-tel__notch { position: absolute; left: 5.7em; top: 1.1em; width: 4.4em; height: 1.05em; border-radius: 99px; background: #131416; }
+.er-tel__av { position: absolute; left: 1.2em; top: 2.8em; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--e-azul); color: #fff; transform: scale(0); transition: transform .5s var(--e-rebote); }
+.er .er-tel__av .ic { width: 1.5em; height: 1.5em; stroke-width: 2.1; }
+.f3 .er-tel__av { transform: none; transition-delay: .5s; }
+.er-tel__l { position: absolute; left: 4.1em; height: .7em; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--e-ease); }
+.er-tel__l--1 { top: 3.2em; width: 5.2em; }
+.er-tel__l--2 { top: 4.3em; width: 3.4em; }
+.f3 .er-tel__l { transform: none; transition-delay: .58s; }
+.f3 .er-tel__l--2 { transition-delay: .66s; }
+.er-acc { position: absolute; top: 20.1em; display: grid; place-items: center; width: 1.9em; height: 1.9em; color: var(--e-tinta); opacity: 0; transform: translateY(.6em); transition: opacity .3s, transform .5s var(--e-rebote); }
+.er .er-acc .ic { width: 1.8em; height: 1.8em; stroke-width: 1.7; }
+.er-acc--like { left: 1.3em; }
+.er-acc--com { left: 4.1em; }
+.er-acc--env { left: 6.9em; }
+.f3 .er-acc { opacity: 1; transform: none; transition-delay: .62s; }
+.f3 .er-acc--com { transition-delay: .7s; }
+.f3 .er-acc--env { transition-delay: .78s; }
+.er.is-likes .er-acc--like { color: var(--e-azul); animation: er-pulso .5s var(--e-ease); }
+.er.is-likes .er-acc--like .ic { fill: rgba(26, 111, 214, .18); }
+@keyframes er-pulso { 40% { transform: scale(1.4) rotate(-10deg); } }
+.er-acc--com.is-ping { animation: er-pulso .45s var(--e-ease); }
+.er-tel__p { position: absolute; left: 1.3em; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--e-ease); }
+.er-tel__p--1 { top: 22.9em; width: 8em; }
+.er-tel__p--2 { top: 24.3em; width: 11.6em; }
+.er-tel__p--3 { top: 25.7em; width: 6.4em; }
+.f3 .er-tel__p { transform: none; transition-delay: .74s; }
+.f3 .er-tel__p--2 { transition-delay: .82s; }
+.f3 .er-tel__p--3 { transition-delay: .9s; }
+/* Indicador de actividad: el punto del icono de comentarios late mientras hay conversación */
+.er-dot { position: absolute; right: -.15em; top: -.1em; width: .8em; height: .8em; border-radius: 50%; background: var(--e-azul); box-shadow: 0 0 0 .16em #fff; transform: scale(0); transition: transform .45s var(--e-rebote); }
+.er-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 .14em var(--e-azul); opacity: 0; }
+.er.is-act .er-dot { transform: none; }
+.er.is-act .er-dot::after { animation: er-halo 1.8s var(--e-ease) infinite; }
+@keyframes er-halo { from { opacity: .7; transform: scale(1); } 70%, to { opacity: 0; transform: scale(2.6); } }
+
+/* Reacciones: al pulsar «me gusta» suben burbujas por la foto; nacen detrás del panel del lema, así que nunca lo tapan */
+.er-like { position: absolute; left: calc(var(--x0) - 1.15em); top: 8.5em; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--e-azul); color: #fff; box-shadow: 0 0 0 .14em #fff, 0 .6em 1em -.3em rgba(8, 20, 40, .6); opacity: 0; }
+.er .er-like .ic { width: 1.3em; height: 1.3em; stroke-width: 2.2; }
+.er-like--1 { --x0: 2.3em; --x: .7em; --y: -7.2em; --g: 9deg; --s: 1; }
+.er-like--2 { --x0: 7em; --x: .5em; --y: -4.9em; --g: -8deg; --s: .8; background: #fff; color: var(--e-azul); }
+.er-like--3 { --x0: 4.7em; --x: .8em; --y: -6.2em; --g: -6deg; --s: 1.04; }
+.er-like--4 { --x0: 2.6em; --x: .4em; --y: -6.6em; --g: 7deg; --s: .84; background: #fff; color: var(--e-azul); }
+.er-like--5 { --x0: 6.7em; --x: .6em; --y: -4.6em; --g: 10deg; --s: .76; }
+.er.is-likes .er-like { animation: er-sube 3.2s cubic-bezier(.3, .5, .45, 1) infinite; }
+.er.is-likes .er-like--2 { animation-delay: .6s; }
+.er.is-likes .er-like--3 { animation-delay: 1.25s; }
+.er.is-likes .er-like--4 { animation-delay: 1.85s; }
+.er.is-likes .er-like--5 { animation-delay: 2.5s; }
+@keyframes er-sube {
+  0% { opacity: 1; transform: translate(0, 0) scale(calc(var(--s) * .7)); }
+  60% { opacity: 1; transform: translate(calc(var(--x) * .7), calc(var(--y) * .66)) scale(var(--s)) rotate(calc(var(--g) * .6)); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(calc(var(--s) * .86)) rotate(var(--g)); }
+}
+/* En la imagen fija no hay corriente de reacciones: quedan dos, quietas, a media subida */
+.sx__c.is-estatica .er .er-like { animation: none; }
+.sx__c.is-estatica .er.is-likes .er-like--1 { opacity: 1; transform: translate(.5em, -5.2em) rotate(6deg); }
+.sx__c.is-estatica .er.is-likes .er-like--2 { opacity: 1; transform: translate(.2em, -2.6em) scale(.8) rotate(-6deg); }
+
+/* ---------- Conversación: los comentarios salen de detrás del móvil; se responde al segundo ---------- */
+.er-com { position: absolute; z-index: 4; display: flex; align-items: flex-start; gap: .6em; opacity: 0; transform: translateX(-7em) scale(.86); transform-origin: 0 50%; transition: transform .7s var(--e-rebote), opacity .3s; }
+.er-com.is-on { opacity: 1; transform: none; }
+.er-com--a { left: 22em; top: 7.4em; width: 18.4em; }
+.er-com--b { left: 23.4em; top: 14.4em; width: 18.2em; }
+.er-com__av { flex: none; display: grid; place-items: center; width: 2.4em; height: 2.4em; margin-top: .4em; border-radius: 50%; background: #b3c5db; color: #fff; }
+.er .er-com__av .ic { width: 1.45em; height: 1.45em; stroke-width: 2; }
+.er-com--b .er-com__av { background: #94add0; }
+.er-com__b { position: relative; flex: 1; display: grid; gap: .62em; padding: 1em 1.1em; border-radius: .5em 1.3em 1.3em 1.3em; background: #fff; box-shadow: var(--e-s1); }
+.er-com__b .e-sk { transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--e-ease); }
+.er-com.is-on .er-com__b .e-sk { transform: none; transition-delay: .2s; }
+.er-com.is-on .er-com__b .e-sk:nth-child(2) { transition-delay: .28s; }
+.er-com.is-on .er-com__b .e-sk:nth-child(3) { transition-delay: .36s; }
+/* Punto de «sin atender»: cada comentario llega con el suyo y lo pierde cuando se le da respuesta (o un «me gusta») */
+.er-com__b::before { content: ""; position: absolute; right: .85em; top: .85em; width: .72em; height: .72em; border-radius: 50%; background: var(--e-azul); box-shadow: 0 0 0 .22em rgba(26, 111, 214, .16); transform: scale(0); transition: transform .4s var(--e-rebote); }
+.er-com.is-on .er-com__b::before { transform: none; transition-delay: .5s; }
+.er-com--a.is-gusta .er-com__b::before, .er.is-esc-fin .er-com--b .er-com__b::before { transform: scale(0); transition: transform .25s var(--e-ease); }
+.er-com__like { position: absolute; right: .9em; bottom: -.8em; display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--e-azul); color: #fff; box-shadow: 0 0 0 .18em #fff, 0 .6em 1em -.4em rgba(15, 60, 130, .6); transform: scale(0); transition: transform .5s var(--e-rebote); }
+.er .er-com__like .ic { width: 1.05em; height: 1.05em; stroke-width: 2.4; }
+.er-com--a.is-gusta .er-com__like { transform: none; }
+.er-resp { position: absolute; left: calc(26.7em / 1.2); top: calc(19.15em / 1.2); z-index: 4; font-size: 1.2em; font-weight: 600; line-height: 1.25; color: var(--e-azul); opacity: 0; transform: translateY(-.5em); transition: opacity .3s, transform .45s var(--e-ease); }
+.er-resp.is-on { opacity: 1; transform: none; }
+.er-resp::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.06em; height: .1em; border-radius: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s var(--e-ease); }
+.er-resp.is-sobre::after { transform: none; }
+.er-resp.is-hecho::after { transform: scaleX(0); transform-origin: 100% 50%; }
+.er-resp.is-hecho { color: var(--e-gris); }
+.er-hilo { position: absolute; left: 24.6em; top: 17.5em; z-index: 3; width: 1.5em; height: 5.9em; border: solid rgba(26, 111, 214, .38); border-width: 0 0 .14em .14em; border-radius: 0 0 0 1.1em; clip-path: inset(0 0 100% 0); transition: clip-path .5s var(--e-ease); }
+.er.is-rep .er-hilo { clip-path: inset(0 0 0 0); }
+.er-rep { position: absolute; left: 26.4em; top: 21.6em; z-index: 4; display: flex; align-items: flex-start; gap: .6em; width: 15.2em; }
+.er-rep__av { flex: none; display: grid; place-items: center; width: 2.4em; height: 2.4em; margin-top: .4em; border-radius: 50%; background: var(--e-azul); color: #fff; box-shadow: 0 0 0 .18em #fff; transform: scale(0); transition: transform .5s var(--e-rebote); }
+.er .er-rep__av .ic { width: 1.55em; height: 1.55em; stroke-width: 2.1; }
+.er-rep__b { position: relative; flex: 1; height: 4.3em; border-radius: .5em 1.3em 1.3em 1.3em; background: var(--e-azul); box-shadow: 0 1.6em 2.4em -1.3em rgba(15, 60, 130, .75); opacity: 0; transform: scale(.25, .2); transform-origin: 0 0; transition: transform .55s var(--e-rebote), opacity .2s; }
+.er.is-rep .er-rep__av { transform: none; transition-delay: .1s; }
+.er.is-rep .er-rep__b { opacity: 1; transform: none; transition-delay: .2s; }
+/* Primero los tres puntos de «escribiendo», después las líneas, a ritmo de tecla */
+.er-rep__pts { position: absolute; left: 1.1em; top: 1.8em; display: flex; gap: .45em; transition: opacity .2s; }
+.er-rep__pts i { width: .7em; height: .7em; border-radius: 50%; background: #fff; opacity: .5; }
+.er.is-rep .er-rep__pts i { animation: er-pts 1s ease-in-out .25s infinite; }
+.er.is-rep .er-rep__pts i:nth-child(2) { animation-delay: .4s; }
+.er.is-rep .er-rep__pts i:nth-child(3) { animation-delay: .55s; }
+@keyframes er-pts { 0%, 60%, 100% { opacity: .5; transform: none; } 30% { opacity: 1; transform: translateY(-.45em); } }
+.er.is-esc .er-rep__pts { opacity: 0; }
+.er.is-esc .er-rep__pts i { animation: none; }
+.er-rl { position: absolute; left: 1.1em; height: .8em; border-radius: 99px; background: #fff; clip-path: inset(0 100% 0 0 round 99px); }
+.er-rl--1 { top: 1.05em; width: 9.4em; }
+.er-rl--2 { top: 2.5em; width: 6em; opacity: .7; }
+.er.is-esc .er-rl--1 { animation: er-tecla .43s steps(14, end) .1s both; }
+.er.is-esc .er-rl--2 { animation: er-tecla .27s steps(9, end) .53s both; }
+.er-rcar { position: absolute; left: 1.1em; top: .9em; width: .16em; height: 1.1em; border-radius: .1em; background: #fff; opacity: 0; }
+.er.is-esc .er-rcar { animation: er-rcar .7s linear .1s both; }
+@keyframes er-rcar {
+  0% { opacity: 1; transform: translate(0, 0); animation-timing-function: steps(14, end); }
+  61.4% { opacity: 1; transform: translate(9.55em, 0); animation-timing-function: steps(1, start); }
+  61.41% { opacity: 1; transform: translate(0, 1.45em); animation-timing-function: steps(9, end); }
+  100% { opacity: 1; transform: translate(6.15em, 1.45em); }
+}
+.er.is-esc-fin .er-rcar { animation: none; opacity: 0; }
+/* Enviada: la burbuja da un pequeño latido y recibe su visto bueno */
+.er.is-esc-fin .er-rep__b { animation: er-envia .45s var(--e-ease); }
+@keyframes er-envia { 40% { transform: scale(1.045); } }
+.er-rep__ok { position: absolute; right: -.75em; bottom: -.75em; }
+.er-rep__ok .e-ok { background: #fff; color: var(--e-azul); box-shadow: 0 .6em 1.1em -.4em rgba(15, 60, 130, .65); }
+
+/* ---------- Reposo: con todo atendido, la conversación respira ---------- */
+.fin .er-com--a.is-on { animation: er-flota 4.2s ease-in-out infinite alternate; }
+.fin .er-com--b.is-on { animation: er-flota 5s ease-in-out infinite alternate; }
+.fin .er-tag--pub.is-on { animation: er-flota 3.6s ease-in-out infinite alternate; }
+@keyframes er-flota { from { transform: translateY(0); } to { transform: translateY(-.3em); } }

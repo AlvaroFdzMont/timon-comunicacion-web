@@ -1,0 +1,125 @@
+/* Servicios (home): seis tarjetas, cada una con una mini-interfaz animada (assets/js/servicios.js).
+   Estructura de una tarjeta: escenario (.sx__stage) · «Qué incluye» (.sx__inc) · número, título y texto (.sx__b).
+   El escenario mide siempre 44 x 30 unidades: dentro, 1em = 1/44 de su ancho, así que cada escena se dibuja una
+   vez (en em) y se ve igual en 300 px que en 800. */
+
+/* ---------- Rejilla y tarjeta ---------- */
+.sx { display: grid; gap: 8px; }
+@media (min-width: 640px) { .sx { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .sx { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sx__c { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 8px; border-radius: 24px; background: var(--white); box-shadow: 0 1px 1px rgba(12, 13, 15, .05), 0 22px 38px -26px rgba(12, 13, 15, .34); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+@media (hover: hover) {
+  .sx__c:hover { transform: translateY(-4px); box-shadow: 0 1px 1px rgba(12, 13, 15, .05), 0 34px 48px -28px rgba(12, 13, 15, .42); }
+  .sx__c:hover .sx__go { transform: rotate(-45deg); color: var(--cta); }
+  .sx__c:hover .sx__n { color: var(--cta); }
+}
+
+/* ---------- Escenario ---------- */
+.sx__stage { position: relative; aspect-ratio: 44 / 30; border-radius: 16px; overflow: hidden; isolation: isolate; container-type: inline-size; background: linear-gradient(160deg, #eaf2fd, #d7e5f8); }
+.sx__stage::before { content: ""; position: absolute; inset: 0; z-index: 0; background: radial-gradient(rgba(26, 111, 214, .16) 1px, transparent 1.4px) 0 0 / 14px 14px; -webkit-mask: radial-gradient(90% 80% at 100% 0, #000, transparent 70%); mask: radial-gradient(90% 80% at 100% 0, #000, transparent 70%); pointer-events: none; }
+.sx__stage::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(26, 111, 214, .1); pointer-events: none; }
+/* Sin la escena (sin JS o mientras carga) queda la foto del servicio */
+.sx__foto { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
+.sx__stage.is-lista .sx__foto { opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+.sx__art { position: absolute; inset: 0; z-index: 2; font-size: 9px; font-size: calc(100cqw / 44); line-height: 1.3; color: #131416; letter-spacing: -.01em; -webkit-user-select: none; user-select: none; pointer-events: none; transition: opacity .45s; }
+.sx__stage.is-out .sx__art { opacity: 0; }
+.sx__stage.is-reset .sx__art *, .sx__stage.is-reset .sx__art *::before, .sx__stage.is-reset .sx__art *::after { transition: none !important; animation: none !important; }
+/* Fuera de pantalla nada gasta: las animaciones sin fin se quedan en pausa */
+.sx__c.is-fuera .sx__art *, .sx__c.is-fuera .sx__art *::before, .sx__c.is-fuera .sx__art *::after { animation-play-state: paused !important; }
+/* Imagen fija («reducir movimiento» o animaciones en pausa): todo salta a su estado final */
+.sx__c.is-estatica .sx__art *, .sx__c.is-estatica .sx__art *::before, .sx__c.is-estatica .sx__art *::after, .sx__c.is-estatica .sx__seg i::after, .sx__c.is-estatica .sx__inc li { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; transition-delay: 0s !important; }
+
+/* ---------- «Qué incluye»: tres tramos que se van llenando y, debajo, el punto que toca ---------- */
+.sx__seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 14px 16px 0; }
+.sx__seg i { position: relative; height: 3px; border-radius: 3px; background: rgba(19, 20, 22, .1); overflow: hidden; }
+.sx__seg i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--cta); transform: scaleX(0); transform-origin: left; }
+.sx__seg i.is-hecho::after { transform: none; }
+.sx__seg i.is-ahora::after { animation: sx-seg var(--dur, 4s) linear both; }
+@keyframes sx-seg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.sx__inc { display: grid; gap: 6px; padding: 12px 16px 0; font-size: 13px; line-height: 1.35; font-weight: 550; letter-spacing: -.01em; color: var(--ink); }
+.sx__inc li { display: flex; gap: 8px; align-items: flex-start; }
+.sx__inc .ic { width: 16px; height: 16px; margin-top: 1px; padding: 3px; border-radius: 50%; background: var(--cta); color: #fff; stroke-width: 3.2; }
+/* Con la escena en marcha se lee un solo punto, el de la fase que se está viendo */
+.sx__c.is-viva:not(.is-estatica) .sx__inc { gap: 0; padding-top: 9px; }
+.sx__c.is-viva:not(.is-estatica) .sx__inc li { grid-area: 1 / 1; opacity: 0; transform: translateY(7px); transition: opacity .3s, transform .5s var(--ease); }
+.sx__c.is-viva:not(.is-estatica) .sx__inc li.is-hecho { transform: translateY(-7px); }
+.sx__c.is-viva:not(.is-estatica) .sx__inc li.is-ahora { opacity: 1; transform: none; transition-delay: .16s; }
+.sx__c.is-viva:not(.is-estatica) .sx__inc li.is-ahora .ic { animation: sx-ok .5s var(--ease) .2s both; }
+@keyframes sx-ok { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.sx__c.is-estatica .sx__seg i::after { transform: none; }
+
+/* ---------- Número, título y texto ---------- */
+.sx__b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: start; padding: 20px 16px 18px; }
+.sx__n { grid-column: 1 / -1; font: 600 13px/1 var(--num); color: var(--ink-2); transition: color .25s; }
+.sx__t { font-size: clamp(20px, 1.75vw, 23px); line-height: 1.15; font-weight: 600; letter-spacing: -.03em; }
+/* Toda la tarjeta es el enlace, pero el texto del enlace es solo el nombre del servicio */
+.sx__t a::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: 24px; }
+.sx__t a:focus-visible { outline: none; }
+.sx__t a:focus-visible::after { outline: 2px solid var(--blue); outline-offset: 3px; }
+.sx__go { align-self: center; width: 22px; height: 22px; color: var(--ink-2); transition: transform .35s var(--ease), color .25s; }
+.sx__d { grid-column: 1 / -1; color: var(--ink-2); font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+
+/* ---------- Pausa ---------- */
+.sx__ctl { display: none; justify-content: flex-end; margin-top: 14px; }
+.js .sx__ctl { display: flex; }
+.sx-quieto .sx__ctl { display: none; }
+.sx__pp { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 0 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 550; transition: background .2s, color .2s; }
+.sx__pp:hover { background: rgba(19, 20, 22, .07); color: var(--ink); }
+.sx__pp i { position: relative; width: 20px; height: 20px; border-radius: 6px; background: rgba(19, 20, 22, .08); }
+.sx__pp i::before, .sx__pp i::after { content: ""; position: absolute; top: 6px; width: 2.5px; height: 8px; border-radius: 1px; background: currentColor; }
+.sx__pp i::before { left: 6.5px; }
+.sx__pp i::after { right: 6.5px; }
+.sx__pp[aria-pressed="true"] i::before { left: 7.5px; top: 5.5px; width: 0; height: 0; border-radius: 0; background: none; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+.sx__pp[aria-pressed="true"] i::after { display: none; }
+
+/* ---------- Piezas comunes de las escenas (todo en em: 1em = 1/44 del ancho del escenario) ---------- */
+.sx__art { --e-azul: #1a6fd6; --e-azul-2: #6cb8ff; --e-azul-s: rgba(26, 111, 214, .12); --e-tinta: #131416; --e-gris: #5d6878; --e-raya: #e1e8f1; --e-raya-2: #cdd7e4; --e-ok: #1f9d63; --e-rec: #e5484d; --e-s1: 0 1.6em 2.6em -1.4em rgba(15, 60, 130, .45), 0 .2em .4em rgba(15, 60, 130, .08); --e-s2: 0 2.4em 3.4em -1.6em rgba(15, 60, 130, .55), 0 .3em .6em rgba(15, 60, 130, .1); --e-ease: cubic-bezier(.2, .7, .2, 1); --e-rebote: cubic-bezier(.3, 1.45, .5, 1); }
+.sx__art .ic { width: 1.6em; height: 1.6em; stroke-width: 1.8; }
+.e-card { position: absolute; border-radius: 1.4em; background: #fff; box-shadow: var(--e-s1); }
+.e-sk { display: block; width: var(--w, 100%); height: .8em; border-radius: 99px; background: var(--e-raya); }
+.e-sk--o { background: var(--e-raya-2); }
+.e-sk--a { background: rgba(26, 111, 214, .28); }
+.e-pill { display: inline-flex; align-items: center; gap: .45em; padding: .32em .85em; border-radius: 99px; background: var(--e-azul-s); color: var(--e-azul); font-size: 1.2em; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.e-tag { position: absolute; display: inline-flex; align-items: center; gap: .5em; padding: .42em .95em .42em .48em; border-radius: 99px; background: #fff; color: var(--e-tinta); font-size: 1.3em; font-weight: 600; line-height: 1; white-space: nowrap; box-shadow: 0 1em 1.6em -.8em rgba(15, 60, 130, .55); }
+.e-tag .ic { width: 1.35em; height: 1.35em; padding: .28em; border-radius: 50%; background: var(--e-azul); color: #fff; stroke-width: 3.2; }
+.e-cur { position: absolute; left: 0; top: 0; z-index: 9; width: 2.1em; height: 2.1em; fill: #131416; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; filter: drop-shadow(0 .25em .35em rgba(12, 13, 15, .35)); }
+.e-caret { display: inline-block; width: .14em; height: 1.05em; margin-left: .1em; vertical-align: -.16em; border-radius: 1px; background: var(--e-azul); animation: e-caret 1s steps(1) infinite; }
+@keyframes e-caret { 50% { opacity: 0; } }
+.e-txt { font-size: 1.3em; font-weight: 550; line-height: 1.3; color: var(--e-tinta); }
+.e-mini { font-size: 1.1em; font-weight: 600; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; color: var(--e-gris); }
+/* Texto que se está escribiendo (api.escribir): lleva el cursor de escritura detrás */
+.sx__art .is-escribiendo::after { content: ""; display: inline-block; width: .13em; height: 1em; margin-left: .08em; vertical-align: -.13em; border-radius: 1px; background: var(--e-azul); animation: e-caret .9s steps(1) infinite; }
+/* Ventana (editor, navegador...): la barra lleva tres puntos <i> y, si hace falta, un rotulo <b> */
+.e-win { position: absolute; border-radius: 1.4em; background: #fff; box-shadow: var(--e-s1); overflow: hidden; }
+.e-win__bar { display: flex; align-items: center; gap: .5em; height: 2.8em; padding: 0 1.1em; border-bottom: .1em solid var(--e-raya); }
+.e-win__bar > i { flex: none; width: .7em; height: .7em; border-radius: 50%; background: #d5dde8; }
+.e-win__bar > b { margin-left: .5em; font-size: 1.15em; font-weight: 600; letter-spacing: 0; color: var(--e-gris); white-space: nowrap; }
+.e-btn { display: inline-flex; align-items: center; gap: .4em; padding: .5em 1em; border-radius: .8em; background: var(--e-azul); color: #fff; font-size: 1.2em; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+/* Clic: el cursor se encoge un instante (api.clic) y, donde pulsa, se abre una onda */
+.e-cur.is-clic { animation: e-clic .34s var(--e-ease); }
+@keyframes e-clic { 45% { scale: .8; } }
+.e-onda { position: absolute; width: 3.2em; height: 3.2em; margin: -1.6em 0 0 -1.6em; border-radius: 50%; border: .2em solid var(--e-azul); opacity: 0; pointer-events: none; }
+.e-onda.is-on { animation: e-onda .6s var(--e-ease) both; }
+@keyframes e-onda { from { opacity: .85; transform: scale(.2); } to { opacity: 0; transform: scale(1); } }
+/* Visto bueno que se dibuja (Escenas.ok): aparece con .is-on */
+.e-ok { display: inline-grid; place-items: center; flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--e-azul); color: #fff; transform: scale(0); }
+.e-ok svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; }
+.e-ok.is-on { transform: none; transition: transform .45s var(--e-rebote); }
+.e-ok.is-on svg { stroke-dashoffset: 0; transition: stroke-dashoffset .35s var(--e-ease) .18s; }
+/* En el HTML de la tarjeta va primero el titulo y el texto (lectores de pantalla y buscadores); a la vista, primero el escenario */
+.sx__stage { order: -2; }
+/* Orden a la vista: escenario · título y texto · «Qué incluye» (los puntos cierran la tarjeta, alineados entre tarjetas) */
+.sx__b { flex: 1 1 auto; align-content: start; padding-bottom: 16px; }
+.sx__inc { margin: 0 16px; padding: 14px 0 18px; border-top: 1px solid var(--line); }
+.sx__c.is-viva:not(.is-estatica) .sx__inc, .sx-hover .sx__c.is-viva:not(.is-estatica) .sx__inc { padding-top: 14px; }
+
+/* ---------- Con ratón (html.sx-hover): la escena descansa en su imagen final y se mueve solo con el cursor encima o con el foco ---------- */
+/* No hace falta el botón de pausa: nada se mueve si no lo pide el usuario */
+.sx-hover .sx__ctl { display: none; }
+/* La lista no cambia de alto al arrancar: se ven siempre los tres puntos y se va encendiendo el que toca */
+.sx-hover .sx__c.is-viva:not(.is-estatica) .sx__inc { gap: 6px; padding-top: 14px; }
+.sx-hover .sx__c.is-viva:not(.is-estatica) .sx__inc li { grid-area: auto; opacity: .36; transform: none; transition: opacity .45s; }
+.sx-hover .sx__c.is-viva:not(.is-estatica) .sx__inc li.is-hecho { opacity: 1; transform: none; }
+.sx-hover .sx__c.is-viva:not(.is-estatica) .sx__inc li.is-ahora { opacity: 1; transition-delay: 0s; }
+/* El fundido de entrada y de salida es corto: la escena responde al cursor sin hacerse esperar */
+.sx-hover .sx__art { transition-duration: .18s; }

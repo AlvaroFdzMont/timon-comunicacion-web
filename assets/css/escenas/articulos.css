@@ -1,0 +1,274 @@
+/* Escena «articulos» — servicio 02 · Artículos y entrevistas.
+   Una pieza larga que se compone (1), gana una entrevista (2) y pasa la revisión (3).
+   Lienzo de 44 × 30 em: todo va en em. Prefijo de clases y @keyframes: ea-
+   Los estados (.is-…) los pone assets/js/escenas/articulos.js en .ea; .f1 .f2 .f3 .fin los pone el motor en el escenario. */
+.ea { position: absolute; inset: 0; }
+/* Trayectorias en arco: lo que el cursor lleva (y el cursor mismo) avanza con una curva en un eje y otra más perezosa en el otro */
+.ea { --ea-x1: cubic-bezier(.25, .8, .25, 1); --ea-y1: cubic-bezier(.45, .3, .3, 1); --ea-x2: cubic-bezier(.35, 0, .2, 1); --ea-y2: cubic-bezier(.6, 0, .25, 1); --ea-lento: cubic-bezier(.4, .3, .2, 1); }
+.ea img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* ---------- Plano del artículo ---------- */
+/* Fase 1: de cerca y centrado. Fase 2: la cámara se aleja y el artículo se aparta a la izquierda para dejar sitio a la grabadora */
+.ea-plano { position: absolute; inset: 0; z-index: 1; transform: translateX(7.4em) scale(1.14); transform-origin: 14.6em 2.2em; transition: transform .95s cubic-bezier(.6, 0, .2, 1); }
+.f2 .ea-plano { transform: translateX(-.6em); }
+
+/* ---------- El artículo: una ventana y, dentro, una página más larga que ella ---------- */
+.ea-win { left: 2.4em; top: 2.2em; width: 24.4em; height: 30em; }
+.ea.is-golpe .ea-win { animation: ea-golpe .36s var(--e-ease); }
+@keyframes ea-golpe { 30% { transform: translateY(.24em); } }
+.ea-bar { position: relative; }
+/* Rótulo de estado: «Borrador» rueda a «Versión final» cuando cae el sello */
+.ea-bar .ea-estado { display: block; height: 1.3em; overflow: hidden; font-size: 1.25em; line-height: 1.3; }
+.ea-estado__r { display: flex; flex-direction: column; transition: transform .6s var(--e-rebote); }
+.ea-estado__r > span { display: flex; align-items: center; gap: .45em; }
+.ea-estado__r i { flex: none; width: .5em; height: .5em; border-radius: 50%; background: var(--e-raya-2); }
+.ea-estado__r > span:last-child { color: var(--e-azul); }
+.ea-estado__r > span:last-child i { background: var(--e-azul); }
+.fin .ea-estado__r > span:last-child i { animation: ea-late 1.5s ease-in-out infinite alternate; }
+.ea.is-final .ea-estado__r { transform: translateY(-50%); }
+/* Indicador de lectura: avanza con el desplazamiento de la página */
+.ea-lee { position: absolute; left: 0; right: 0; bottom: -.1em; height: .26em; border-radius: 0 .2em .2em 0; background: var(--e-azul); transform: scaleX(0); transform-origin: left; transition: transform .95s var(--e-ease); }
+.ea.is-baja .ea-lee { transform: scaleX(.64); transition: transform 1.85s cubic-bezier(.45, .05, .25, 1); }
+.ea-vista { position: absolute; inset: 2.8em 0 0; overflow: hidden; }
+.ea-pag { position: absolute; left: 2em; right: 2em; top: 0; height: 48em; transition: transform .95s var(--e-ease); }
+.ea.is-baja .ea-pag { transform: translateY(-11em); transition: transform 1.85s cubic-bezier(.45, .05, .25, 1); }
+
+/* Página en blanco: el cursor de escritura espera donde irá el antetítulo */
+.ea-cur0 { position: absolute; left: 0; top: 1.1em; margin: 0; font-size: 1.6em; transition: opacity .15s; }
+.f1 .ea-cur0 { opacity: 0; }
+/* Antetítulo (el azul del texto, un punto más oscuro que el del kit para que pase el contraste AA sobre su fondo) */
+.ea-kick { position: absolute; left: 0; top: 1.4em; opacity: 0; transform: scale(.5); transform-origin: 0 50%; transition: transform .5s var(--e-rebote) .08s, opacity .2s .08s; }
+.ea-kick .e-pill { font-size: 1.25em; color: #1560bd; }
+.ea .ea-kick .ic { width: 1.1em; height: 1.1em; stroke-width: 2; }
+.f1 .ea-kick { opacity: 1; transform: none; }
+/* Titular en líneas gruesas y, debajo de cada una, el trazo del marcador (fase 3) */
+.ea-tit { position: absolute; left: 0; right: 0; top: 4.6em; height: 4.4em; }
+.ea-tl, .ea-sub { position: absolute; left: 0; transform: scaleX(0); transform-origin: left; }
+.ea-tl { height: 1.4em; border-radius: .42em; background: var(--e-tinta); transition: transform .75s var(--e-ease); }
+.ea-tl--1 { top: 0; width: 100%; transition-delay: .24s; }
+.ea-tl--2 { top: 2.3em; width: 62%; transition-delay: .38s; }
+.f1 .ea-tl { transform: none; }
+.ea-sub { height: .46em; border-radius: .3em; background: var(--e-azul-2); transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+.ea-sub--1 { top: 1.62em; width: 100%; }
+.ea-sub--2 { top: 3.92em; width: 62%; transition-delay: .16s; }
+.ea.is-marca .ea-sub { transform: none; }
+/* Firma */
+.ea-firma { position: absolute; left: 0; top: 9.5em; display: flex; align-items: center; gap: .6em; height: 1.2em; }
+.ea-av { flex: none; width: 1.2em; height: 1.2em; border-radius: 50%; background: var(--e-raya-2); transform: scale(0); transition: transform .45s var(--e-rebote) .6s; }
+.ea-firma .e-sk { flex: none; height: .6em; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--e-ease) .68s; }
+.ea-firma .e-sk + .e-sk { transition-delay: .78s; }
+.f1 .ea-av, .f1 .ea-firma .e-sk { transform: none; }
+
+/* Dos columnas de texto. La izquierda guarda arriba el sitio de la cita; la derecha, el de la foto */
+.ea-col { position: absolute; top: 11.8em; width: 9.6em; }
+.ea-col--a { left: 0; }
+.ea-col--b { right: 0; }
+.ea-flujo { position: absolute; left: 0; right: 0; top: 0; transition: transform .65s var(--e-ease); }
+.ea-col--b .ea-flujo { top: 7.9em; }
+.ea.is-abre .ea-col--a .ea-flujo { transform: translateY(7.9em); }
+.ea-par { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7em; margin-bottom: 1.1em; }
+.ea-par--fin { margin-bottom: 1.6em; }
+.ea-par .e-sk { height: .7em; background: #dbe3ee; }
+.ea-par .e-sk, .ea-lad { transform: scaleX(0); transform-origin: left; transition: transform .55s var(--e-ease) calc(var(--i, 0) * 95ms); }
+.ea-par.is-on .e-sk:not(.ea-cabe), .ea-lad.is-on { transform: none; }
+/* Primer párrafo: nace a todo el ancho de la página y, cuando llega la foto, se recoge en su columna
+   (cada línea se acorta de --w0 a --w1 y lo que ya no cabe baja a dos líneas nuevas) */
+.ea-par .ea-ancha { width: var(--w0); clip-path: inset(0 0 0 0 round 99px); transition: transform .55s var(--e-ease) calc(var(--i, 0) * 95ms), clip-path .6s cubic-bezier(.3, .6, .2, 1) calc(var(--i, 0) * 40ms), opacity .3s; }
+.ea.is-sobre .ea-ancha { clip-path: inset(0 calc(var(--w0) - var(--w1)) 0 0 round 99px); }
+.ea-par .ea-cabe { transition: transform .5s var(--e-ease) calc(.26s + var(--i, 0) * 90ms); }
+.ea.is-sobre .ea-cabe { transform: none; }
+/* Ladillo */
+.ea-lad { display: block; width: 68%; height: 1em; margin-bottom: 1em; border-radius: .32em; background: #414b5a; }
+/* La línea que se tacha y se reescribe (fase 3) */
+.ea-edita { position: relative; display: block; height: .7em; }
+.ea-raya { position: absolute; left: -.3em; top: 50%; width: 9.4em; height: .18em; margin-top: -.09em; border-radius: .1em; background: var(--e-tinta); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.4, 0, .2, 1), opacity .25s; }
+.ea-nueva { position: absolute; left: 0; top: 0; width: 74%; height: .7em; border-radius: 99px; background: var(--e-azul); opacity: .72; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--e-ease) .14s; }
+.ea.is-tacha .ea-raya { transform: none; }
+.ea.is-nueva .ea-edita .e-sk, .ea.is-nueva .ea-raya { opacity: 0; }
+.ea.is-nueva .ea-nueva { transform: none; }
+
+/* Sitio de la foto, foto ya colocada y foto en vuelo (la trae el cursor) */
+.ea-hueco, .ea-foto, .ea-cita, .ea-sitio { position: absolute; left: 0; top: 0; width: 100%; height: 6.8em; }
+/* Los sitios que el artículo abre para lo que llega (la foto, la cita): un contorno discontinuo */
+.ea-hueco, .ea-sitio { border: .12em dashed rgba(26, 111, 214, .5); border-radius: .8em; background: var(--e-azul-s); opacity: 0; transform: scale(.9); }
+.ea-hueco { transition: opacity .3s .16s, transform .5s var(--e-rebote) .16s; }
+.ea.is-sobre .ea-hueco { opacity: 1; transform: none; }
+.ea.is-foto .ea-hueco { opacity: 0; transition: opacity .25s .1s; }
+.ea-foto { border-radius: .8em; overflow: hidden; opacity: 0; }
+.ea.is-foto-ok .ea-foto { opacity: 1; }
+/* En vuelo: la caja de fuera lleva la trayectoria (pegada al cursor) y la de dentro, el giro, que llega con un pequeño balanceo */
+.ea-vf { position: absolute; left: 15.2em; top: 16.8em; z-index: 5; width: 9.6em; height: 6.8em; opacity: 0; transform: translateX(26em); translate: 0 -3em; transition: transform 1s var(--ea-x1), translate 1s var(--ea-y1); }
+.ea-vf__in { position: absolute; inset: 0; border-radius: .8em; transform: rotate(10deg) scale(1.1); transition: transform 1.25s cubic-bezier(.3, 1.5, .5, 1); }
+.ea-vf__in::before { content: ""; position: absolute; inset: -.34em; border-radius: 1.1em; background: #fff; box-shadow: var(--e-s2); transition: opacity .4s; }
+.ea-vf img { position: relative; border-radius: inherit; }
+.ea.is-trae .ea-vf { opacity: 1; transform: translateX(.6em); translate: 0 -1em; }
+.ea.is-trae .ea-vf__in { transform: rotate(4deg) scale(1.08); }
+.ea.is-foto .ea-vf { transform: translateX(0); translate: 0 0; transition: transform .5s var(--e-rebote), translate .5s var(--e-rebote); }
+.ea.is-foto .ea-vf__in { transform: none; transition: transform .5s var(--e-rebote); }
+.ea.is-foto .ea-vf__in::before { opacity: 0; }
+.ea.is-foto-ok .ea-vf { opacity: 0; visibility: hidden; transition: opacity .14s, visibility 0s .14s; }
+
+/* ---------- La cita destacada (la misma pieza dentro del artículo y en vuelo) ---------- */
+.ea-com { position: absolute; left: 0; top: .1em; width: 2.7em; height: 1.8em; fill: var(--e-azul); }
+.ea-frase { position: absolute; left: 0; top: 1.56em; margin: 0; font-size: 1.45em; font-weight: 650; line-height: 1.2; letter-spacing: -.028em; white-space: nowrap; color: var(--e-tinta); }
+.ea-autor { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: .5em; }
+.ea-autor > i:first-child { width: .86em; height: .86em; border-radius: 50%; background: rgba(26, 111, 214, .34); }
+.ea-autor .e-sk { width: 4.4em; height: .56em; background: rgba(26, 111, 214, .22); }
+.ea-cita { opacity: 0; }
+.ea.is-cita-ok .ea-cita { opacity: 1; }
+/* Al comprobarla en la revisión, un cerco la recorre un instante */
+.ea-visto { position: absolute; inset: -.7em -.5em -.7em -.8em; border-radius: .9em; background: var(--e-azul-s); opacity: 0; transform: scale(.94); }
+.ea.is-verifica .ea-visto { animation: ea-visto .85s var(--e-ease) both; }
+@keyframes ea-visto { 0% { opacity: 0; transform: scale(.94); } 35% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+/* El sitio que el artículo le abre */
+.ea-sitio { transition: opacity .3s .2s, transform .5s var(--e-rebote) .2s; }
+.ea.is-abre .ea-sitio { opacity: 1; transform: none; }
+.ea.is-cita .ea-sitio { opacity: 0; transition: opacity .25s; }
+/* En vuelo es una tarjeta: nace sobre la respuesta de la grabadora y acaba en la columna (fuera, la trayectoria; dentro, el giro) */
+.ea-vc { position: absolute; left: 3.8em; top: 5.8em; z-index: 5; width: 9.6em; height: 6.8em; opacity: 0; transform: translateX(26em); translate: 0 10.8em; }
+.ea-vc__in { position: absolute; inset: 0; transform: rotate(-1deg) scale(.8); }
+.ea-vc__in::before { content: ""; position: absolute; inset: -.9em -1em -.9em -1.1em; border-radius: 1.2em; background: #fff; box-shadow: var(--e-s2); transition: opacity .32s; }
+.ea.is-coge .ea-vc { opacity: 1; transition: opacity .14s; }
+.ea.is-coge .ea-vc__in { transform: rotate(-3deg); transition: transform .36s var(--e-rebote); }
+.ea.is-lleva .ea-vc { transform: translateX(.4em); translate: 0 -.6em; transition: transform .84s var(--ea-x2), translate .84s var(--ea-y2), opacity .14s; }
+.ea.is-lleva .ea-vc__in { transform: rotate(-1.5deg); transition: transform .84s var(--e-ease); }
+.ea.is-cita .ea-vc { transform: translateX(0); translate: 0 0; transition: transform .4s var(--e-rebote), translate .4s var(--e-rebote); }
+.ea.is-cita .ea-vc__in { transform: none; transition: transform .4s var(--e-rebote); }
+.ea.is-cita .ea-vc__in::before { opacity: 0; }
+.ea.is-cita-ok .ea-vc { opacity: 0; visibility: hidden; transition: opacity .08s, visibility 0s .08s; }
+
+/* ---------- La grabadora ---------- */
+.ea-rec { left: 25.4em; top: 5em; z-index: 3; width: 17em; padding: 1.3em; opacity: 0; transform: translate(10em, 2em) rotate(8deg); transition: transform .55s cubic-bezier(.5, 0, .75, .4), opacity .38s; }
+.f2 .ea-rec { opacity: 1; transform: rotate(1.2deg); transition: transform .9s cubic-bezier(.2, 1.1, .3, 1) .08s, opacity .35s .08s; }
+.f3 .ea-rec { opacity: 0; transform: translate(1.4em, -2em) rotate(3deg) scale(.88); transition: transform .55s cubic-bezier(.5, 0, .75, .4), opacity .38s; }
+.ea-rec__cab, .ea-quien { opacity: 0; transform: translateY(.9em); transition: opacity .35s, transform .6s var(--e-ease); }
+.f2 .ea-rec__cab, .f2 .ea-quien { opacity: 1; transform: none; }
+.f2 .ea-rec__cab { transition-delay: .24s; }
+.f2 .ea-quien { transition-delay: .34s; }
+.ea-rec__cab { display: flex; align-items: center; gap: 1.1em; height: 3.4em; }
+/* Botón del micro: azul en espera, rojo grabando */
+.ea-mic { position: relative; flex: none; display: grid; place-items: center; width: 3.4em; height: 3.4em; border-radius: 50%; background: var(--e-azul); color: #fff; transition: background-color .25s; }
+.ea .ea-mic .ic { position: relative; width: 1.8em; height: 1.8em; stroke-width: 1.9; }
+.ea-mic::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--e-rec); opacity: 0; }
+.ea-rec.is-rec .ea-mic { background: var(--e-rec); animation: ea-pulsa .34s var(--e-ease); }
+.ea-rec.is-rec .ea-mic::before { animation: ea-halo 1.5s cubic-bezier(.2, .6, .3, 1) .2s infinite; }
+@keyframes ea-pulsa { 40% { transform: scale(.88); } }
+@keyframes ea-halo { from { opacity: .45; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
+/* Forma de onda: plana en espera, viva al grabar */
+.ea-ondas { flex: 1; display: flex; align-items: center; justify-content: space-between; height: 3.2em; }
+.ea-ondas i { width: .28em; height: 100%; border-radius: .3em; background: var(--e-azul); opacity: .3; transform: scaleY(.1); transition: opacity .3s; }
+.ea-rec.is-rec .ea-ondas i { opacity: 1; animation: ea-voz var(--t, .6s) ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes ea-voz { from { transform: scaleY(.14); } to { transform: scaleY(var(--h, .8)); } }
+/* Código de tiempo: una etiqueta que asoma por arriba al empezar a grabar */
+.ea-tc { position: absolute; right: 1.5em; top: -1.15em; display: inline-flex; align-items: center; gap: .5em; height: 2.3em; padding: 0 .9em 0 .75em; border-radius: 99px; background: #fff; box-shadow: 0 1em 1.6em -.8em rgba(15, 60, 130, .55); transform: scale(0); transform-origin: 50% 100%; transition: transform .5s var(--e-rebote) .1s; }
+.ea-tc i { width: .66em; height: .66em; border-radius: 50%; background: var(--e-rec); }
+.ea-tc b { font: 600 1.25em/1 var(--num); letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--e-tinta); }
+.ea-rec.is-rec .ea-tc { transform: none; }
+.ea-rec.is-rec .ea-tc i { animation: ea-late 1s ease-in-out infinite alternate; }
+@keyframes ea-late { from { opacity: 1; } to { opacity: .25; } }
+/* A quién se entrevista: el nombre rueda, el icono cambia y el punto avanza */
+.ea-quien { display: flex; align-items: center; gap: .7em; height: 2.6em; margin-top: 1em; padding: 0 1em 0 .35em; border-radius: 99px; background: var(--e-azul-s); }
+.ea-quien__av { position: relative; flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--e-azul); color: #fff; }
+.ea .ea-quien__av .ic { position: absolute; inset: 0; width: 1.2em; height: 1.2em; margin: auto; stroke-width: 2; opacity: 0; transform: scale(.3) rotate(-50deg); transition: opacity .2s, transform .5s var(--e-rebote); }
+.ea .ea-quien:not(.is-2) .ic:nth-child(1), .ea .ea-quien.is-2:not(.is-3) .ic:nth-child(2), .ea .ea-quien.is-3 .ic:nth-child(3) { opacity: 1; transform: none; }
+.ea-quien__n { flex: 1; height: 1.4em; overflow: hidden; font-size: 1.25em; font-weight: 600; line-height: 1.4; color: var(--e-tinta); }
+.ea-quien__r { display: flex; flex-direction: column; transition: transform .6s var(--e-rebote); }
+.ea-quien.is-2 .ea-quien__r { transform: translateY(-33.333%); }
+.ea-quien.is-3 .ea-quien__r { transform: translateY(-66.667%); }
+.ea-quien__p { flex: none; display: flex; gap: .36em; }
+.ea-quien__p i { width: .5em; height: .5em; border-radius: 50%; background: rgba(26, 111, 214, .26); transition: background-color .3s, transform .4s var(--e-rebote); }
+.ea-quien:not(.is-2) .ea-quien__p i:nth-child(1), .ea-quien.is-2:not(.is-3) .ea-quien__p i:nth-child(2), .ea-quien.is-3 .ea-quien__p i:nth-child(3) { background: var(--e-azul); transform: scale(1.3); }
+/* Pregunta y respuesta */
+.ea-pr { position: relative; display: flex; align-items: flex-start; gap: .8em; margin-top: 1.1em; }
+.ea-pr > b { flex: none; display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: .5em; background: var(--e-raya); color: var(--e-gris); font-size: 1.1em; font-weight: 700; line-height: 1; transform: scale(0); transition: transform .45s var(--e-rebote); }
+.ea-pr--r > b { transition: transform .45s var(--e-rebote), background-color .3s, color .3s; }
+.ea-pr--r.is-voz > b { background: var(--e-azul); color: #fff; }
+.ea-pr__c { position: relative; flex: 1; display: grid; }
+.ea-pr__c > * { grid-area: 1 / 1; }
+.ea-pr--r .ea-pr__l { opacity: .6; transition: opacity .25s; }
+.ea-pr--r.is-voz .ea-pr__l { opacity: 0; }
+.ea-pr.is-on > b { transform: none; }
+.ea-pr__l { flex: 1; display: grid; gap: .65em; padding-top: .28em; }
+.ea-pr__l .e-sk { height: .7em; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--e-ease) .1s; }
+.ea-pr__l .e-sk + .e-sk { transition-delay: .22s; }
+.ea-pr.is-on .ea-pr__l .e-sk { transform: none; }
+.ea-resp { min-height: 2.6em; margin: 0; padding-top: .1em; transition: opacity .16s; }
+/* La respuesta elegida queda señalada; al llevársela, sus palabras se van con la cita y vuelve el texto simulado */
+.ea-pr--r::before { content: ""; position: absolute; inset: -.5em -.5em -.4em 2.3em; z-index: -1; border-radius: .7em; background: var(--e-azul-s); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--e-ease), opacity .3s; }
+.ea.is-elige .ea-pr--r::before { transform: none; }
+.ea.is-coge .ea-resp { opacity: 0; }
+.ea.is-coge .ea-pr--r .ea-pr__l { opacity: .6; transition: opacity .35s .2s; }
+.ea.is-coge .ea-pr--r::before { opacity: 0; }
+/* Cuando la grabadora ya se ha ido (fase 3), sus animaciones sin fin se detienen: no se ven y no tienen por qué seguir corriendo */
+.f3 .ea-rec *, .f3 .ea-rec *::before { animation-play-state: paused; }
+
+/* ---------- La lista de revisión ---------- */
+.ea-lista { left: 27.6em; top: 6.8em; z-index: 3; width: 14.8em; padding: 1.4em 1.6em .7em; opacity: 0; transform: translateY(4em) rotate(-6deg); }
+.f3 .ea-lista { opacity: 1; transform: rotate(-1.2deg); transition: transform .85s cubic-bezier(.2, 1.1, .3, 1) .22s, opacity .35s .22s; }
+.fin .ea-lista { animation: ea-flota 4.6s ease-in-out infinite; }
+@keyframes ea-flota { 50% { translate: 0 -.32em; } }
+.ea-lista__t { display: flex; align-items: center; gap: .5em; margin: 0 0 .8em; font-size: 1.2em; }
+.ea .ea-lista__t .ic { width: 1.15em; height: 1.15em; color: var(--e-azul); stroke-width: 2; }
+/* Avance de la revisión: un tercio por cada visto bueno */
+.ea-lista__b { display: block; height: .34em; margin-bottom: .5em; border-radius: 99px; background: var(--e-raya); overflow: hidden; }
+.ea-lista__b i { display: block; height: 100%; border-radius: inherit; background: var(--e-azul); transform: translateX(-100%); transition: transform .6s var(--e-ease); }
+.ea.is-v1 .ea-lista__b i { transform: translateX(-66.667%); }
+.ea.is-v2 .ea-lista__b i { transform: translateX(-33.333%); }
+.ea.is-v3 .ea-lista__b i { transform: none; }
+.ea-chk { position: relative; display: flex; align-items: center; gap: .8em; height: 3.3em; opacity: 0; transform: translateY(.8em); }
+.ea-chk + .ea-chk { border-top: .1em solid var(--e-raya); }
+.f3 .ea-chk { opacity: 1; transform: none; transition: opacity .35s, transform .55s var(--e-ease); }
+.f3 .ea-chk--1 { transition-delay: .5s; }
+.f3 .ea-chk--2 { transition-delay: .59s; }
+.f3 .ea-chk--3 { transition-delay: .68s; }
+.ea-chk__c { position: relative; flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; box-shadow: inset 0 0 0 .16em var(--e-raya-2); }
+.ea-chk__c .e-ok { position: absolute; inset: 0; }
+.ea-chk b { flex: none; font-weight: 600; opacity: .62; transition: opacity .3s; }
+.ea-chk .e-sk { flex: none; width: 2.4em; height: .6em; margin-left: auto; transition: background-color .4s; }
+.ea-chk.is-on b { opacity: 1; }
+.ea-chk.is-on .e-sk { background: rgba(26, 111, 214, .28); }
+
+/* ---------- El sello ---------- */
+.ea-sello { position: absolute; left: 17.4em; top: 24.2em; z-index: 6; opacity: 0; transform: rotate(-7deg); }
+.ea-sello__in { position: relative; display: inline-flex; align-items: center; gap: .4em; padding: .46em .8em .46em .62em; border: .14em solid var(--e-azul); border-radius: .5em; background: rgba(255, 255, 255, .88); color: var(--e-azul); font-size: 1.55em; font-weight: 800; line-height: 1; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; }
+.ea-sello__in::after { content: ""; position: absolute; inset: .14em; border: .05em solid var(--e-azul); border-radius: .32em; opacity: .55; }
+.ea .ea-sello .ic { width: 1.05em; height: 1.05em; stroke-width: 3.4; }
+.ea.is-sello .ea-sello { animation: ea-sello .56s cubic-bezier(.55, 0, .9, .45) both; }
+@keyframes ea-sello {
+  0% { opacity: 0; transform: translateY(-3em) rotate(-18deg) scale(2); }
+  50% { opacity: 1; transform: rotate(-6deg) scale(.92); animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  76% { opacity: 1; transform: rotate(-7.6deg) scale(1.05); }
+  100% { opacity: 1; transform: rotate(-7deg) scale(1); }
+}
+.ea-impacto { position: absolute; left: 24.2em; top: 26.1em; z-index: 5; width: 9em; height: 9em; margin: -4.5em 0 0 -4.5em; border-radius: 50%; border: .2em solid var(--e-azul); opacity: 0; }
+.ea.is-golpe .ea-impacto { animation: ea-impacto .7s var(--e-ease) both; }
+@keyframes ea-impacto { from { opacity: .55; transform: scale(.45); } to { opacity: 0; transform: scale(1.25); } }
+
+/* ---------- El cursor: un estado por parada, en el orden en que ocurren ---------- */
+/* El cursor del kit no se toca (su clic anima «scale», que arrastraría cualquier traslación puesta en su «transform»).
+   Lo lleva una «mano»: horizontal en transform y vertical en translate, cada eje con su curva, para que las trayectorias
+   salgan en arco. Cuando lleva algo cogido (foto, cita) usa las mismas duraciones y curvas que la pieza y va pegada a ella.
+   Dentro, .ea-mano__in se encoge un poco mientras sujeta. */
+.ea-onda--1 { left: 28.4em; top: 8em; }
+.ea-onda--2 { left: 39.3em; top: 19.2em; }
+.ea-mano { position: absolute; left: 0; top: 0; z-index: 9; opacity: 0; transform: translateX(58.04em); translate: 0 20.39em; }
+.ea-mano__in { position: absolute; left: 0; top: 0; transform-origin: .5em .4em; transition: transform .18s var(--e-ease); }
+.ea.is-trae .ea-mano__in { transform: scale(.88); }
+.ea.is-foto .ea-mano__in { transform: none; }
+.ea.is-coge .ea-mano__in { transform: scale(.88); }
+.ea.is-cita .ea-mano__in { transform: none; }
+.ea.is-trae .ea-mano { opacity: 1; transform: translateX(29.08em); translate: 0 22.67em; transition: transform 1s var(--ea-x1), translate 1s var(--ea-y1); }
+.ea.is-foto .ea-mano { transform: translateX(28.4em); translate: 0 23.81em; transition: transform .5s var(--e-rebote), translate .5s var(--e-rebote); }
+.ea.is-c1 .ea-mano { transform: translateX(39.2em); translate: 0 20.4em; transition: transform .9s var(--e-ease), translate .9s var(--ea-lento); }
+.ea.is-c2 .ea-mano { transform: translateX(28.56em); translate: 0 8.42em; transition: transform .76s var(--e-ease), translate .76s var(--ea-lento); }
+.ea.is-c2b .ea-mano { transform: translateX(39.6em); translate: 0 23.8em; transition: transform .85s var(--e-ease), translate .85s var(--ea-lento); }
+.ea.is-c3 .ea-mano { transform: translateX(38.86em); translate: 0 18.92em; transition: transform .55s var(--e-ease), translate .55s var(--e-ease); }
+.ea.is-lleva .ea-mano { transform: translateX(13.26em); translate: 0 7.52em; transition: transform .84s var(--ea-x2), translate .84s var(--ea-y2); }
+.ea.is-cita .ea-mano { transform: translateX(12.86em); translate: 0 8.12em; transition: transform .4s var(--e-rebote), translate .4s var(--e-rebote); }
+.ea.is-c4 .ea-mano { transform: translateX(13.56em); translate: 0 14.92em; transition: transform .6s var(--e-ease), translate .6s var(--e-ease); }
+.ea.is-c5 .ea-mano { transform: translateX(3.46em); translate: 0 11.22em; transition: transform .72s var(--e-ease), translate .72s var(--ea-lento); }
+.ea.is-marca .ea-mano { transform: translateX(22.76em); translate: 0 11.22em; transition: transform .56s cubic-bezier(.4, 0, .2, 1), translate .56s var(--e-ease); }
+.ea.is-c6 .ea-mano { transform: translateX(11.56em); translate: 0 21.12em; transition: transform .5s var(--e-ease), translate .5s var(--ea-lento); }
+.ea.is-c7 .ea-mano { transform: translateX(3.26em); translate: 0 26.32em; transition: transform .42s var(--e-ease), translate .42s var(--ea-lento); }
+.ea.is-tacha .ea-mano { transform: translateX(12.16em); translate: 0 26.32em; transition: transform .42s cubic-bezier(.4, 0, .2, 1), translate .42s var(--e-ease); }
+.ea.is-c8 .ea-mano { opacity: 0; transform: translateX(15.4em); translate: 0 30em; transition: transform .6s cubic-bezier(.5, 0, .8, .4), translate .6s cubic-bezier(.5, 0, .8, .4), opacity .3s .2s; }

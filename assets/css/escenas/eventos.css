@@ -1,0 +1,295 @@
+/* Escena «eventos» (servicio 05, Cobertura de eventos sectoriales): de estar en el evento a tener tres piezas publicables.
+   Lienzo de 44 x 30 em. A la izquierda, el visor de la cámara (2 · 4.3 · 24.8 x 21.4); a la derecha, la bandeja: tres huecos
+   de 13 x 16 en cascada (izq. 28.8; altos 3.4, 7 y 10.6). Al final el visor se encoge hasta el megáfono (centro 7.9 · 6.2)
+   y las piezas se abren en fila. Guion y tiempos: assets/js/escenas/eventos.js */
+.ee { position: absolute; inset: 0; --ee-negro: #0d1015; --ee-ida: cubic-bezier(.55, 0, .2, 1); }
+.ee img { max-width: none; filter: brightness(1.2) saturate(1.05); }
+
+/* ---------- Bandeja: tres huecos que esperan su pieza ---------- */
+.ee-hueco { position: absolute; left: 28.8em; width: 13em; height: 16em; border-radius: 1.4em; border: .13em dashed rgba(26, 111, 214, .36); background: linear-gradient(160deg, #eef4fe, #e0eafa); color: rgba(26, 111, 214, .46); transition: opacity .35s; }
+.ee-hueco--1 { top: 3.4em; }
+.ee-hueco--2 { top: 7em; }
+.ee-hueco--3 { top: 10.6em; }
+.ee .ee-hueco .ic { position: absolute; left: 1.17em; top: 1.27em; width: 1.2em; height: 1.2em; stroke-width: 2; }
+.ee-hueco.is-lleno { opacity: 0; }
+
+/* ---------- Cámara ---------- */
+.ee-cam { position: absolute; left: 2em; top: 4.3em; width: 24.8em; height: 21.4em; z-index: 1; }
+.ee-cam::before { content: ""; position: absolute; inset: 0; border-radius: 1.5em; box-shadow: var(--e-s2); transition: opacity .3s; }
+.ee-cam__c { position: absolute; inset: 0; border-radius: 1.5em; overflow: hidden; background: var(--ee-negro); }
+.ee-vis { position: absolute; left: 0; top: 0; width: 24.8em; height: 16.8em; overflow: hidden; }
+.ee-vis::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 10, 14, .6), rgba(8, 10, 14, 0) 30%, rgba(8, 10, 14, 0) 72%, rgba(8, 10, 14, .5)); pointer-events: none; }
+/* La imagen del visor «respira» como una toma a pulso; se enciende al empezar */
+.ee-vivo { position: absolute; inset: 0; animation: ee-vivo 7s ease-in-out infinite alternate; }
+.ee-vivo img { position: absolute; left: -.21em; top: 0; width: 25.23em; height: 16.8em; opacity: 0; transform: scale(1.12); transition: opacity .7s, transform 1.5s var(--e-ease); }
+.f1 .ee-vivo img { opacity: 1; transform: none; }
+@keyframes ee-vivo { from { transform: translate(-.14em, .06em) scale(1.02); } to { transform: translate(.16em, -.1em) scale(1.05); } }
+/* Regla de tercios y esquinas de encuadre: lo que queda dentro es la foto que se va a llevar la nota */
+.ee-reg, .ee-enc { position: absolute; left: 2.4em; top: 3.9em; width: 20em; height: 10.18em; z-index: 1; }
+.ee-reg { opacity: 0; transition: opacity .5s .35s; background:
+  linear-gradient(90deg, transparent calc(33.33% - .04em), rgba(255, 255, 255, .17) 0 calc(33.33% + .04em), transparent 0 calc(66.66% - .04em), rgba(255, 255, 255, .17) 0 calc(66.66% + .04em), transparent 0),
+  linear-gradient(180deg, transparent calc(33.33% - .04em), rgba(255, 255, 255, .17) 0 calc(33.33% + .04em), transparent 0 calc(66.66% - .04em), rgba(255, 255, 255, .17) 0 calc(66.66% + .04em), transparent 0); }
+.f1 .ee-reg { opacity: 1; }
+.ee-enc { opacity: 0; transform: scale(1.1); transition: opacity .35s .25s, transform .7s var(--e-rebote) .25s; }
+.f1 .ee-enc { opacity: 1; transform: none; }
+.ee-enc i { position: absolute; width: 1.7em; height: 1.7em; border: 0 solid #fff; }
+.ee-enc i:nth-child(1) { left: 0; top: 0; border-width: .18em 0 0 .18em; border-top-left-radius: .35em; }
+.ee-enc i:nth-child(2) { right: 0; top: 0; border-width: .18em .18em 0 0; border-top-right-radius: .35em; }
+.ee-enc i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 .18em .18em; border-bottom-left-radius: .35em; }
+.ee-enc i:nth-child(4) { right: 0; bottom: 0; border-width: 0 .18em .18em 0; border-bottom-right-radius: .35em; }
+/* Corchetes de enfoque: buscan (se cierran con rebote), fijan (azul + punto) y se apagan tras el disparo */
+.ee-foco { position: absolute; left: 9.8em; top: 6.39em; width: 5.2em; height: 5.2em; z-index: 1; color: #fff; opacity: 0; }
+.ee-foco i { position: absolute; width: 1.15em; height: 1.15em; border: 0 solid currentColor; }
+.ee-foco i:nth-child(1) { left: 0; top: 0; border-width: .16em 0 0 .16em; }
+.ee-foco i:nth-child(2) { right: 0; top: 0; border-width: .16em .16em 0 0; }
+.ee-foco i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 .16em .16em; }
+.ee-foco i:nth-child(4) { right: 0; bottom: 0; border-width: 0 .16em .16em 0; }
+.ee-foco b { position: absolute; left: 50%; top: 50%; width: .56em; height: .56em; margin: -.28em 0 0 -.28em; border-radius: 50%; background: currentColor; transform: scale(0); }
+.ee-foco.is-busca { animation: ee-busca .76s cubic-bezier(.3, .6, .3, 1) both; }
+@keyframes ee-busca { 0% { opacity: 0; transform: scale(1.75); } 34% { opacity: 1; transform: scale(.84); } 60% { transform: scale(1.13); } 82% { transform: scale(.97); } 100% { opacity: 1; transform: none; } }
+.ee-foco.is-fijo { color: var(--e-azul-2); }
+.ee-foco.is-fijo b { transform: none; transition: transform .3s var(--e-rebote); }
+.ee-foco.is-off { animation: ee-foco-off .4s ease-in both; }
+@keyframes ee-foco-off { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(1.22); } }
+.ee-foco.is-otra { animation: ee-foco-otra .8s var(--e-ease) both; }
+@keyframes ee-foco-otra { 0% { opacity: 0; transform: scale(1.45); } 30% { opacity: 1; transform: scale(.94); } 46% { transform: none; } 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.15); } }
+/* Destello del disparo */
+.ee-flash { position: absolute; inset: 0; z-index: 3; background: #fff; opacity: 0; }
+.ee-flash.is-on { animation: ee-flash .5s ease-out both; }
+@keyframes ee-flash { 0% { opacity: 0; } 12% { opacity: .97; } 100% { opacity: 0; } }
+/* Grabando: marco rojo, REC que late y código de tiempo */
+.ee-marco { position: absolute; inset: .6em; z-index: 2; border: .17em solid var(--e-rec); border-radius: 1.05em; opacity: 0; transition: opacity .3s; }
+.ee-cam.is-rec .ee-marco { opacity: .92; }
+.ee-rec { position: absolute; left: 1.55em; top: 1.5em; z-index: 2; display: flex; align-items: center; gap: .5em; opacity: 0; transform: translateX(-.9em); transition: opacity .25s, transform .45s var(--e-rebote); }
+.ee-rec i { width: .9em; height: .9em; border-radius: 50%; background: var(--e-rec); }
+.ee-rec b { font-size: 1.25em; font-weight: 700; line-height: 1; letter-spacing: .08em; color: #fff; }
+.ee-cam.is-rec .ee-rec { opacity: 1; transform: none; }
+.ee-cam.is-rec .ee-rec i { animation: ee-late 1s ease-in-out infinite; }
+@keyframes ee-late { 50% { opacity: .25; transform: scale(.72); } }
+.ee-tc { position: absolute; right: 1.25em; top: 1.2em; z-index: 2; display: flex; font: 600 1.25em/1 var(--num); letter-spacing: 0; color: #fff; opacity: 0; transform: translateX(.9em); transition: opacity .25s, transform .45s var(--e-rebote); }
+.ee-tc b { width: .66em; font-weight: 600; text-align: center; }
+.ee-tc i { width: .3em; font-style: normal; text-align: center; opacity: .6; }
+.ee-cam.is-tc .ee-tc { opacity: 1; transform: none; }
+/* Barra de mandos: modo (Foto · Vídeo), disparador y nivel de audio */
+.ee-bar { position: absolute; left: 0; top: 16.8em; width: 24.8em; height: 4.6em; background: #12161d; box-shadow: inset 0 .08em 0 rgba(255, 255, 255, .07); }
+.ee-bar > * { opacity: .4; transition: opacity .5s .2s; }
+.f1 .ee-bar > * { opacity: 1; }
+.ee-modo { position: absolute; left: 1.3em; top: 1.05em; width: 8.76em; height: 2.5em; border-radius: 99px; background: rgba(255, 255, 255, .1); }
+.ee-modo__p { position: absolute; left: .28em; top: .28em; width: 4.1em; height: 1.94em; border-radius: 99px; background: #fff; transition: transform .5s var(--e-rebote); }
+.ee-seg { position: absolute; top: .28em; display: grid; place-items: center; width: 4.1em; height: 1.94em; color: rgba(255, 255, 255, .66); }
+.ee-seg--f { left: .28em; }
+.ee-seg--v { left: 4.38em; }
+.ee-seg b, .ee-seg::after { font-size: 1.25em; font-weight: 600; line-height: 1; letter-spacing: -.01em; }
+.ee-seg::after { content: attr(data-t); position: absolute; inset: 0; display: grid; place-items: center; color: #10141a; opacity: 0; transition: opacity .18s .1s; }
+.ee-seg--f::after { opacity: 1; }
+.ee-cam.is-video .ee-modo__p { transform: translateX(4.1em); }
+.ee-cam.is-video .ee-seg--f::after { opacity: 0; }
+.ee-cam.is-video .ee-seg--v::after { opacity: 1; }
+.ee-disp { position: absolute; left: 10.7em; top: .6em; width: 3.4em; height: 3.4em; border-radius: 50%; border: .2em solid rgba(255, 255, 255, .92); }
+.ee-disp i { position: absolute; inset: .3em; border-radius: 50%; background: #fff; clip-path: inset(0 round 50%); transition: background-color .3s, clip-path .35s var(--e-ease); }
+.ee-cam.is-video .ee-disp i { background: var(--e-rec); }
+.ee-cam.is-rec .ee-disp i { clip-path: inset(24% round 16%); }
+.ee-disp.is-pulsa i { animation: ee-pulsa .38s var(--e-ease); }
+@keyframes ee-pulsa { 40% { transform: scale(.76); } }
+.ee-vu { position: absolute; right: 1.4em; top: 0; height: 4.6em; display: flex; align-items: center; gap: .5em; color: rgba(255, 255, 255, .74); }
+.ee .ee-vu .ic { width: 1.5em; height: 1.5em; stroke-width: 1.8; }
+.ee-vu__b { display: flex; align-items: center; gap: .22em; height: 2em; transform: scaleY(.16); transition: transform .45s var(--e-rebote); }
+.ee-vu__b i { width: .26em; height: 100%; border-radius: .2em; background: currentColor; animation: ee-vu .6s ease-in-out infinite alternate; }
+.ee-vu__b i:nth-child(1) { animation-duration: .47s; animation-delay: -.2s; }
+.ee-vu__b i:nth-child(2) { animation-duration: .61s; animation-delay: -.5s; }
+.ee-vu__b i:nth-child(3) { animation-duration: .39s; animation-delay: -.1s; }
+.ee-vu__b i:nth-child(4) { animation-duration: .55s; animation-delay: -.35s; }
+.ee-vu__b i:nth-child(5) { animation-duration: .43s; animation-delay: -.6s; }
+.ee-vu__b i:nth-child(6) { animation-duration: .66s; animation-delay: -.25s; }
+.ee-vu__b i:nth-child(7) { animation-duration: .5s; animation-delay: -.45s; }
+@keyframes ee-vu { from { transform: scaleY(.2); } to { transform: scaleY(1); } }
+.ee-cam.is-rec .ee-vu__b, .ee-cam.is-voz .ee-vu__b { transform: none; }
+/* Final: el visor coge impulso, se encoge, se redondea y se tiñe de azul; dentro le crece el megáfono, de modo que
+   al llegar a su sitio ya es el círculo del megáfono (mismas medidas a escala .3: círculo de 6.4 e icono de 3.6) */
+.ee-cam__azul { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: var(--e-azul); color: #fff; opacity: 0; }
+.ee .ee-cam__azul .ic { width: 12em; height: 12em; stroke-width: 1.8; opacity: 0; transform: rotate(-7deg) scale(.5); }
+.ee .ee-cam.is-mega .ee-cam__azul .ic { opacity: 1; transform: rotate(-7deg); transition: opacity .26s .24s, transform .46s cubic-bezier(.3, 1.3, .5, 1) .22s; }
+.ee .ee-cam.is-pre { transform: scale(1.035); transition: transform .24s ease-out; }
+.ee .ee-cam.is-mega { transform: translate(-6.5em, -8.8em) scale(.3); transition: transform .72s var(--ee-ida); }
+.ee-cam.is-mega::before { opacity: 0; }
+.ee-cam.is-pre .ee-cam__c { clip-path: inset(0 0 0 0 round 1.5em); }
+.ee-cam.is-mega .ee-cam__c { clip-path: inset(0 1.7em 0 1.7em round 10.7em); transition: clip-path .6s var(--ee-ida); }
+.ee-cam.is-mega .ee-cam__azul { opacity: 1; transition: opacity .42s .06s; }
+.ee .ee-cam.is-ida { opacity: 0; transition: opacity .12s; }
+/* Con el visor ya oculto, sus bucles (toma a pulso y nivel de audio) se paran */
+.ee-cam.is-ida .ee-vivo, .ee-cam.is-ida .ee-vu__b i { animation-play-state: paused; }
+
+/* ---------- Megáfono ---------- */
+.ee-mega { position: absolute; left: 7.9em; top: 6.2em; width: 0; height: 0; z-index: 1; }
+.ee-mega__h { position: absolute; left: -4.5em; top: -4.5em; width: 9em; height: 9em; border-radius: 50%; background: var(--e-azul-s); opacity: 0; transform: scale(.6); }
+.ee-mega__b { position: absolute; left: -3.2em; top: -3.2em; display: grid; place-items: center; width: 6.4em; height: 6.4em; border-radius: 50%; background: var(--e-azul); color: #fff; opacity: 0; box-shadow: 0 1.3em 2em -1em rgba(15, 60, 130, .7); }
+.ee .ee-mega__b .ic { width: 3.6em; height: 3.6em; stroke-width: 1.8; transform: rotate(-7deg); }
+/* El círculo aparece justo debajo del visor ya encogido (mismo tamaño, color e icono) y da un golpe al relevarlo */
+.ee-mega.is-on .ee-mega__b { opacity: 1; animation: ee-mega-pop .62s var(--e-ease); }
+@keyframes ee-mega-pop { 0% { transform: none; } 30% { transform: scale(1.17); } 62% { transform: scale(.965); } 100% { transform: none; } }
+.ee-mega.is-on .ee-mega__h { opacity: 1; transform: none; transition: opacity .4s .18s, transform .7s var(--e-rebote) .18s; }
+/* Emite cada 1,69 s: caben dos emisiones justas entre la primera y el final del bucle */
+.ee .ee-mega.is-emite .ic { animation: ee-grita 1.69s var(--e-ease) infinite; }
+@keyframes ee-grita { 0%, 34%, 100% { transform: rotate(-7deg); } 9% { transform: rotate(-17deg) scale(1.1); } 20% { transform: rotate(-4deg) scale(.98); } }
+.ee-mega.is-emite .ee-mega__h { animation: ee-halo 1.69s var(--e-ease) infinite; }
+@keyframes ee-halo { 0%, 48%, 100% { transform: none; } 15% { transform: scale(1.1); } }
+/* Ondas: siete arcos con centro en el megáfono; quietos son el cartel, en marcha salen de dentro afuera */
+.ee-olas { position: absolute; left: -2em; top: -14em; width: 30em; height: 28em; overflow: visible; transform: rotate(-7deg); transform-origin: 2em 14em; fill: none; stroke: var(--e-azul); stroke-width: .24; stroke-linecap: round; }
+.ee-olas path { opacity: 0; transform-box: view-box; transform-origin: 2px 14px; }
+.ee-mega.is-emite .ee-olas path { opacity: var(--o); animation: ee-ola 1.69s cubic-bezier(.25, .6, .3, 1) var(--d) infinite backwards; }
+@keyframes ee-ola { 0% { opacity: 0; transform: scale(.74); } 16% { opacity: var(--o); } 48% { opacity: calc(var(--o) * .72); } 78%, 100% { opacity: 0; transform: scale(1.13); } }
+
+/* ---------- Piezas: nota de prensa, reportaje y artículo ---------- */
+.ee-p { position: absolute; left: 28.8em; width: 13em; height: 16em; transition: transform .95s cubic-bezier(.5, 0, .15, 1); }
+.ee-p1 { top: 3.4em; z-index: 2; }
+.ee-p2 { top: 7em; z-index: 3; }
+.ee-p3 { top: 10.6em; z-index: 4; }
+.ee-p__m { position: absolute; inset: 0; }
+.ee-p__c { inset: 0; opacity: 0; transform: translateY(1.2em) scale(.92); transition: opacity .3s, transform .6s var(--e-rebote); }
+.ee-p.is-on .ee-p__c { opacity: 1; transform: none; }
+.ee-p__c::after { content: ""; position: absolute; inset: -.35em; border-radius: 1.75em; border: .16em solid var(--e-azul); opacity: 0; pointer-events: none; }
+.ee-p__h { position: absolute; left: 1em; top: 1.1em; right: .6em; height: 1.8em; display: flex; align-items: center; gap: .45em; }
+.ee-p__i { flex: none; display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: .55em; background: var(--e-azul-s); color: var(--e-azul); transform: scale(0); transition: transform .45s var(--e-rebote) .12s; }
+.ee .ee-p__i .ic { width: 1.15em; height: 1.15em; stroke-width: 2; }
+.ee-p__t { font-size: 1.25em; font-weight: 600; line-height: 1; letter-spacing: -.02em; white-space: nowrap; color: var(--e-tinta); opacity: 0; transform: translateX(-.5em); transition: opacity .3s .2s, transform .5s var(--e-ease) .2s; }
+.ee-p.is-on .ee-p__i, .ee-p.is-on .ee-p__t { opacity: 1; transform: none; }
+.ee-p .e-ok { position: absolute; right: -.7em; top: -.7em; box-shadow: 0 0 0 .22em #fff, 0 .6em 1em -.3em rgba(15, 60, 130, .55); }
+/* Líneas de texto: crecen desde la izquierda, escalonadas (--d) */
+.ee-l { position: absolute; left: var(--x, 1em); top: var(--y); width: var(--w); height: .65em; border-radius: 99px; background: var(--e-raya); transform: scaleX(0); transform-origin: 0 50%; transition: transform .55s var(--e-ease) var(--d, 0s); }
+.ee-l--t { height: .95em; background: #b5c2d7; }
+.ee-l--a { background: rgba(26, 111, 214, .32); }
+.ee-p.is-t .ee-l--t, .ee-p.is-e .ee-l--e, .ee-p.is-q .ee-l--a { transform: none; }
+/* Hueco de la foto (antes de que llegue) y foto ya colocada */
+.ee-hue { position: absolute; border-radius: .7em; border: .12em dashed var(--e-raya-2); background: #f3f6fb; }
+.ee-crop, .ee-mf, .ee-ft { overflow: hidden; background: var(--ee-negro); }
+.ee-crop { position: absolute; border-radius: .7em; }
+.ee-crop img { position: absolute; left: -1.44em; top: -2.15em; width: 13.87em; height: 9.24em; }
+.ee-p1 .ee-hue, .ee-p1 .ee-crop { left: 1em; top: 6.9em; width: 11em; height: 5.6em; }
+.ee-p .ee-crop, .ee-p .ee-mf, .ee-p .ee-ft img, .ee-p .ee-com { opacity: 0; }
+.ee-p .ee-crop.is-ya, .ee-p .ee-mf.is-ya, .ee-p .ee-ft.is-ya img, .ee-p .ee-com.is-ya { opacity: 1; }
+/* Golpes de la tarjeta: al recibir algo, al quedar lista (con aro) y al pasar la primera onda del megáfono; después,
+   cada onda siguiente la levanta un poco (mismo compás de 1,69 s; el escalonado lo pone el guion) */
+.ee-p.is-golpe .ee-p__m { animation: ee-golpe .46s var(--e-ease); }
+@keyframes ee-golpe { 32% { transform: translateY(.28em) scale(1.03); } }
+.ee-p.is-hecha .ee-p__m { animation: ee-hecha .5s var(--e-ease); }
+@keyframes ee-hecha { 38% { transform: scale(1.035); } }
+.ee-p.is-hecha .ee-p__c::after { animation: ee-aro .75s ease-out both; }
+@keyframes ee-aro { 0% { opacity: 0; transform: scale(.97); } 28% { opacity: .6; } 100% { opacity: 0; transform: scale(1.06); } }
+.ee-p.is-ola .ee-p__m { animation: ee-salto .7s var(--e-ease), ee-flota 1.69s ease-in-out 1.69s infinite; }
+@keyframes ee-salto { 30% { transform: translateY(-.75em) rotate(-.8deg); } }
+@keyframes ee-flota { 0%, 58%, 100% { transform: none; } 22% { transform: translateY(-.38em); } }
+/* Abanico final */
+.ee-p1.is-abre { transform: translate(-26.4em, 7.9em) rotate(-3deg); }
+.ee-p2.is-abre { transform: translate(-13.3em, 3.7em) rotate(.6deg); }
+.ee-p3.is-abre { transform: translate(-.2em, .7em) rotate(3deg); }
+
+/* Reportaje: vídeo (con el punto rojo mientras se graba), botón de reproducir, progreso y tira de fotogramas */
+.ee-vid { position: absolute; left: 1em; top: 3.7em; width: 11em; height: 6.1em; border-radius: .7em; overflow: hidden; background: var(--ee-negro); }
+.ee-vid img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 64%; opacity: 0; transform: scale(1.12); transition: opacity .5s, transform 1.2s var(--e-ease); }
+.ee-p2.is-graba .ee-vid img { opacity: .5; }
+.ee-p2.is-play .ee-vid img { opacity: .86; transform: none; }
+.ee-vid__r { position: absolute; left: .75em; top: .75em; width: .7em; height: .7em; border-radius: 50%; background: var(--e-rec); opacity: 0; transition: opacity .25s; }
+.ee-p2.is-on .ee-vid__r { opacity: 1; animation: ee-late 1s ease-in-out infinite; }
+.ee-p2.is-play .ee-vid__r { opacity: 0; animation: none; }
+.ee-play { position: absolute; left: 50%; top: 46%; width: 2.8em; height: 2.8em; margin: -1.4em 0 0 -1.4em; border-radius: 50%; background: #fff; box-shadow: 0 .5em 1.2em -.3em rgba(0, 0, 0, .55); transform: scale(0); transition: transform .5s var(--e-rebote); }
+.ee-play::after { content: ""; position: absolute; left: 1.03em; top: .8em; width: 1.02em; height: 1.2em; background: var(--e-azul); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.ee-p2.is-play .ee-play { transform: none; }
+.ee-prog { position: absolute; left: .8em; right: .8em; bottom: .7em; height: .3em; border-radius: 99px; overflow: hidden; background: rgba(255, 255, 255, .3); opacity: 0; transition: opacity .3s; }
+.ee-prog i { position: absolute; inset: 0; border-radius: inherit; background: #fff; transform: scaleX(0); transform-origin: 0 50%; transition: transform 2.6s cubic-bezier(.2, .7, .3, 1) .2s; }
+.ee-p2.is-play .ee-prog { opacity: 1; }
+.ee-p2.is-play .ee-prog i { transform: scaleX(.64); }
+.ee-tira { position: absolute; left: 1em; top: 10.6em; width: 11em; height: 1.8em; border-radius: .35em; overflow: hidden; }
+/* Al reproducir, la tira avanza un fotograma justo (2.45 + .4) y el progreso llega a su marca: rápido al arrancar, para
+   que se note, y frenando. Mientras se mueve, los fotogramas entran y salen fundidos por los bordes; parada, queda limpia */
+.ee-tira__p { position: absolute; left: 0; top: 0; display: flex; gap: .4em; height: 100%; transition: transform 2.6s cubic-bezier(.2, .7, .3, 1) .2s; }
+.ee-p2.is-play .ee-tira__p { transform: translateX(-2.85em); }
+.ee-tira::before, .ee-tira::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: .8em; opacity: 0; }
+.ee-tira::before { left: 0; background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0)); }
+.ee-tira::after { right: 0; background: linear-gradient(270deg, #fff, rgba(255, 255, 255, 0)); }
+.ee-p2.is-play .ee-tira::before, .ee-p2.is-play .ee-tira::after { animation: ee-tira-f 2.9s ease both; }
+@keyframes ee-tira-f { 0%, 100% { opacity: 0; } 9%, 72% { opacity: 1; } }
+.ee-ft { position: relative; flex: none; width: 2.45em; height: 1.8em; border-radius: .35em; }
+.ee-p .ee-ft { background: #edf1f7; box-shadow: inset 0 0 0 .1em var(--e-raya-2); }
+.ee-ft img { position: absolute; left: calc(var(--p, 0) * -68%); top: -52%; width: 168%; height: 168%; object-fit: cover; }
+.ee-tira .ee-ft:nth-child(5) img { opacity: 1; }
+.ee-p .ee-ft.is-ya { animation: ee-ft .34s var(--e-ease); }
+@keyframes ee-ft { from { transform: scale(1.2); } }
+/* Artículo: foto pequeña con texto al lado y la cita destacada */
+.ee-mf { position: absolute; border-radius: .6em; }
+.ee-mf img { position: absolute; left: -30%; top: -62%; width: 160%; height: 160%; object-fit: cover; }
+.ee-p3 .ee-hue, .ee-p3 .ee-mf { left: 1em; top: 6.9em; width: 4.4em; height: 3.9em; border-radius: .6em; }
+.ee-q { position: absolute; left: 1em; top: 11.8em; width: 11em; height: 3.2em; border-radius: .6em; }
+.ee-q::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(26, 111, 214, .08); opacity: 0; transition: opacity .4s; }
+.ee-q::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .3em; border-radius: .3em; background: var(--e-azul); transform: scaleY(0); transform-origin: 50% 0; transition: transform .45s var(--e-ease); }
+.ee-p3.is-q .ee-q::before { opacity: 1; }
+.ee-p3.is-q .ee-q::after { transform: none; }
+.ee-com { display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; background: var(--e-azul); color: #fff; }
+.ee-com svg { width: 1.2em; height: 1.2em; fill: currentColor; }
+.ee-q .ee-com { position: absolute; left: .85em; top: .55em; }
+
+/* ---------- Vuelos: lo que sale del visor y va a su pieza (x · y · escala, para que haga arco) ---------- */
+.ee-v { position: absolute; z-index: 6; opacity: 0; }
+.ee-v__y, .ee-v__z { position: absolute; inset: 0; }
+.ee-v__z::before { content: ""; position: absolute; inset: -.14em; z-index: -1; border-radius: .5em; background: #fff; box-shadow: 0 .7em 1.2em -.4em rgba(6, 18, 42, .6); opacity: 0; }
+.ee-v .ee-crop, .ee-v .ee-mf, .ee-v .ee-ft { position: absolute; inset: 0; width: auto; height: auto; }
+.ee-v.is-vuela { animation: ee-vx var(--t, .7s) both; }
+.ee-v.is-vuela .ee-v__y { animation: ee-vy var(--t, .7s) both; }
+.ee-v.is-vuela .ee-v__z { animation: ee-vz var(--t, .7s) both; }
+.ee-v.is-vuela .ee-v__z::before { animation: ee-vm var(--t, .7s) both; }
+@keyframes ee-vx { 0% { opacity: 0; transform: translateX(var(--x)); } 14% { opacity: 1; } 30% { transform: translateX(var(--x)); animation-timing-function: cubic-bezier(.5, 0, .25, 1); } 100% { opacity: 1; transform: none; } }
+@keyframes ee-vy { 0%, 30% { transform: translateY(var(--y)); animation-timing-function: cubic-bezier(.3, .5, .5, 1); } 62% { transform: translateY(var(--h)); animation-timing-function: cubic-bezier(.5, 0, .7, .6); } 100% { transform: none; } }
+@keyframes ee-vz { 0% { transform: scale(calc(var(--s) * .4)); animation-timing-function: cubic-bezier(.3, 1.45, .5, 1); } 30% { transform: scale(var(--s)) rotate(var(--r, -4deg)); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 100% { transform: none; } }
+@keyframes ee-vm { 0% { opacity: 0; } 20%, 84% { opacity: 1; } 100% { opacity: 0; } }
+/* La foto de la nota: aparece calcada sobre el encuadre del visor, aún velada; se despega (marco blanco y sombra),
+   se revela como una instantánea y vuela a la hoja */
+.ee-foto { left: 29.8em; top: 10.3em; width: 11em; height: 5.6em; }
+.ee-foto .ee-v__z::before { inset: -.22em; border-radius: .9em; box-shadow: 0 1.2em 2em -.8em rgba(6, 18, 42, .65), 0 .2em .5em rgba(6, 18, 42, .2); }
+.ee-foto .ee-crop::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; }
+.ee-foto.is-vuela { animation: ee-foto-x 1.25s both; }
+.ee-foto.is-vuela .ee-v__y { animation: ee-foto-y 1.25s both; }
+.ee-foto.is-vuela .ee-v__z { animation: ee-foto-z 1.25s both; }
+.ee-foto.is-vuela .ee-v__z::before { animation: ee-foto-m 1.25s both; }
+.ee-foto.is-vuela .ee-crop::after { animation: ee-foto-r 1.25s ease-out both; }
+@keyframes ee-foto-x { 0% { opacity: 0; transform: translateX(-20.9em); } 9% { opacity: 1; } 34% { transform: translateX(-20.9em); animation-timing-function: cubic-bezier(.5, 0, .25, 1); } 100% { opacity: 1; transform: none; } }
+@keyframes ee-foto-y { 0%, 9% { transform: translateY(.19em); animation-timing-function: cubic-bezier(.2, .7, .3, 1); } 34% { transform: translateY(-.45em); animation-timing-function: cubic-bezier(.3, .5, .5, 1); } 64% { transform: translateY(-2em); animation-timing-function: cubic-bezier(.5, 0, .7, .6); } 100% { transform: none; } }
+@keyframes ee-foto-z { 0%, 9% { transform: scale(1.818); animation-timing-function: cubic-bezier(.3, 1.3, .5, 1); } 34% { transform: scale(1.9) rotate(-3deg); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 100% { transform: none; } }
+@keyframes ee-foto-m { 0%, 9% { opacity: 0; } 30%, 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ee-foto-r { 0%, 12% { opacity: .82; } 58%, 100% { opacity: 0; } }
+/* Fotogramas del reportaje: saltan del centro del visor, bajan a la altura de la tira y entran en ella deslizándose
+   desde la izquierda, uno detrás de otro (el primero llega al fondo), como película que avanza */
+.ee-fr { top: 17.6em; width: 2.45em; height: 1.8em; --r: -5deg; }
+.ee-fr.is-vuela { animation: ee-fr-x .76s both; }
+.ee-fr.is-vuela .ee-v__y { animation: ee-fr-y .76s both; }
+.ee-fr.is-vuela .ee-v__z { animation: ee-fr-z .76s both; }
+.ee-fr.is-vuela .ee-v__z::before { animation: ee-vm .76s both; }
+@keyframes ee-fr-x { 0% { opacity: 0; transform: translateX(var(--x)); } 12% { opacity: 1; } 26% { transform: translateX(var(--x)); animation-timing-function: cubic-bezier(.45, 0, .2, 1); } 100% { opacity: 1; transform: none; } }
+@keyframes ee-fr-y { 0%, 26% { transform: translateY(-5.21em); animation-timing-function: cubic-bezier(.4, 0, .3, 1); } 70% { transform: translateY(.3em); animation-timing-function: ease-in-out; } 100% { transform: none; } }
+@keyframes ee-fr-z { 0% { transform: scale(1); animation-timing-function: cubic-bezier(.3, 1.45, .5, 1); } 26% { transform: scale(2.5) rotate(var(--r)); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 80%, 100% { transform: none; } }
+.ee-fr--1 { left: 29.8em; --x: -16.63em; }
+.ee-fr--2 { left: 32.65em; --x: -19.48em; --r: 4deg; }
+.ee-fr--3 { left: 35.5em; --x: -22.33em; }
+.ee-fr--4 { left: 38.35em; --x: -25.18em; --r: 4deg; }
+/* Foto del artículo: mismo gesto que los fotogramas (baja y entra de lado en su hueco, sin pasar por encima del texto);
+   la cita da un salto corto desde el nivel de audio */
+.ee-foto2 { left: 29.8em; top: 17.5em; width: 4.4em; height: 3.9em; --x: -17.6em; --r: 4deg; }
+.ee-foto2 .ee-v__z::before { inset: -.18em; border-radius: .75em; }
+.ee-foto2.is-vuela { animation: ee-fr-x .9s both; }
+.ee-foto2.is-vuela .ee-v__y { animation: ee-f2-y .9s both; }
+.ee-foto2.is-vuela .ee-v__z { animation: ee-f2-z .9s both; }
+.ee-foto2.is-vuela .ee-v__z::before { animation: ee-vm .9s both; }
+@keyframes ee-f2-y { 0%, 26% { transform: translateY(-6.16em); animation-timing-function: cubic-bezier(.4, 0, .3, 1); } 72% { transform: translateY(.3em); animation-timing-function: ease-in-out; } 100% { transform: none; } }
+@keyframes ee-f2-z { 0% { transform: scale(1); animation-timing-function: cubic-bezier(.3, 1.45, .5, 1); } 26% { transform: scale(2.5) rotate(var(--r)); animation-timing-function: cubic-bezier(.5, 0, .3, 1); } 86%, 100% { transform: none; } }
+.ee-cita { left: 30.65em; top: 22.95em; width: 2.1em; height: 2.1em; --t: .8s; --x: -7.87em; --y: -.6em; --h: -1.3em; --s: 1.6; --r: -10deg; }
+.ee-cita .ee-v__z::before { inset: 0; border-radius: 50%; background: none; box-shadow: 0 .7em 1.1em -.4em rgba(15, 60, 130, .7); }
+.ee-v.is-fin { animation: none; }
+
+/* ---------- Cursor y ondas de clic ---------- */
+/* El cursor se mueve con la propiedad translate (no con transform): así el encogido del clic (scale) no lo desplaza */
+.ee .e-cur { translate: 27em 31em; transition: translate .9s var(--e-ease); }
+.ee .e-cur.is-a { translate: 14.5em 23.5em; }
+.ee .e-cur.is-b { translate: 10.3em 23.9em; transition-duration: .72s; }
+.ee .e-cur.is-c { translate: 14.5em 23.5em; transition-duration: .55s; }
+.ee .e-cur.is-fuera { translate: 21em 31em; transition: translate .8s var(--ee-ida); }
+.ee .e-onda { z-index: 8; border-color: var(--e-azul-2); }
+.ee-on1 { left: 14.9em; top: 23.8em; }
+.ee-on2 { left: 10.7em; top: 24.2em; }

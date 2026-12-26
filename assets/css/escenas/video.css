@@ -1,0 +1,315 @@
+/* Escena «video» (04 · Vídeo marketing): un editor de vídeo. Prefijo ev-. Lienzo de 44 x 30 em.
+   Monitor: tarjeta en x 7.5–36.5, y 1.3–19.7 (imagen de 28 x 14.8 en x 8–36, y 1.8–16.6; debajo, la barra de reproducción).
+   Línea de tiempo: tarjeta en x 1.8–42.2, y 20.2–28.7 (pistas desde x 5.3; el cabezal recorre 34.9 em).
+   Cámaras del evento a la izquierda del monitor y aviso de exportación a la derecha, flotando por delante. */
+.ev { position: absolute; inset: 0; }
+.ev img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+
+/* ---------- Monitor ---------- */
+.ev-mon { left: 7.5em; top: 1.3em; width: 29em; height: 18.4em; border-radius: 1.5em; transform: translateY(1em); transition: transform .8s var(--e-ease); }
+.f1 .ev-mon { transform: none; }
+.ev-pic { position: absolute; left: .5em; top: .5em; width: 28em; height: 14.8em; border-radius: 1.05em; overflow: hidden; isolation: isolate; background: #0d1626; }
+.ev-pic::after { content: ""; position: absolute; inset: 0; z-index: 9; border-radius: inherit; box-shadow: inset 0 0 0 .08em rgba(255, 255, 255, .1); pointer-events: none; }
+.ev-shot { position: absolute; inset: 0; }
+
+/* Plano 1: el equipo, con un acercamiento lento mientras se reproduce */
+.ev-s1 { transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
+.ev-s1 > img { object-position: 50% 46%; transform: scale(1.04); transform-origin: 44% 52%; }
+.ev.is-on .ev-s1 > img { transform: scale(1.17); transition: transform 4.6s cubic-bezier(.3, .3, .5, 1); }
+.ev.is-p2 .ev-s1 { transform: translateX(-7%); }
+.ev-dim { position: absolute; inset: 0; z-index: 5; background: rgba(9, 15, 28, .44); transition: opacity .6s var(--e-ease); }
+.ev.is-on .ev-dim { opacity: 0; }
+
+/* Botón grande de reproducir: al pulsarlo se hunde y se deshace */
+.ev-play { position: absolute; left: 50%; top: 50%; z-index: 8; display: grid; place-items: center; width: 4.8em; height: 4.8em; margin: -2.4em 0 0 -2.4em; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5em rgba(255, 255, 255, .22), 0 1em 2em -.6em rgba(0, 0, 0, .55); }
+.ev-play svg { width: 2.1em; height: 2.1em; margin-left: .2em; fill: var(--e-azul); }
+.ev.is-on .ev-play { animation: ev-play-fuera .52s var(--e-ease) both; }
+@keyframes ev-play-fuera { 0% { transform: none; opacity: 1; } 30% { transform: scale(.84); opacity: 1; } 100% { transform: scale(1.55); opacity: 0; } }
+
+/* Mosca: el timón entra girando en la esquina; en reposo gira muy despacio */
+.ev-bug { position: absolute; right: 1.15em; top: 1.05em; z-index: 7; width: 2.5em; height: 2.5em; color: #fff; opacity: 0; transform: scale(.3) rotate(-160deg); filter: drop-shadow(0 .1em .35em rgba(0, 0, 0, .5)); }
+.ev-bug .ic { width: 100%; height: 100%; stroke-width: 2.3; }
+.ev-bug.is-on { opacity: .96; transform: none; transition: transform 1s var(--e-rebote), opacity .3s; }
+.fin .ev-bug.is-on .ic { animation: ev-gira 16s linear infinite; }
+@keyframes ev-gira { to { transform: rotate(360deg); } }
+
+/* Rótulo inferior: guías, barra, placa, título y lema, por capas */
+.ev-guias { position: absolute; inset: 0; z-index: 1; }
+.ev-guias i { position: absolute; background: var(--e-azul-2); opacity: 0; }
+.ev-guias i:first-child { left: 1.3em; top: 0; bottom: 0; width: .1em; transform: scaleY(0); transform-origin: 50% 100%; }
+.ev-guias i:last-child { left: 0; right: 0; bottom: 1.3em; height: .1em; transform: scaleX(0); transform-origin: 0 50%; }
+.ev-guias.is-on i { opacity: .9; transform: none; transition: transform .4s var(--e-ease), opacity .1s; }
+.ev-guias.is-on.is-no i { opacity: 0; transition: opacity .4s; }
+.ev-lt { position: absolute; left: 1.3em; bottom: 1.3em; z-index: 2; display: grid; justify-items: start; padding-left: .36em; }
+.ev-lt__b { position: absolute; left: 0; top: 0; bottom: 0; width: .36em; border-radius: .12em 0 0 .12em; background: var(--e-azul); transform: scaleY(0); transform-origin: 50% 100%; }
+.ev-lt__m { display: block; overflow: hidden; }
+.ev-lt__p1 { position: relative; display: flex; align-items: center; height: 2.5em; padding: 0 1.15em 0 .9em; border-radius: 0 .5em .5em 0; background: #fff; overflow: hidden; transform: translateX(-101%); }
+.ev-lt__p1 b { font-size: 1.34em; font-weight: 650; letter-spacing: -.025em; line-height: 1; color: var(--e-tinta); white-space: nowrap; transform: translateY(190%); }
+.ev-lt__p1::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 6em; background: linear-gradient(100deg, rgba(26, 111, 214, 0), rgba(26, 111, 214, .26), rgba(26, 111, 214, 0)); transform: translateX(-7em); }
+.ev-lt__p2 { display: flex; align-items: center; height: 1.6em; padding: 0 .9em; border-radius: 0 0 .45em 0; background: var(--e-azul); transform: translateY(-101%); }
+.ev-lt__p2 i { font-size: 1.08em; font-style: normal; font-weight: 550; letter-spacing: 0; line-height: 1; color: #fff; white-space: nowrap; }
+.ev-lt.is-on .ev-lt__b { transform: none; transition: transform .34s var(--e-ease); }
+.ev-lt.is-on .ev-lt__p1 { transform: none; transition: transform .6s cubic-bezier(.16, .84, .24, 1) .14s; }
+.ev-lt.is-on .ev-lt__p1 b { transform: none; transition: transform .55s var(--e-ease) .3s; }
+.ev-lt.is-on .ev-lt__p2 { transform: none; transition: transform .5s var(--e-ease) .74s; }
+.ev-lt.is-brillo .ev-lt__p1::after { transform: translateX(22em); transition: transform .9s cubic-bezier(.4, 0, .3, 1); }
+/* Marco de selección mientras se coloca */
+.ev-lt__sel { position: absolute; inset: -.5em -.55em -.5em -.5em; border: .12em solid var(--e-azul-2); border-radius: .2em; opacity: 0; transform: scale(1.05); }
+.ev-lt__sel i { position: absolute; left: 0; right: 0; height: 0; }
+.ev-lt__sel i:first-child { top: 0; }
+.ev-lt__sel i:last-child { bottom: 0; }
+.ev-lt__sel i::before, .ev-lt__sel i::after { content: ""; position: absolute; top: -.36em; width: .6em; height: .6em; border-radius: .14em; background: #fff; box-shadow: 0 0 0 .12em var(--e-azul-2), 0 .1em .3em rgba(0, 0, 0, .3); }
+.ev-lt__sel i::before { left: -.36em; }
+.ev-lt__sel i::after { right: -.36em; }
+.ev-lt__sel.is-on { opacity: 1; transform: none; transition: opacity .18s, transform .34s var(--e-ease); }
+.ev-lt__sel.is-on.is-no { opacity: 0; transition: opacity .35s; }
+
+/* Plano 2: la terminal entra con cortinilla desde la derecha; encima se dibuja el esquema */
+.ev-s2 { clip-path: inset(0 0 0 100%); }
+.ev.is-p2 .ev-s2 { clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
+.ev-s2__in { position: absolute; inset: 0; transform: translateX(7%); transform-origin: 40% 45%; }
+.ev.is-p2 .ev-s2__in { transform: none; transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
+.ev.is-p2 .ev-s2.is-zoom .ev-s2__in { transform: scale(1.045); transition: transform 2.4s cubic-bezier(.4, 0, .4, 1); }
+.ev-s2__in > img { object-position: 50% 40%; }
+.ev-s2__in::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 12, 26, .1), rgba(6, 12, 26, .34)); }
+.ev-corti { position: absolute; top: 0; bottom: 0; left: 100%; z-index: 4; width: 0; }
+.ev-corti i { position: absolute; top: 0; bottom: 0; left: -.09em; width: .18em; background: #fff; box-shadow: 0 0 1.2em .2em rgba(255, 255, 255, .55); opacity: 0; }
+.ev.is-p2 .ev-corti { transform: translateX(-28em); transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
+.ev.is-p2 .ev-corti i { animation: ev-corti .7s linear both; }
+@keyframes ev-corti { 0%, 100% { opacity: 0; } 12%, 84% { opacity: .95; } }
+
+.ev-esq { position: absolute; inset: 0; z-index: 2; }
+.ev-esq.is-sale { opacity: 0; transform: scale(.985); transition: opacity .25s, transform .25s; }
+.ev-dia { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 .1em .25em rgba(4, 10, 24, .55)); }
+.ev-fl { stroke-dasharray: 100 120; stroke-dashoffset: 100; opacity: 0; }
+.ev-fl.is-on { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .5s cubic-bezier(.45, .05, .2, 1); }
+.ev-pt { opacity: 0; }
+.ev-pt.is-on { opacity: 1; transition: opacity .18s; }
+.ev-nodo { position: absolute; z-index: 1; display: grid; place-items: center; width: 2.5em; height: 2.5em; margin: -1.25em 0 0 -1.25em; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .34em rgba(255, 255, 255, .3), 0 .5em 1.1em rgba(4, 10, 24, .5); transform: scale(0); }
+.ev-nodo b { font-size: 1.36em; font-weight: 700; line-height: 1; letter-spacing: 0; color: var(--e-tinta); }
+.ev-nodo i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--e-azul); font-style: normal; opacity: 0; transition: opacity .3s; }
+.ev-nodo i b { color: #fff; }
+.ev-nodo::after { content: ""; position: absolute; inset: -.34em; border-radius: 50%; border: .16em solid #fff; opacity: 0; }
+.ev-nodo.is-on { transform: none; transition: transform .5s var(--e-rebote); }
+.ev-nodo.is-luz { transform: scale(1.1); transition: transform .4s var(--e-rebote); }
+.ev-nodo.is-luz i { opacity: 1; }
+.ev-nodo.is-luz::after { animation: ev-halo .7s var(--e-ease) both; }
+@keyframes ev-halo { from { opacity: .9; transform: scale(.8); } to { opacity: 0; transform: scale(1.7); } }
+.ev-n1 { left: 5em; top: 9.8em; }
+.ev-n2 { left: 13.6em; top: 6.8em; }
+.ev-n3 { left: 22.4em; top: 9.5em; }
+/* Llamada: mira sobre la grúa, línea y etiqueta */
+.ev-mira { position: absolute; left: 9.9em; top: 3.5em; width: 2.4em; height: 2.4em; margin: -1.2em 0 0 -1.2em; border-radius: 50%; border: .2em solid #fff; box-shadow: 0 0 0 .1em rgba(4, 10, 24, .25), inset 0 0 0 .1em rgba(4, 10, 24, .25); opacity: 0; transform: scale(2.2); }
+.ev-mira::before { content: ""; position: absolute; left: 50%; top: 50%; width: .5em; height: .5em; margin: -.25em 0 0 -.25em; border-radius: 50%; background: #fff; }
+.ev-mira::after { content: ""; position: absolute; inset: -.2em; border-radius: 50%; border: .14em solid #fff; opacity: 0; }
+.ev-mira.is-on { opacity: 1; transform: none; transition: transform .5s var(--e-rebote), opacity .2s; }
+.ev-mira.is-on::after { animation: ev-halo 1.8s var(--e-ease) .5s infinite; }
+.ev-esq.is-sale .ev-mira::after { animation: none; }
+.ev-guia { stroke-width: 1.8; stroke-dasharray: 100 120; stroke-dashoffset: 100; opacity: 0; }
+.ev-guia.is-on { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .3s var(--e-ease); }
+.ev-nota { position: absolute; left: 13.2em; top: 1.35em; display: grid; grid-template-columns: auto auto; gap: .34em .6em; align-items: center; padding: .5em .8em .5em .5em; border-radius: .75em; background: #fff; box-shadow: 0 .6em 1.4em -.4em rgba(4, 10, 24, .6); opacity: 0; transform: scale(.5); transform-origin: 0 50%; }
+.ev-nota .ic { grid-row: 1 / 3; width: 1.9em; height: 1.9em; padding: .34em; border-radius: .5em; background: var(--e-azul-s); color: var(--e-azul); stroke-width: 2; }
+.ev-nota .e-sk { height: .55em; transform: scaleX(0); transform-origin: 0 50%; }
+.ev-nota.is-on { opacity: 1; transform: none; transition: transform .45s var(--e-rebote), opacity .18s; }
+.ev-nota.is-on .e-sk { transform: none; transition: transform .45s var(--e-ease) .18s; }
+.ev-nota.is-on .e-sk + .e-sk { transition-delay: .28s; }
+
+/* Plano 3: tres cámaras del evento; cada cambio es un corte seco con destello */
+.ev-s3 { opacity: 0; }
+.ev-s3 img { transform: scale(1.1); }
+.ev-s3a img { object-position: 50% 78%; }
+.ev-s3b img { object-position: 62% 50%; }
+.ev-s3b::after { content: ""; position: absolute; inset: 0; background: linear-gradient(200deg, rgba(6, 12, 26, .4), rgba(6, 12, 26, .08) 60%); }
+.ev-s3c img { object-position: 40% 46%; }
+.ev.is-p3 .ev-s3a, .ev.is-cam2 .ev-s3b, .ev.is-cam3 .ev-s3c { opacity: 1; }
+.ev.is-p3 .ev-s3a img, .ev.is-cam2 .ev-s3b img, .ev.is-cam3 .ev-s3c img { transform: scale(1.01); transition: transform 1.2s cubic-bezier(.14, .8, .3, 1); }
+.ev-flash { position: absolute; inset: 0; z-index: 3; background: #fff; opacity: 0; }
+.ev.is-p3 .ev-flash { animation: ev-flash-a .45s ease-out both; }
+.ev.is-cam2 .ev-flash { animation: ev-flash-b .4s ease-out both; }
+.ev.is-cam3 .ev-flash { animation: ev-flash-c .4s ease-out both; }
+@keyframes ev-flash-a { from { opacity: .55; } to { opacity: 0; } }
+@keyframes ev-flash-b { from { opacity: .34; } to { opacity: 0; } }
+@keyframes ev-flash-c { from { opacity: .34; } to { opacity: 0; } }
+/* Etiqueta «Destacado» sobre el plano elegido */
+.ev-dest { position: absolute; left: 1em; top: 1em; z-index: 6; display: inline-flex; align-items: center; gap: .42em; padding: .3em .8em .3em .34em; border-radius: 99px; background: #fff; color: var(--e-tinta); font-size: 1.16em; font-weight: 600; line-height: 1; letter-spacing: 0; white-space: nowrap; box-shadow: 0 .5em 1.2em -.3em rgba(4, 10, 24, .6); opacity: 0; transform: scale(.4); transform-origin: 1em 50%; }
+.ev-dest .ic { width: 1.5em; height: 1.5em; padding: .26em; border-radius: 50%; background: var(--e-azul); color: #fff; stroke-width: 2.2; }
+.ev-dest.is-on { opacity: 1; transform: none; transition: transform .5s var(--e-rebote), opacity .15s; }
+.ev-dest.is-on .ic { animation: ev-chispa .7s var(--e-rebote) both; }
+.ev-dest.is-otra .ic { animation: ev-chispa-b .7s var(--e-rebote) both; }
+@keyframes ev-chispa { from { transform: scale(.3) rotate(-120deg); } to { transform: none; } }
+@keyframes ev-chispa-b { 0% { transform: none; } 40% { transform: scale(1.3) rotate(60deg); } 100% { transform: rotate(180deg); } }
+
+/* Cámaras: tres tarjetas que llegan volando por la izquierda; la que está en directo se adelanta */
+.ev-cam { position: absolute; left: 2em; z-index: 3; width: 6.4em; height: 3.95em; opacity: 0; transform: translateX(-9.6em) rotate(-12deg); }
+.ev-cam1 { top: 3.2em; --r: -2.6deg; }
+.ev-cam2 { top: 7.65em; --r: 1.7deg; }
+.ev-cam3 { top: 12.1em; --r: -1.5deg; }
+.ev.is-p3 .ev-cam { animation: ev-cam-entra .6s var(--e-rebote) calc(.06s + var(--i) * .08s) both; }
+@keyframes ev-cam-entra { from { opacity: 0; transform: translateX(-9.6em) rotate(-12deg); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+.ev-cam__c { position: absolute; inset: 0; border-radius: .85em; background: #fff; box-shadow: var(--e-s1); transform: rotate(var(--r)); transition: transform .45s var(--e-rebote); }
+.ev-cam__f { position: absolute; inset: .28em; border-radius: .62em; overflow: hidden; background: #172338; }
+.ev-cam__f::after { content: ""; position: absolute; inset: 0; background: rgba(9, 15, 28, .2); transition: opacity .25s; }
+.ev-cam__c::after { content: ""; position: absolute; inset: -.22em; border-radius: 1.05em; border: .2em solid var(--e-azul); opacity: 0; transform: scale(1.1); transition: opacity .2s, transform .4s var(--e-rebote); }
+.ev-cam b { position: absolute; left: .5em; bottom: .5em; z-index: 1; display: grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: .34em; background: #fff; color: var(--e-tinta); font-size: 1.05em; font-weight: 700; box-shadow: 0 .1em .3em rgba(9, 15, 28, .4); line-height: 1; letter-spacing: 0; }
+.ev-cam.is-directo .ev-cam__c { transform: translateX(.8em) scale(1.09); }
+.ev-cam.is-directo .ev-cam__f::after { opacity: 0; }
+.ev-cam.is-directo .ev-cam__c::after { opacity: 1; transform: none; }
+.ev-cam1 img { object-position: 50% 80%; }
+.ev-cam2 img { object-position: 62% 50%; }
+.ev-cam3 img { object-position: 38% 46%; }
+
+/* ---------- Barra de reproducción ---------- */
+.ev-bar { position: absolute; left: .5em; right: .5em; top: 15.7em; display: flex; align-items: center; gap: .85em; height: 2.2em; padding-left: .15em; }
+.ev-pp { position: relative; flex: none; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--e-azul); }
+.ev-pp span { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .4s var(--e-rebote), opacity .18s; }
+.ev-pp svg { width: 1.15em; height: 1.15em; fill: #fff; }
+.ev-pp__a svg { margin-left: .1em; }
+.ev-pp__b { opacity: 0; transform: scale(.3) rotate(-90deg); }
+.ev.is-on .ev-pp__a { opacity: 0; transform: scale(.3) rotate(90deg); }
+.ev.is-on .ev-pp__b { opacity: 1; transform: none; }
+.fin .ev.is-on .ev-pp__a { opacity: 1; transform: none; }
+.fin .ev.is-on .ev-pp__b { opacity: 0; transform: scale(.3) rotate(-90deg); }
+.ev-tc { font-size: 1.34em; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0; line-height: 1; color: var(--e-tinta); }
+.ev-exp { position: relative; margin-left: auto; border-radius: .78em; background: var(--e-azul-s); color: #1559b0; font-size: 1.2em; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.ev-exp span { display: block; padding: .33em .95em; border-radius: inherit; }
+.ev-exp__si { position: absolute; inset: 0; background: var(--e-azul); color: #fff; opacity: 0; transition: opacity .3s; }
+.ev-exp.is-armado { animation: ev-arma .5s var(--e-rebote); }
+.ev-exp.is-armado .ev-exp__si { opacity: 1; box-shadow: 0 .5em .9em -.4em rgba(26, 111, 214, .8); }
+.ev-exp.is-pulsa { animation: ev-pulsa .34s var(--e-ease); }
+@keyframes ev-arma { 0% { transform: scale(1); } 45% { transform: scale(1.09); } 100% { transform: scale(1); } }
+@keyframes ev-pulsa { 45% { transform: scale(.92); } }
+
+/* ---------- Línea de tiempo ---------- */
+.ev-tl { left: 1.8em; top: 20.2em; width: 40.4em; height: 8.5em; border-radius: 1.4em; transform: translateY(1.2em); transition: transform .9s var(--e-ease) .06s; }
+.f1 .ev-tl { transform: none; }
+.ev-cab { position: absolute; left: .7em; top: 0; width: 2.4em; }
+.ev-cab span { position: absolute; left: 0; display: grid; place-items: center; width: 2.4em; color: #a2aebf; }
+.ev-cab .ic { position: relative; width: 1.35em; height: 1.35em; stroke-width: 2; }
+.ev-cab__v { top: 1.45em; height: 2.7em; }
+.ev-cab__g { top: 4.43em; height: 1.35em; }
+.ev-cab__a { top: 6.06em; height: 1.75em; }
+.ev-cab span::before { content: ""; position: absolute; left: .2em; right: .2em; top: 50%; height: 1.9em; margin-top: -.95em; border-radius: .5em; background: var(--e-azul-s); opacity: 0; transform: scale(.5); transition: opacity .25s, transform .4s var(--e-rebote); }
+.ev-cab .is-on { color: var(--e-azul); }
+.ev-cab .is-on::before { opacity: 1; transform: none; }
+.ev.is-on .ev-cab__v { color: var(--e-azul); }
+.ev-rec { position: absolute; right: .1em; top: .05em; width: .56em; height: .56em; border-radius: 50%; background: var(--e-rec); box-shadow: 0 0 0 .14em #fff; opacity: 0; transform: scale(0); transition: opacity .2s, transform .3s var(--e-rebote); }
+.ev-cab .is-on .ev-rec { opacity: 1; transform: none; animation: ev-rec 1s ease-in-out .3s infinite; }
+@keyframes ev-rec { 50% { opacity: .35; } }
+.ev-lanes { position: absolute; left: 3.5em; right: .9em; top: 0; bottom: 0; }
+.ev-regla { position: absolute; left: 0; right: 0; top: .6em; height: .7em; background: linear-gradient(90deg, #b6c2d3 0 .1em, transparent .1em) 0 100% / 2.625em 100% repeat-x, linear-gradient(90deg, #cfd8e4 0 .1em, transparent .1em) 1.3125em 100% / 2.625em 50% repeat-x; }
+.ev-pista { position: absolute; left: 0; right: 0; border-radius: .6em; background: #eef3f9; }
+.ev-v { top: 1.45em; height: 2.7em; }
+.ev-g { top: 4.43em; height: 1.35em; border-radius: .45em; }
+.ev-a { top: 6.06em; height: 1.75em; border-radius: .55em; }
+
+/* Clips: tira de fotogramas con el rótulo en el centro */
+.ev-clip { position: absolute; top: 0; height: 100%; }
+.ev-clip__in { position: absolute; inset: 0; display: flex; gap: .07em; border-radius: .62em; overflow: hidden; background: #0d1626; }
+.ev-fot { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; }
+.ev-fot::after { content: ""; position: absolute; inset: 0; background: rgba(13, 22, 38, .16); }
+.ev-clip > b { position: absolute; left: 50%; top: 50%; z-index: 2; padding: .26em .56em .28em; border-radius: .46em; background: rgba(9, 15, 28, .7); color: #fff; font-size: 1.16em; font-weight: 600; letter-spacing: 0; line-height: 1; white-space: nowrap; translate: -50% -50%; }
+.ev-clip::after { content: ""; position: absolute; inset: -.2em; border-radius: .8em; border: .18em solid var(--e-azul); opacity: 0; transform: scale(1.03, 1.14); transition: opacity .25s, transform .4s var(--e-rebote); }
+.ev-c1 img { transform: scale(1.5); transform-origin: 46% 60%; }
+.ev-c2 img { transform: scale(1.5); transform-origin: 36% 42%; }
+.ev-c3 .ev-clip__in > .ev-fot img { transform: scale(1.5); transform-origin: 50% 84%; }
+/* Lo que aún no ha pasado el cabezal se ve velado: el montaje se va «encendiendo» según se reproduce */
+.ev-velo { position: absolute; inset: 0; z-index: 1; border-radius: .6em; overflow: hidden; }
+.ev-velo i { position: absolute; inset: 0; background: rgba(238, 243, 249, .42); }
+.ev.is-on .ev-velo i { transform: translateX(10.5em); transition: transform 4s linear; }
+.ev.is-p2 .ev-velo i { transform: translateX(22.31em); transition: transform 4.5s linear; }
+.ev.is-p3 .ev-velo i { transform: translateX(34.9em); transition: transform 4.8s linear; }
+.ev.is-on .ev-c1::after, .ev.is-p2 .ev-c2::after, .ev.is-p3 .ev-c3::after { opacity: 1; transform: none; }
+.ev.is-p2 .ev-c1::after, .ev.is-p3 .ev-c2::after, .fin .ev.is-p3 .ev-c3::after { opacity: 0; transform: none; }
+/* Cortes del multicámara dentro del tercer clip */
+.ev-seg { position: absolute; top: 0; bottom: 0; right: 0; z-index: 1; display: flex; gap: .07em; padding-left: .16em; background: #fff; opacity: 0; clip-path: inset(0 0 100% 0); }
+.ev-seg2 img { transform: scale(1.5); transform-origin: 64% 46%; }
+.ev-seg3 img { transform: scale(1.5); transform-origin: 34% 50%; }
+.ev.is-cam2 .ev-seg2, .ev.is-cam3 .ev-seg3 { opacity: 1; clip-path: inset(0 0 0 0); transition: clip-path .24s var(--e-ease); }
+/* Transición entre el primer clip y el segundo */
+.ev-tr { position: absolute; left: 10.5em; top: .5em; z-index: 3; display: grid; place-items: center; width: 1.7em; height: 1.7em; margin-left: -.85em; border-radius: .5em; background: #fff; box-shadow: 0 .3em .7em -.1em rgba(9, 15, 28, .55); transform: scale(0); }
+.ev-tr svg { width: 1.15em; height: 1.15em; fill: var(--e-azul); }
+.ev-tr__on { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--e-azul); opacity: 0; transition: opacity .3s; }
+.ev-tr__on svg { fill: #fff; }
+.ev-tr.is-on { transform: none; transition: transform .5s var(--e-rebote); }
+.ev-tr.is-on.is-va { transform: scale(1.2); }
+.ev-tr.is-va .ev-tr__on { opacity: 1; }
+
+/* Pista de gráficos: los bloques crecen pegados al cabezal (rellenos que se estiran a su misma velocidad) */
+.ev-blo { position: absolute; top: .14em; bottom: .14em; border-radius: .36em; overflow: hidden; }
+.ev-blo__f { position: absolute; inset: 0; background: var(--e-azul); transform: scaleX(0); transform-origin: 0 50%; }
+.ev-blo.is-on .ev-blo__f { transform: none; transition: transform var(--dur, 2s) linear var(--en, 0s); }
+.ev-blo__r { position: absolute; left: .5em; top: 50%; width: 2.2em; height: .28em; margin-top: -.14em; border-radius: 99px; background: rgba(255, 255, 255, .85); transform: scaleX(0); transform-origin: 0 50%; }
+.ev-blo.is-on .ev-blo__r { transform: none; transition: transform .84s linear .19s; }
+.ev-g2 .ev-blo__f:nth-child(2) { background: #3f8ce4; }
+.ev-g2 .ev-blo__f:nth-child(3) { background: var(--e-azul-2); }
+
+/* Pista de audio: la locución, un bloque que crece con el cabezal y barras que brotan a su paso */
+.ev-voz { position: absolute; top: .14em; bottom: .14em; border-radius: .42em; overflow: hidden; }
+.ev-voz__f { position: absolute; inset: 0; background: rgba(26, 111, 214, .13); transform: scaleX(0); transform-origin: 0 50%; }
+.ev.is-p2 .ev-voz__f { transform: none; transition: transform var(--dur, 3s) linear var(--en, 0s); }
+.ev-voz i { position: absolute; top: 50%; width: .24em; border-radius: 99px; background: var(--e-azul); translate: 0 -50%; transform: scaleY(0); }
+.ev.is-p2 .ev-voz i { transform: none; transition: transform .5s var(--e-rebote) var(--d); }
+
+/* Marcadores de destacado: caen sobre el corte */
+.ev-marca { position: absolute; top: .1em; z-index: 5; width: 1.16em; height: 1.16em; margin-left: -.58em; opacity: 0; transform: translateY(-1.7em) scale(.4); }
+.ev-marca i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50% 50% 50% 0; background: var(--e-azul); color: #fff; box-shadow: 0 .2em .5em -.1em rgba(26, 111, 214, .9); rotate: -45deg; }
+.ev-marca .ic { width: .82em; height: .82em; stroke-width: 2.6; rotate: 45deg; }
+.ev-marca.is-on { opacity: 1; transform: none; transition: transform .55s var(--e-rebote), opacity .12s; }
+
+/* Cabezal */
+.ev-ph { position: absolute; left: 0; top: .3em; bottom: .45em; z-index: 4; width: 0; }
+.ev-ph::before { content: ""; position: absolute; left: -.5em; top: 0; width: 1em; height: 1.05em; background: var(--e-tinta); clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%); border-radius: .2em; }
+.ev-ph::after { content: ""; position: absolute; left: -.08em; top: .8em; bottom: 0; width: .16em; border-radius: .1em; background: var(--e-tinta); box-shadow: 0 0 0 .07em rgba(255, 255, 255, .7); }
+.ev.is-on .ev-ph { transform: translateX(10.5em); transition: transform 4s linear; }
+.ev.is-p2 .ev-ph { transform: translateX(22.31em); transition: transform 4.5s linear; }
+.ev.is-p3 .ev-ph { transform: translateX(34.9em); transition: transform 4.8s linear; }
+
+/* ---------- Exportación ---------- */
+.ev-out { left: 28.2em; top: 10.6em; z-index: 6; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5em .85em; align-items: center; width: 14.2em; padding: .9em 1.05em .9em .9em; border-radius: 1.25em; box-shadow: var(--e-s2); opacity: 0; transform: translate(-3.2em, 5.1em) scale(.2); }
+.ev-out__ic { position: relative; grid-row: 1 / 3; display: grid; place-items: center; width: 3em; height: 3em; border-radius: .9em; background: var(--e-azul-s); color: var(--e-azul); }
+.ev-out__ic .ic { width: 1.7em; height: 1.7em; stroke-width: 1.9; transition: opacity .2s, transform .3s var(--e-ease); }
+.ev-out__ok { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.58em; }
+.ev-out__t { font-size: 1.26em; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; }
+.ev-out__f { display: flex; align-items: center; gap: .6em; }
+.ev-out__bar { flex: 1; height: .56em; border-radius: 99px; background: var(--e-raya); overflow: hidden; }
+.ev-out__bar i { display: block; height: 100%; border-radius: inherit; background: var(--e-azul); transform: scaleX(0); transform-origin: 0 50%; }
+.ev-out__n { flex: none; min-width: 2.9em; font-size: 1.1em; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0; line-height: 1; text-align: right; color: var(--e-gris); white-space: nowrap; }
+.ev-out.is-on { opacity: 1; transform: rotate(-1.2deg); transition: transform .62s var(--e-rebote), opacity .18s; }
+.ev-out.is-va .ev-out__bar i { animation: ev-carga var(--carga, 1.4s) linear both; }
+@keyframes ev-carga { 0% { transform: scaleX(0); } 30% { transform: scaleX(.44); } 56% { transform: scaleX(.61); } 100% { transform: scaleX(1); } }
+.ev-out.is-ok { animation: ev-hecho .6s var(--e-ease); }
+.ev-out.is-ok .ev-out__ic .ic { opacity: 0; transform: scale(.4); }
+@keyframes ev-hecho { 0% { transform: rotate(-1.2deg) scale(1); } 35% { transform: rotate(-1.2deg) scale(1.06); } 100% { transform: rotate(-1.2deg) scale(1); } }
+.fin .ev-out.is-ok { animation: ev-flota 3.4s ease-in-out infinite; }
+@keyframes ev-flota { 0%, 100% { transform: rotate(-1.2deg) translateY(0); } 50% { transform: rotate(-.8deg) translateY(-.32em); } }
+
+/* ---------- Ondas de clic y cursor ---------- */
+.ev-o1 { left: 22em; top: 9.2em; }
+.ev-o2 { left: 9em; top: 15.55em; }
+.ev-o3 { left: 15.8em; top: 23em; }
+.ev-o4 { left: 13em; top: 11.6em; }
+.ev-o5 { left: 21.6em; top: 8.6em; }
+.ev-o6 { left: 30.4em; top: 11.3em; }
+.ev-o7 { left: 17.9em; top: 5.3em; }
+.ev-o8 { left: 5.7em; top: 9.9em; }
+.ev-o9 { left: 5.7em; top: 14.35em; }
+.ev-o10 { left: 32.1em; top: 18.1em; }
+.ev .e-onda { z-index: 8; border-color: #fff; box-shadow: 0 0 0 .1em rgba(26, 111, 214, .55), inset 0 0 0 .1em rgba(26, 111, 214, .55); }
+/* El cursor del kit va dentro de un envoltorio, que es lo que se mueve. Si se traslada el propio .e-cur con transform,
+   el clic del kit (propiedad scale, que se aplica por fuera de transform) escala también la traslación y lo arrastra
+   hacia la esquina; así se encoge en su sitio, sobre la punta. */
+.ev-cur { position: absolute; left: 0; top: 0; z-index: 9; width: 0; height: 0; transform: translate(38.6em, 12.6em); transition: transform .54s cubic-bezier(.45, .05, .2, 1); }
+.ev .e-cur { transform-origin: .44em .28em; }
+.ev-cur.is-1 { transform: translate(21.96em, 9.42em); }
+.ev-cur.is-2 { transform: translate(8.56em, 15.27em); transition-duration: .5s; }
+.ev-cur.is-3 { transform: translate(15.46em, 22.92em); transition-duration: .58s; }
+.ev-cur.is-3b { transform: translate(17.6em, 26.4em); transition-duration: .5s; }
+.ev-cur.is-4 { transform: translate(12.86em, 11.67em); transition-duration: .5s; }
+.ev-cur.is-5 { transform: translate(21.46em, 8.67em); transition-duration: .5s; }
+.ev-cur.is-6 { transform: translate(30.26em, 11.37em); transition-duration: .5s; }
+.ev-cur.is-7 { transform: translate(17.46em, 5.02em); transition-duration: .46s; }
+.ev-cur.is-7b { transform: translate(16.96em, 15.12em); transition-duration: .7s; }
+.ev-cur.is-8 { transform: translate(5.5em, 9.9em); transition-duration: .48s; }
+.ev-cur.is-9 { transform: translate(5.5em, 14.3em); transition-duration: .36s; }
+.ev-cur.is-10 { transform: translate(32.06em, 18.02em); transition-duration: .58s; }
+.ev-cur.is-11 { transform: translate(37.7em, 18.5em); transition-duration: .6s; }
