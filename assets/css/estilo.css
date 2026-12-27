@@ -2484,17 +2484,7 @@ svg:has(> use[href="#i-timon"]) > use { display: none; }
   html.js:not(.sin-video) .hero:has(> .hero__vid) > .hero__bg { display: none; }
 }
 .hero__vid { filter: blur(26px); scale: 1.08; transition: none; }
-.hero__vid.is-on { filter: none; scale: 1; }
-/* El enfoque de entrada lo anima el script (enfocar, en main.js): un velo que desenfoca el vídeo y un haz de luz que
-   lo cruza en diagonal y lo va dejando nítido. --foco es por dónde va el haz. La transición de abajo es la versión
-   corta: sin esas funciones del navegador o al cambiar de versión del vídeo. */
-.hero__vid.is-css.is-on, .hero__vid.is-suave.is-on { transition: opacity 1s ease, filter 1.7s cubic-bezier(.22, .7, .2, 1), scale 1.9s cubic-bezier(.22, .7, .2, 1); }
-.hero__vid:not(.is-css):not(.is-suave) { filter: none; }
-.hero__foco { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
-.hero__foco-b, .hero__foco-l { position: absolute; inset: 0; }
-.hero__foco-b { -webkit-backdrop-filter: blur(30px) brightness(.78) saturate(1.35); backdrop-filter: blur(30px) brightness(.78) saturate(1.35); -webkit-mask-image: linear-gradient(102deg, transparent var(--foco), #000 calc(var(--foco) + 15%)); mask-image: linear-gradient(102deg, transparent var(--foco), #000 calc(var(--foco) + 15%)); }
-.hero__foco-l { background: linear-gradient(102deg, transparent calc(var(--foco) - 11%), rgba(108, 184, 255, .12) calc(var(--foco) - 3%), rgba(226, 242, 255, .78) var(--foco), rgba(108, 184, 255, .26) calc(var(--foco) + 2.5%), transparent calc(var(--foco) + 18%)); }
-@media (max-width: 899px) { .hero__foco-b { -webkit-backdrop-filter: blur(20px) brightness(.8) saturate(1.3); backdrop-filter: blur(20px) brightness(.8) saturate(1.3); } }
+.hero__vid.is-on, .hero__vid.is-suave.is-on { filter: none; scale: 1; transition: opacity 1s ease, filter 1.7s cubic-bezier(.22, .7, .2, 1), scale 1.9s cubic-bezier(.22, .7, .2, 1); }
 
 /* ---------- Portada en móvil: los dos botones en la misma línea (28/12/2026) ----------
    Uno junto a otro, cada uno con su ancho natural (el principal sale algo más ancho); se encogen un poco de letra y

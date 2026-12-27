@@ -66,7 +66,7 @@
   }
 
   /* Vídeo de fondo de la portada: la portada empieza en negro; el vídeo se pide cuando la página ya ha cargado y
-     aparece con un barrido de luz que lo va enfocando (función enfocar). La foto solo queda de reserva.
+     aparece desenfocado y se va enfocando (lo hace el CSS al ponerle .is-on). La foto solo queda de reserva.
      No se carga con «reducir movimiento» ni con ahorro de datos, y se para fuera de pantalla. */
   var vid = $('.hero__vid');
   var ahorro = navigator.connection && navigator.connection.saveData;
@@ -84,35 +84,6 @@
       return vid.getAttribute(w > 1000 && w * dpr > 1400 ? 'data-h-xl' : 'data-h');
     }
     function reproducir() { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
-    /* Entrada del vídeo: un barrido de luz que va enfocando. El vídeo sale del negro desenfocado (un velo con
-       backdrop-filter por encima) y un haz de luz cruza la portada en diagonal, como el de un faro: por donde pasa,
-       la imagen queda nítida. El velo se quita al terminar, así que no queda ningún filtro puesto.
-       Va con la API de animaciones para no pisar la animación de scroll del fondo. */
-    var foco = false;
-    try {
-      if (window.CSS && CSS.registerProperty) { CSS.registerProperty({ name: '--foco', syntax: '<percentage>', inherits: true, initialValue: '130%' }); foco = true; }
-    } catch (e) {}
-    var sirve = foco && vid.animate && window.CSS && CSS.supports && (CSS.supports('backdrop-filter', 'blur(2px)') || CSS.supports('-webkit-backdrop-filter', 'blur(2px)'));
-    if (!sirve) vid.classList.add('is-css');   /* sin esas funciones: enfoque corto, solo con CSS */
-    function enfocar() {
-      if (!sirve) return;
-      var velo = document.createElement('span');
-      velo.className = 'hero__foco';
-      velo.setAttribute('aria-hidden', 'true');
-      velo.innerHTML = '<i class="hero__foco-b"></i><i class="hero__foco-l"></i>';
-      vid.parentNode.insertBefore(velo, vid.nextSibling);
-      vid.animate([
-        { offset: 0, opacity: 0, scale: '1.08', easing: 'ease-out' },
-        { offset: 0.24, opacity: 1, scale: '1.06', easing: 'cubic-bezier(.4, 0, .2, 1)' },
-        { offset: 1, opacity: 1, scale: '1' }
-      ], { duration: 3000 });
-      var an = velo.animate([
-        { offset: 0, '--foco': '14%' },
-        { offset: 0.2, '--foco': '14%', easing: 'cubic-bezier(.42, .08, .5, 1)' },
-        { offset: 1, '--foco': '122%' }
-      ], { duration: 3000 });
-      an.onfinish = an.oncancel = function () { if (velo.parentNode) velo.parentNode.removeChild(velo); };
-    }
     function poner(src, desde) {
       actual = src;
       vid.classList.remove('is-on');
@@ -120,11 +91,7 @@
       vid.classList.toggle('is-suave', !!desde);
       vid.src = src;
       vid.addEventListener('loadedmetadata', function () { if (desde && isFinite(vid.duration)) vid.currentTime = desde % vid.duration; }, { once: true });
-      var ver = function () {
-        if (vid.classList.contains('is-on')) return;
-        vid.classList.add('is-on');
-        if (!desde) enfocar();   /* al cambiar de versión a mitad de vídeo basta el enfoque corto del CSS */
-      };
+      var ver = function () { vid.classList.add('is-on'); };
       vid.addEventListener('playing', ver, { once: true });
       if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(ver);
       reproducir();
