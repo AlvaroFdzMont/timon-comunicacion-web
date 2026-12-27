@@ -1846,8 +1846,9 @@ html:has(.pop[open]) { overflow: hidden; }
 :is(.hero__proof, .hbar__s, .plan__ticks, .fact__ticks, .chips, .wc, .wc__nums, .waq__qs) > :nth-child(n + 7) { --n: 6; }
 @keyframes a-sube { from { opacity: 0; transform: translateY(16px); } }
 @keyframes a-lado { from { opacity: 0; transform: translateX(32px); } }
-@keyframes a-titulo { from { opacity: 0; transform: translateY(22px); filter: blur(8px); } }
-@keyframes a-voz { from { color: var(--light); } }
+/* Titulares: un fundido con una subida corta. Solo opacidad y posición (nada de desenfoque ni de cambios de color, que en
+   móvil se veían a trompicones) */
+@keyframes a-titulo { from { opacity: 0; transform: translateY(12px); } }
 @keyframes a-pop { from { opacity: 0; transform: scale(.4); } 60% { transform: scale(1.12); } }
 @keyframes a-pulso { 0% { box-shadow: 0 0 0 0 rgba(39, 147, 242, .6); } 70% { box-shadow: 0 0 0 12px rgba(39, 147, 242, 0); } 100% { box-shadow: 0 0 0 4px rgba(39, 147, 242, .18); } }
 @keyframes a-fondo { to { transform: translateY(13%); } }
@@ -1857,8 +1858,7 @@ html:has(.pop[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   /* Portada: rótulo, titular, texto, botones, cifras y barra de sectores, uno detrás de otro */
   .js .hero__loc, .js .hero__lead, .js .hero__copy .btns > *, .js .hero__proof, .js .hero .hbar { animation: a-sube .6s var(--ease) backwards; }
-  .js .hero__copy .display { animation: a-titulo .75s var(--ease) backwards; }
-  .js .hero__copy .display .hl { animation: a-voz .7s ease .45s backwards; }
+  .js .hero__copy .display { animation: a-titulo .45s ease-out backwards; }
   .js .hero__lead { animation-delay: .14s; }
   .js .hero__copy .btns > * { animation-delay: .22s; }
   .js .hero__copy .btns > * + * { animation-delay: .27s; }
@@ -1867,11 +1867,7 @@ html:has(.pop[open]) { overflow: hidden; }
   .js .hero .hbar { animation-delay: .38s; }
   .js .hbar__s li { animation: a-sube .45s var(--ease) backwards; animation-delay: calc(.46s + var(--n, 0) * .035s); }
 
-  /* Titulares de bloque: cada palabra sube desde detrás de su línea */
-  .anima .h2.rv.is-pal { opacity: 1; transform: none; transition: none; }
-  .anima .pw { display: inline-block; overflow: hidden; vertical-align: top; padding: .08em .06em .16em; margin: -.08em -.06em -.16em; }
-  .anima .pw > span { display: inline-block; transform: translateY(115%); transition: transform .6s var(--ease); transition-delay: calc(var(--d, 0s) + min(var(--i, 0), 9) * 26ms); }
-  .anima .rv.in .pw > span { transform: none; }
+  /* Titulares de bloque: entran como cualquier otra pieza (.rv), enteros, con un fundido y una subida corta */
 
   /* El punto de cada rótulo late al aparecer */
   .anima .eyebrow.rv.in::before { animation: a-pulso 1.1s ease-out .15s 2 backwards; }
@@ -1971,10 +1967,11 @@ html:has(.pop[open]) { overflow: hidden; }
 .mm__a, .mm__b { display: flex; align-items: center; padding: 8px 0; font-size: clamp(22px, 6.9vw, 28px); font-weight: 600; letter-spacing: -.045em; line-height: 1.06; }
 .mm__a[aria-current] { color: var(--blue-l); }
 .mm__b { gap: 7px; border: 0; background: none; text-align: left; }
-.mm__b sup { align-self: flex-start; margin-top: 1px; font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--blue-l); }
+/* Nada se pone azul al tocar: ni el destello del navegador ni el botón redondo de «Servicios» (solo gira) */
+.mm a, .mm button { -webkit-tap-highlight-color: transparent; }
 .mm__x { display: grid; place-items: center; width: 32px; height: 32px; margin-left: 8px; border-radius: 50%; background: rgba(255, 255, 255, .1); transition: transform .6s var(--ease), background .3s; }
 .mm__x .ic { width: 16px; height: 16px; }
-.menu-sub .mm__x { transform: rotate(135deg); background: var(--cta); }
+.menu-sub .mm__x { transform: rotate(135deg); }
 /* Desplegable: crece con grid-template-rows y sus enlaces no se alcanzan con el teclado mientras está cerrado */
 .mm__p { display: grid; grid-template-rows: 0fr; width: min(270px, 72vw); transition: grid-template-rows .6s var(--ease); }
 .menu-sub .mm__p { grid-template-rows: 1fr; }
@@ -2111,8 +2108,7 @@ html.menu-open .burger { background: rgba(255, 255, 255, .13); }
    asome), así al desplazar con el dedo el contenido ya está en su sitio en vez de llegar en blanco */
 @media (max-width: 999px) {
   .js .rv { transform: translateY(10px); transition: opacity .32s ease-out, transform .4s var(--ease); transition-delay: 0s; }
-  .anima .pw > span { transition-duration: .42s; transition-delay: calc(min(var(--i, 0), 6) * 18ms); }
 }
 /* Piezas que ya estaban en pantalla cuando se las vio (main.js): sin entrada, ni suya ni de lo que llevan dentro */
-.js .rv.rv--ya, .anima .rv--ya .pw > span { transition: none !important; }
+.js .rv.rv--ya { transition: none !important; }
 .rv--sin :is(.fact__ticks, .chips, .plan__ticks, .wc__nums) > li, .waq__qs.rv--sin > *, .wc.rv--sin > .wc__c, .plan.rv--sin .plan__ticks .ic, .plan.rv--sin .plan__badge, .eyebrow.rv--sin::before { animation: none !important; }

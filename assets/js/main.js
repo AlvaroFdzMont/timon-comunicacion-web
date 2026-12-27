@@ -1149,7 +1149,7 @@
   }
 })();
 
-/* Animaciones de la home: titulares palabra a palabra y cifras que cuentan. El resto es CSS (bloque «Animaciones de la home»),
+/* Animaciones de la home: cifras que cuentan. El resto es CSS (bloque «Animaciones de la home»),
    que se activa con la clase .anima. Con movimiento reducido no se hace nada: la página queda como estaba. */
 (function () {
   'use strict';
@@ -1158,31 +1158,7 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   raiz.classList.add('anima');
 
-  /* Titulares: cada palabra en su caja, sin tocar el texto (los lectores de pantalla leen lo mismo) */
-  function partir(nodo, estado) {
-    [].slice.call(nodo.childNodes).forEach(function (n) {
-      if (n.nodeType === 3) {
-        var trozos = n.nodeValue.split(/(\s+)/), frag = doc.createDocumentFragment();
-        trozos.forEach(function (t) {
-          if (!t) return;
-          if (/^\s+$/.test(t)) { frag.appendChild(doc.createTextNode(' ')); return; }
-          var caja = doc.createElement('span'), dentro = doc.createElement('span');
-          caja.className = 'pw';
-          dentro.textContent = t;
-          dentro.style.setProperty('--i', estado.i++);
-          caja.appendChild(dentro);
-          frag.appendChild(caja);
-        });
-        nodo.replaceChild(frag, n);
-      } else if (n.nodeType === 1 && n.tagName !== 'BR') {
-        partir(n, estado);
-      }
-    });
-  }
-  [].slice.call(doc.querySelectorAll('main .h2.rv')).forEach(function (h) {
-    partir(h, { i: 0 });
-    h.classList.add('is-pal');
-  });
+  /* Los titulares ya no se parten en palabras: entran enteros, como el resto de piezas (.rv) */
 
   /* Cifras: cuentan desde cero al entrar en pantalla. El número real está en el HTML; aquí solo se anima */
   var cifras = [].slice.call(doc.querySelectorAll('[data-cuenta]'));
