@@ -2362,3 +2362,116 @@ html.menu-open .burger { background: rgba(255, 255, 255, .13); }
 svg:has(> use[href="#i-timon"]) { background: currentColor; -webkit-mask: url("../img/icono.png") center / contain no-repeat; mask: url("../img/icono.png") center / contain no-repeat; }
 svg:has(> use[href="#i-timon"]) > use { display: none; }
 .wa__av svg:has(> use[href="#i-timon"]) { color: #6cb8ff; }
+
+
+
+
+/* ---------- Formulario en móvil: con aire (28/12/2026) ----------
+   Lo de «más bajo» era para escritorio. En móvil la ventana ocupa toda la pantalla: la cabecera oscura, las tarjetas
+   y los campos respiran, el paso se desplaza si no cabe y el botón de avanzar se queda pegado abajo, siempre a la vista.
+   Todo va dentro de la consulta de móvil: de 860 px en adelante no cambia nada. */
+@media (max-width: 859px) {
+  .pop .pop__side { gap: 14px; padding: 20px; }
+  .pop .pop__t { margin-top: 6px; font-size: 22px; line-height: 1.1; }
+  .pop .pop__call { gap: 12px; }
+  .pop__hor { font-size: 13px; }
+  .pf { gap: 22px; }
+  .pop__main .pf { padding: 24px 20px 32px; }
+  .pf__head { gap: 14px; }
+  .pf__t { font-size: 21px; }
+  .pf__step, .pop__main .pf__step { gap: 18px; }
+  .pf__q, .pop__main .pf__q { margin-bottom: 18px; font-size: 23px; }
+  .pf__q small { margin-top: 7px; font-size: 15px; }
+  .pf__opts { gap: 11px; }
+  .pf__nav { margin-top: 10px; }
+  .pf .form__row { gap: 18px; }
+  .pf .field { gap: 8px; }
+  .pf .field > span { font-size: 14px; }
+  .pf .field input { padding: 15px 16px; }
+  .pf .field textarea, .pop__main .pf .field textarea { height: 96px; min-height: 96px; padding: 14px 16px; }
+  .pf__hora span { min-height: 46px; font-size: 14.5px; }
+  .pf__sum { gap: 8px; }
+  .pf .check { font-size: 14.5px; }
+  .js .pop__main .pf__step > .pf__nav { position: sticky; bottom: 0; z-index: 2; margin: 0 -20px -32px; padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 16px); }
+  @container (max-width: 469px) {
+    .pf__opts--4 { gap: 11px; }
+    .pf__o--card > span { grid-template-columns: 34px minmax(0, 1fr); gap: 0 10px; min-height: 66px; padding: 12px 11px; }
+    .pf__o--card > span > .ic { width: 34px; height: 34px; padding: 8px; border-radius: 11px; }
+    .pf__o--card b { font-size: 14px; }
+    .pf__o--m > span { min-height: 90px; gap: 12px; padding: 13px 11px; }
+    .pf__o--m > span > .ic { width: 36px; height: 36px; padding: 8px; border-radius: 11px; }
+    .pf__o--m b { font-size: 13.5px; }
+    .pf__o--w > span { min-height: 0; padding: 14px 44px 14px 13px; }
+    .pf__o--row > span { gap: 4px 16px; padding: 16px 18px; }
+  }
+  @container (max-width: 335px) {
+    .pf__o--card > span { grid-template-columns: 30px minmax(0, 1fr); gap: 0 8px; padding-inline: 9px; }
+    .pf__o--card > span > .ic { width: 30px; height: 30px; padding: 7px; }
+    .pf__o--card b { font-size: 13px; }
+  }
+  @container (max-width: 349px) {
+    .js .pop__main .pf__step[data-step="contacto"] > .pf__nav { position: static; margin: 10px 0 0; padding: 0; background: none; }
+  }
+}
+/* Móviles bajos: el primer paso se recoge un poco para que quepan más tarjetas sobre el botón */
+@media (max-width: 859px) and (max-height: 740px) {
+  .pop .pop__side { gap: 12px; padding-block: 16px; }
+  .pop__main .pf { gap: 18px; padding-top: 20px; }
+  .pf__q, .pop__main .pf__q { margin-bottom: 14px; }
+  .pf__o--card > span { min-height: 58px; }
+}
+
+/* ---------- Portada en móvil: botones más contenidos (28/12/2026) ----------
+   Siguen uno sobre otro, pero ya no a todo el ancho: el principal algo más ancho que «Ver servicios». */
+@media (max-width: 599px) {
+  .hero__copy .btns { justify-items: start; }
+  .hero__copy .btns .btn--cta { width: min(100%, 262px); }
+  .hero__copy .btns .btn--glass { width: min(100%, 206px); }
+}
+
+/* ---------- Ruta de «Cómo trabajamos» en móvil: el barco visto desde arriba (28/12/2026) ----------
+   En la ruta vertical el barco se ve en planta, con la proa hacia abajo, y baja por la línea dejando su estela;
+   si se sube por la página, da la vuelta. En escritorio sigue el barco de perfil. */
+.met__barco--c { display: none; }
+.met__barco .c0 { fill: var(--ink); stroke: var(--met-fondo); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.met__barco .c1 { fill: #2a303a; }
+.met__barco .c3 { fill: var(--ink); opacity: .75; }
+.met__barco .c6 { fill: #93a1b3; }
+.met__barco .c9 { fill: #fff; opacity: .9; }
+.met__barco .c-est path { fill: none; stroke: var(--blue); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 2.2 2.6; opacity: .75; }
+@keyframes met-estela { to { stroke-dashoffset: -4.8; } }
+@keyframes met-cabecea { from { transform: rotate(-1.5deg) translateX(-.4px); } to { transform: rotate(1.5deg) translateX(.4px); } }
+@media (max-width: 899.98px) {
+  .met__timon { top: calc(var(--met-y) - 67px); height: 79px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .met__casco { transition: transform .5s var(--ease); }
+  .met__timon.is-popa .met__casco { transform: rotate(180deg); }
+  .met__barco:not(.met__barco--c), .met__olas { display: none; }
+  .met__barco--c { display: block; width: 36px; height: auto; margin: 0; overflow: visible; transform-origin: 50% 55%; }
+  .met--viva .met__barco--c { animation: met-cabecea 3.2s ease-in-out infinite alternate; }
+  .met--viva .met__barco--c .c-est path { animation: met-estela .9s linear infinite; }
+  .met.is-off .met__barco--c .c-est path { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { .met__barco--c, .met__barco--c .c-est path { animation: none !important; } }
+/* ---------- Ruta de «Cómo trabajamos» en móvil: el barco visto desde arriba (28/12/2026) ----------
+   En la ruta vertical el barco se ve en planta, con la proa hacia abajo. No lo mueve el script: va en un carril que
+   cubre la ruta y se queda fijo a una altura de la pantalla (position: sticky), así que baja con el propio scroll,
+   sin tirones. El script solo lleva la línea hasta él y le da la vuelta si se sube por la página.
+   En escritorio sigue el barco de perfil. */
+.met__carril { display: none; }
+.met__barco .c0 { fill: var(--ink); stroke: var(--met-fondo); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.met__barco .c1 { fill: #2a303a; }
+.met__barco .c3 { fill: var(--ink); opacity: .75; }
+.met__barco .c6 { fill: #93a1b3; }
+.met__barco .c9 { fill: #fff; opacity: .9; }
+.met__barco .c-est path { fill: none; stroke: var(--blue); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 2.2 2.6; opacity: .75; }
+@keyframes met-estela { to { stroke-dashoffset: -4.8; } }
+@keyframes met-cabecea { from { transform: rotate(-1.5deg) translateX(-.4px); } to { transform: rotate(1.5deg) translateX(.4px); } }
+@media (max-width: 899.98px) {
+  .met--viva .met__timon { display: none; }
+  .met--viva .met__carril { display: block; position: absolute; z-index: 2; left: 0; top: calc(var(--met-y) - 67px); width: var(--met-t); height: calc(var(--met-largo, 0px) + 79px); pointer-events: none; }
+  .met__nave { position: -webkit-sticky; position: sticky; top: calc(62vh - 67px); display: grid; place-items: center; width: 100%; height: 79px; }
+  .met__barco--c { display: block; width: 36px; height: auto; margin: 0; overflow: visible; transform-origin: 50% 55%; transition: rotate .5s var(--ease); animation: met-cabecea 3.2s ease-in-out infinite alternate; }
+  .met.is-sube .met__barco--c { rotate: 180deg; }
+  .met__barco--c .c-est path { animation: met-estela .9s linear infinite; }
+  .met.is-off .met__barco--c, .met.is-off .met__barco--c .c-est path { animation-play-state: paused; }
+}

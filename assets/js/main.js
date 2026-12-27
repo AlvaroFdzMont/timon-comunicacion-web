@@ -756,6 +756,7 @@
   var $$ = function (s) { return Array.prototype.slice.call(ruta.querySelectorAll(s)); };
   var paradas = $$('.met__p'), puntos = $$('.met__pt'), trazos = $$('.met__tz');
   var timon = ruta.querySelector('.met__timon'), rueda = timon && timon.querySelector('.met__casco');
+  var carril = ruta.querySelector('.met__carril'), nave = carril && carril.querySelector('.met__nave');   /* ruta vertical (móvil): el barco visto desde arriba; lo lleva el propio scroll (position: sticky) */
   if (paradas.length < 2 || puntos.length !== paradas.length || trazos.length !== paradas.length - 1 || !rueda) return;
 
   var ENTRA = 0.86, LLEGA = 0.52;   /* ruta horizontal: arranca con la línea al 86 % del alto de la ventana y llega al final al 52 % */
@@ -778,6 +779,7 @@
     vert = Math.abs(r1.left - r0.left) < Math.abs(r1.top - r0.top);
     pos = puntos.map(function (p) { var r = p.getBoundingClientRect(); return vert ? r.top - r0.top : r.left - r0.left; });
     largo = pos[pos.length - 1];
+    if (vert) ruta.style.setProperty('--met-largo', largo.toFixed(1) + 'px');   /* alto del carril por el que baja el barco */
     sucio = false;
   }
   /* Si cambia la ruta (otra anchura, otra orientación), lo recorrido se conserva en proporción */
@@ -797,6 +799,7 @@
 
   /* Entre parada y parada el avance no es lineal: el timón sale despacio y frena al llegar */
   function suave(px) {
+    if (vert) return px;   /* en vertical el avance es el del scroll, sin frenazos */
     var i = tramo(px), u = parte(px, i);
     return pos[i] + (pos[i + 1] - pos[i]) * (u + FRENO * (u * u * (3 - 2 * u) - u));
   }
@@ -805,6 +808,9 @@
      arranca y dónde acaba) para que, si la página no da para bajar tanto, la ruta se complete igualmente al llegar abajo */
   function objetivo() {
     if (!listo) return 0;
+    if (vert && nave && nave.offsetHeight) {   /* la línea llega justo hasta donde el scroll tiene el barco */
+      return Math.max(0, Math.min(largo, nave.getBoundingClientRect().top - carril.getBoundingClientRect().top));
+    }
     var vh = window.innerHeight, sy = window.pageYOffset, r = puntos[0].getBoundingClientRect();
     var y = r.top + r.height / 2 + sy;
     var s0 = y - vh * (vert ? FOCO : ENTRA);
@@ -830,7 +836,7 @@
     timon.style.transform = 'translate3d(' + (vert ? '0,' + m.toFixed(2) + 'px' : m.toFixed(2) + 'px,0') + ',0)';
     /* El barco mira hacia donde va: si retrocede (scroll hacia arriba, o va a la parada que señala el cursor), vira */
     i = mAntes === null ? 0 : m - mAntes; mAntes = m;
-    if (Math.abs(i) > 0.4 && (i < 0 ? -1 : 1) !== rumbo) { rumbo = i < 0 ? -1 : 1; timon.classList.toggle('is-popa', rumbo < 0); }
+    if (Math.abs(i) > 0.4 && (i < 0 ? -1 : 1) !== rumbo) { rumbo = i < 0 ? -1 : 1; timon.classList.toggle('is-popa', rumbo < 0); ruta.classList.toggle('is-sube', rumbo < 0); }
     on = largo - x < 0.5;
     if (on !== fin) { fin = on; ruta.classList.toggle('is-fin', on); }
   }
@@ -842,7 +848,7 @@
     var dt = tAntes ? Math.min(64, t - tAntes) : 16, dObj;
     if (sucio) remedir();
     obj = objetivo();
-    x = cerca ? hacia(x, obj, dt, VIAJE) : obj;   /* fuera de pantalla no hay nada que animar */
+    x = cerca && !vert ? hacia(x, obj, dt, VIAJE) : obj;   /* fuera de pantalla no hay nada que animar */
     dObj = sitio > -1 && largo - x < 0.5 ? pos[sitio] - x : 0;
     dx = cerca ? hacia(dx, dObj, dt, VIAJE * 0.7) : dObj;
     pintar();
@@ -868,7 +874,7 @@
     ruta.classList.remove('met--viva', 'is-fin');
     paradas.forEach(function (p) { p.classList.remove('is-on'); });
     trazos.forEach(function (tz) { tz.style.transform = ''; });
-    timon.style.transform = ''; timon.classList.remove('is-popa'); rumbo = 1; mAntes = null;
+    timon.style.transform = ''; timon.classList.remove('is-popa'); ruta.classList.remove('is-sube'); rumbo = 1; mAntes = null;
   }
   function modo() { if (mq.matches) apagar(); else encender(); }
 
