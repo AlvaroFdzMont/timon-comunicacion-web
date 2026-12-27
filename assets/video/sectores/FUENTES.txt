@@ -8,6 +8,7 @@ instituciones.mp4   https://www.pexels.com/video/nighttime-view-of-cargo-ship-cr
 asociaciones.mp4    https://www.pexels.com/video/silhouettes-of-young-people-enjoying-sunset-at-the-beach-8695010/  506x960, 12 s
 sindicatos.mp4      https://www.pexels.com/video/people-listening-to-the-speaker-8717005/                     540x960, 14 s
 pymes.mp4           https://www.pexels.com/video/team-having-a-meeting-while-using-laptop-7989420/            540x960, 8 s
+logistica.mp4       https://www.pexels.com/video/white-truck-driving-at-sunset-on-highway-33870727/              360x640 (descargado el 27/12/2026)
 
 En index.html cada tarjeta lleva data-vid (el video) y, si hace falta, data-vid-pos (que parte del video se ve,
 igual que object-position en CSS). Para cambiar un video basta con sustituir el .mp4 con el mismo nombre.

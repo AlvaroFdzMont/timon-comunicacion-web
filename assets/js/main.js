@@ -336,6 +336,7 @@
   /* Tarjetas de sector con vídeo (data-vid): al pasar el cursor, la foto cobra vida. El vídeo no existe hasta la
      primera vez que se entra en la tarjeta; aparece con un fundido cuando ya corre y se para al salir. Solo con
      ratón: en pantallas táctiles, con «reducir movimiento» o con ahorro de datos queda la foto. */
+  var wcVid = [];   /* una entrada por tarjeta con vídeo: { c, entrar, salir, dentro } */
   if (!reduce && !ahorro) $$('.wc__c[data-vid]').forEach(function (c) {
     var v = null, dentro = false, parar = null;
     /* El vídeo se enseña en cuanto corre. No basta con esperar a «playing»: si se vuelve a entrar antes de que se pare
@@ -368,13 +369,34 @@
     c.addEventListener('pointerenter', entrar);
     /* Si la tarjeta llega bajo un cursor quieto (al cargar o al mover el carrusel) no hay «pointerenter»: vale el primer movimiento */
     c.addEventListener('pointermove', entrar);
-    c.addEventListener('pointerleave', function () {
+    var salir = function () {
+      if (!dentro) return;
       dentro = false;
       c.classList.remove('is-vid');
       /* Se para cuando el fundido ya ha terminado, para que no se vea congelarse */
       parar = setTimeout(function () { if (v && !dentro) v.pause(); }, 500);
-    });
+    };
+    c.addEventListener('pointerleave', salir);
+    wcVid.push({ c: c, entrar: entrar, salir: salir, dentro: function () { return dentro; } });
   });
+  /* Al mover el carrusel (flechas, rueda, trackpad) o la página con el cursor quieto, no todos los navegadores avisan de
+     que la tarjeta ha cambiado bajo el cursor: la que se iba se quedaba con el vídeo puesto y la que llegaba, con la foto.
+     Al parar el desplazamiento se mira qué tarjeta hay de verdad bajo el cursor y se corrige */
+  if (wcVid.length) {
+    var wcX = null, wcY = null, wcT = null;
+    document.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { wcX = e.clientX; wcY = e.clientY; } }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { wcX = wcY = null; });
+    var wcRepasar = function () {
+      var el = wcX === null ? null : document.elementFromPoint(wcX, wcY), act = el && el.closest ? el.closest('.wc__c') : null;
+      wcVid.forEach(function (o) {
+        if (o.c !== act && o.dentro()) o.salir();
+        else if (o.c === act && !o.dentro()) o.entrar({ pointerType: 'mouse' });
+      });
+    };
+    var wcAviso = function () { clearTimeout(wcT); wcT = setTimeout(wcRepasar, 140); };
+    if (wc) wc.addEventListener('scroll', wcAviso, { passive: true });
+    window.addEventListener('scroll', wcAviso, { passive: true });
+  }
 
   /* Preguntas frecuentes como conversación: las preguntas son botones dentro del chat. Al tocar una sale tu burbuja,
      se marca como leída, aparece «escribiendo…» y llega la respuesta; después se vuelven a ofrecer las que quedan.

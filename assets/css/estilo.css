@@ -1605,7 +1605,7 @@ html:has(.pop[open]) { overflow: hidden; }
 
 /* Escritorio: ruta horizontal, los números de pie sobre la línea */
 @media (min-width: 900px) {
-  .met { --met-tapa: inset(100% -6px -6px -6px); --met-encoge: scaleX(.3); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .met { --met-tapa: inset(100% -6px -6px -6px); --met-encoge: scaleX(.3); grid-template-columns: repeat(var(--met-n, 4), minmax(0, 1fr)); }
   .met__p { display: block; padding: 0; }
   .met__n { display: block; width: max-content; font-size: clamp(46px, 4vw, 56px); }
   .met__r { position: relative; display: block; width: auto; height: var(--met-t); margin: 4px 0 12px; }
@@ -3040,3 +3040,25 @@ main .dark .split .txt a:not([class]) { color: var(--light); }
    La web ya trae sus propios colores: se declara así (aquí y en la etiqueta meta color-scheme de cada página)
    para que la dejen tal cual. La primera declaración es la reserva para navegadores que no entienden «only». */
 :root { color-scheme: light; color-scheme: only light; }
+
+/* ---------- Bloques de la portada en las páginas interiores (27/12/2026) ---------- */
+/* Las interiores ya no tienen bloques propios de preguntas, pasos, precios ni servicios: generar.ps1 les pone los de la
+   portada (chat del móvil, ruta del barco, los dos planes y las tarjetas animadas). Aquí solo va lo que les faltaba */
+/* Ruta del barco: plazo de cada parada (páginas de servicio). El número de paradas llega en --met-n */
+.met__plazo { grid-column: 1 / -1; justify-self: start; width: max-content; max-width: 100%; margin-top: 12px; padding: 5px 10px; border-radius: 99px; background: rgba(26, 111, 214, .1); color: var(--cta); font-size: 12.5px; line-height: 1.2; font-weight: 600; letter-spacing: -.005em; transition: opacity .5s var(--ease); }
+.met--viva .met__p:not(.is-on) .met__plazo { opacity: .5; }
+@media (min-width: 720px) and (max-width: 999px) { .met__plazo { grid-column: 4; } }
+/* «No es para ti si…» a todo el ancho: el titular a la izquierda y la lista, en dos columnas, a la derecha */
+.caja--ancha .caja__cab { display: grid; gap: 10px; align-content: start; }
+@media (min-width: 900px) {
+  .caja--ancha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 28px 40px; padding: 34px; }
+  .caja--ancha .xlist { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+}
+/* Blog de la portada, aligerado: foto, categoría y titular; sin fecha, sin entradilla y sin «Leer» */
+.pcard--mini { padding-bottom: 18px; }
+.pcard--mini .h3 { font-size: clamp(18px, 1.45vw, 20px); line-height: 1.25; }
+
+/* Menú: «Blog» sale de la barra y pasa al desplegable «Nosotros», que ahora lleva tres tarjetas (27/12/2026) */
+.mega--s .mega__panel { width: min(880px, calc(100vw - 48px)); }
+.mega__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mega__grid--3 .mega__pic { align-content: start; }
