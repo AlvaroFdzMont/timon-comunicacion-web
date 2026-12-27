@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#0c0d0f">
 <link rel="icon" href="assets/img/icono.png">
 <link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228e">
+<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228f">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://timoncomunicacion.com/noticias-y-comunicados/#pagina","url":"https://timoncomunicacion.com/noticias-y-comunicados/","name":"Noticias y comunicados","inLanguage":"es","isPartOf":{"@id":"https://timoncomunicacion.com/#web"},"breadcrumb":{"@id":"https://timoncomunicacion.com/noticias-y-comunicados/#migas"}},{"@type":"BreadcrumbList","@id":"https://timoncomunicacion.com/noticias-y-comunicados/#migas","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://timoncomunicacion.com/"},{"@type":"ListItem","position":2,"name":"Servicios","item":"https://timoncomunicacion.com/que-hacemos/"},{"@type":"ListItem","position":3,"name":"Noticias y comunicados"}]},{"@type":"Service","@id":"https://timoncomunicacion.com/noticias-y-comunicados/#servicio","name":"Noticias y comunicados","description":"Redactamos y difundimos noticias y comunicados que ponen en valor los hitos de tu empresa, y gestionamos su distribución a los canales adecuados.","url":"https://timoncomunicacion.com/noticias-y-comunicados/","provider":{"@id":"https://timoncomunicacion.com/#organizacion"},"areaServed":{"name":"ES","@type":"Country"},"offers":{"@type":"Offer","priceSpecification":{"@type":"UnitPriceSpecification","minPrice":550,"priceCurrency":"EUR","unitText":"mes"}}},{"@type":"FAQPage","@id":"https://timoncomunicacion.com/noticias-y-comunicados/#faq","mainEntity":[{"@type":"Question","name":"¿Qué es una nota de prensa y para qué sirve?","acceptedAnswer":{"@type":"Answer","text":"Es un texto periodístico que cuenta un hecho relevante de tu empresa a los medios y a tu público. Sirve para poner en valor tus hitos y logros y generar repercusión en tu entorno profesional y social."}},{"@type":"Question","name":"¿También os encargáis de difundirla?","acceptedAnswer":{"@type":"Answer","text":"Sí. Además de redactarla, gestionamos la distribución de la noticia para que llegue a los canales adecuados."}},{"@type":"Question","name":"¿Qué hechos de mi empresa pueden ser noticia?","acceptedAnswer":{"@type":"Answer","text":"Cualquier hecho reseñable que pueda interesar a tus clientes o a tu comunidad: un logro, una certificación, acciones formativas, una oferta de empleo, la adquisición de equipos o la participación en eventos."}}]}]}
@@ -404,6 +404,8 @@
           <a href="tel:+34615872349"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>615 87 23 49</a>
           <a href="https://wa.me/34615872349" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
+        <!-- RELLENO: horario de atencion real de Timon (dias y horas). Hasta tenerlo, la linea no se muestra -->
+        <p class="pop__hor" hidden></p>
       </div>
     </aside>
     <div class="pop__main">
@@ -432,8 +434,7 @@
         <label class="pf__o pf__o--card"><input type="radio" name="tipo" value="Pyme"><span><i>07</i><svg class="ic" aria-hidden="true"><use href="#i-tienda"/></svg><b>Pyme<small>Otros sectores</small></b></span></label>
         <label class="pf__o pf__o--card"><input type="radio" name="tipo" value="Otro"><span><i>08</i><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg><b>Otro<small>Cuéntanoslo</small></b></span></label>
       </div>
-      <p class="pf__tip"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Toca tu tipo de empresa y pasamos a la siguiente pregunta.</p>
-      <div class="pf__nav"><button class="btn btn--cta" type="button" data-pf-next>Continuar <span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></button></div>
+      <div class="pf__nav"><p class="pf__tip"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Toca tu tipo de empresa y pasamos a la siguiente pregunta.</p><button class="btn btn--cta" type="button" data-pf-next>Continuar <span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></button></div>
     </fieldset>
 
     <fieldset class="pf__step" data-step="servicios">
@@ -467,7 +468,17 @@
         <label class="field"><span>Nombre</span><input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label>
         <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="tu@empresa.com"></label>
       </div>
-      <label class="field"><span>Teléfono <i>(opcional)</i></span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000"></label>
+      <div class="form__row">
+  <label class="field"><span>Teléfono <i>(opcional)</i></span><input name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000"></label>
+        <!-- Franja preferida para la llamada: va en el correo. No es el horario de la agencia -->
+        <div class="field" role="radiogroup" aria-label="Cuándo prefieres que te llamemos"><span aria-hidden="true">¿Cuándo te llamamos? <i>(opcional)</i></span>
+          <div class="pf__hora">
+            <label><input type="radio" name="horario" value="Por la mañana"><span>Mañana</span></label>
+            <label><input type="radio" name="horario" value="Por la tarde"><span>Tarde</span></label>
+            <label><input type="radio" name="horario" value="Me da igual"><span>Me da igual</span></label>
+          </div>
+        </div>
+      </div>
       <label class="field"><span>Cuéntanos tu caso <i>(opcional)</i></span><textarea name="mensaje" placeholder="Qué hace tu empresa y qué te gustaría comunicar"></textarea></label>
       <label class="check"><input type="checkbox" name="privacidad" required><span>He leído y acepto la <a href="politica-de-privacidad.html">política de privacidad</a>.</span></label>
       <div class="pf__nav"><button class="pf__back" type="button" data-pf-back><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg>Atrás</button><button class="btn btn--cta" type="submit">Quiero mi plan a medida <span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></button></div>
@@ -485,15 +496,6 @@
     </div>
 
     <p class="form__err" role="alert" hidden></p>
-    <!-- Quién responde. RELLENO: la foto es de muestra y falta el nombre; poner los de la persona real de Timón -->
-    <div class="pf__quien">
-      <span class="pf__av" aria-hidden="true"><svg class="ic"><use href="#i-persona"/></svg></span>
-      <p><b>No te responde un robot</b>Lee tu caso y te contesta una persona del equipo de Timón.</p>
-      <ul>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Sin compromiso</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Plan a medida</li>
-      </ul>
-    </div>
   </div>
 </form>
 <!-- /formulario -->
@@ -506,6 +508,6 @@
   <a class="mbar__b mbar__b--cta" href="contacto.html" data-al-form><span>Pide tu plan</span><span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
 </nav>
 <!-- /pie -->
-<script src="assets/js/main.js?v=261228e" defer></script>
+<script src="assets/js/main.js?v=261228f" defer></script>
 </body>
 </html>

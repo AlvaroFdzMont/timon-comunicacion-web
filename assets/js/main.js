@@ -660,7 +660,7 @@
       var s = t.closest('.pf__seg li');
       if (s && s.classList.contains('is-done')) { ir(segs.indexOf(s), true); return; }
       /* Opción única elegida con el ratón o con el dedo: pasa sola al paso siguiente (con teclado, «Continuar») */
-      if (t.matches('input[type="radio"]') && e.detail > 0 && pasos[i].contains(t)) { aviso(''); if (t.name === 'interes') saltaPlan = false; setTimeout(sig, 280); }
+      if (t.matches('input[type="radio"]') && (t.name === 'tipo' || t.name === 'interes') && e.detail > 0 && pasos[i].contains(t)) { aviso(''); if (t.name === 'interes') saltaPlan = false; setTimeout(sig, 280); }
     });
     pf.addEventListener('change', function (e) {
       var t = e.target;
@@ -688,7 +688,7 @@
       }
       var d = new FormData(pf);
       var cuerpo = 'Nombre: ' + d.get('nombre') + '\nTipo de empresa: ' + (d.get('tipo') || '-') + '\nServicios: ' + (d.getAll('servicios').join(', ') || '-') +
-        '\nPlan: ' + (d.get('interes') || '-') + '\nEmail: ' + d.get('email') + '\nTeléfono: ' + (d.get('telefono') || '-') + '\n\n' + (d.get('mensaje') || '');
+        '\nPlan: ' + (d.get('interes') || '-') + '\nEmail: ' + d.get('email') + '\nTeléfono: ' + (d.get('telefono') || '-') + (d.get('horario') ? '\nMejor momento para llamar: ' + d.get('horario') : '') + '\n\n' + (d.get('mensaje') || '');
       /* Maqueta sin servidor: se prepara el correo en el programa del visitante */
       location.href = 'mailto:hola@timoncomunicacion.com?subject=' + encodeURIComponent('Plan de comunicación · ' + (d.get('interes') || 'a medida')) + '&body=' + encodeURIComponent(cuerpo);
       ir(N, true);
