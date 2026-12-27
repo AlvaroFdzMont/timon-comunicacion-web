@@ -564,7 +564,7 @@ main > :last-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0
 .sv__item:hover .sv__art .mk { transform: translateY(-6px) rotate(-1deg); }
 .sv__art .mk__h, .sv__art .mk__q { font-size: 17px; }
 .sv__body { display: grid; gap: 16px; justify-items: start; align-content: center; padding: 28px 24px; border-radius: var(--r-l); background: var(--paper); }
-.sv__meta { display: flex; align-items: center; gap: 12px; font: 600 13px/1 var(--num); color: var(--cta); }
+.sv__meta { display: flex; align-items: center; gap: 12px; font: 600 13px/1 var(--num); color: var(--cta-h); }
 .sv__meta .ic { width: 44px; height: 44px; padding: 11px; border-radius: 14px; background: var(--ink); color: var(--light); }
 .sv__body .h2 { font-size: clamp(26px, 2.8vw, 40px); }
 @media (min-width: 900px) {

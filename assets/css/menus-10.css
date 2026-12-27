@@ -109,4 +109,4 @@
 .ds__c a > .ic { flex: none; width: 30px; height: 30px; padding: 7px; border-radius: 10px; background: rgba(39, 147, 242, .18); color: var(--blue-l); }
 .ds__c .ds__t { justify-content: space-between; margin-top: 4px; padding: 10px 9px 7px 11px; border-top: 1px solid rgba(255, 255, 255, .1); border-radius: 0 0 12px 12px; font-size: 13px; color: var(--blue-l); }
 .ds__c .ds__t > .ic { width: 16px; height: 16px; padding: 0; background: none; }
-.vt.v05.sub.on .pg0 { transform: translateX(73%) rotateY(-44deg) scale(.76); }
+.vt.v05.sub.on .pg0 { transform: translateX(67%) rotateY(-44deg) scale(.76); }
