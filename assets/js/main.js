@@ -65,11 +65,12 @@
     if (mmPag) mmPag.addEventListener('click', function () { menu(false); });
   }
 
-  /* Vídeo de fondo de la portada: se pide cuando la página ya ha cargado y sustituye a la foto de golpe, sin fundido:
-     la foto es su primer fotograma, así que solo se nota que la imagen echa a andar.
+  /* Vídeo de fondo de la portada: la portada empieza en negro; el vídeo se pide cuando la página ya ha cargado y
+     aparece desenfocado hasta quedar nítido (lo hace el CSS al ponerle .is-on). La foto solo queda de reserva.
      No se carga con «reducir movimiento» ni con ahorro de datos, y se para fuera de pantalla. */
   var vid = $('.hero__vid');
   var ahorro = navigator.connection && navigator.connection.saveData;
+  if (vid && ahorro) doc.classList.add('sin-video');   /* sin vídeo se enseña la foto de reserva */
   if (vid && !reduce && !ahorro) {
     /* Qué archivo toca: vertical si la portada es más alta que ancha (móvil, tableta de pie) y la versión grande
        solo donde se nota (pantallas anchas o de mucha densidad). Se mira la caja de la portada, no la ventana. */
@@ -96,6 +97,7 @@
       reproducir();
     }
     function arrancar() {
+      vid.addEventListener('error', function () { doc.classList.add('sin-video'); });
       poner(elegir(), 0);
       /* Al girar el dispositivo o cambiar mucho la ventana se pasa a la versión que toca, por donde iba */
       var espera = null;

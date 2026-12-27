@@ -18,9 +18,8 @@
 <meta name="theme-color" content="#0c0d0f">
 <link rel="icon" href="assets/img/icono.png">
 <link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-inicio-1920.webp" imagesrcset="assets/img/hero-inicio-1280.webp 1280w, assets/img/hero-inicio-1920.webp 1920w" imagesizes="100vw" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228o">
-<link rel="stylesheet" href="assets/css/servicios.min.css?v=261228o">
+<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228p">
+<link rel="stylesheet" href="assets/css/servicios.min.css?v=261228p">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -211,11 +210,11 @@
   <!-- 1 · Portada: qué hacemos, para quién, un botón y prueba breve -->
   <section class="hero" data-anim>
     <picture class="hero__bg">
-      <!-- La imagen inicial es el primer fotograma del propio vídeo (con su mismo encuadre): al arrancar no se nota ningún cambio -->
+      <!-- Foto de reserva: solo se ve si el vídeo no va a ponerse (sin JS, «reducir movimiento», ahorro de datos o fallo); por eso se carga en diferido -->
       <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/hero-inicio-v720.webp 720w, assets/img/hero-inicio-v1080.webp 1080w" sizes="100vw" width="1080" height="1920">
-      <img src="assets/img/hero-inicio-1920.webp" srcset="assets/img/hero-inicio-1280.webp 1280w, assets/img/hero-inicio-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Terminal portuaria de noche, con un buque portacontenedores atracado, vista desde el aire" fetchpriority="high" decoding="async">
+      <img src="assets/img/hero-inicio-1920.webp" srcset="assets/img/hero-inicio-1280.webp 1280w, assets/img/hero-inicio-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="Terminal portuaria de noche, con un buque portacontenedores atracado, vista desde el aire" loading="lazy" decoding="async">
     </picture>
-    <!-- Vídeo de fondo: se carga después de la página, encima de su primer fotograma; sin él, la portada queda con esa imagen -->
+    <!-- Vídeo de fondo: la portada empieza en negro y el vídeo aparece desenfocado hasta quedar nítido; sin vídeo queda la foto de reserva -->
     <video class="hero__vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-h="assets/video/puerto-720.mp4" data-h-xl="assets/video/puerto-1080.mp4" data-v="assets/video/puerto-v720.mp4" data-v-xl="assets/video/puerto-v1080.mp4"></video>
     <div class="wrap hero__in">
       <div class="hero__grid">
@@ -873,7 +872,7 @@
   <a class="mbar__b mbar__b--cta" href="contacto.html" data-al-form><span>Pide tu plan</span><span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
 </nav>
 <!-- /pie -->
-<script src="assets/js/main.js?v=261228o" defer></script>
-<script src="assets/js/servicios.pack.js?v=261228o" defer></script>
+<script src="assets/js/main.js?v=261228p" defer></script>
+<script src="assets/js/servicios.pack.js?v=261228p" defer></script>
 </body>
 </html>
