@@ -134,15 +134,6 @@ main > :last-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0
 .mm { position: fixed; inset: 0; z-index: 50; background: var(--dark); color: var(--light); padding: 100px var(--gut) 24px; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .3s, transform .3s var(--ease), visibility .3s; }
 .menu-open .mm { opacity: 1; visibility: visible; transform: none; }
 .menu-open { overflow: hidden; }
-.mm__links a { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--dline); font-size: 30px; font-weight: 600; letter-spacing: -.04em; }
-.mm__links a .ic { width: 20px; height: 20px; opacity: .45; }
-.mm__links a[aria-current] { color: var(--blue-l); }
-.mm__quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.mm__quick a { display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: var(--dark-2); font-weight: 600; font-size: 15px; }
-.mm__quick small { display: block; font-size: 12px; font-weight: 450; color: var(--light-2); }
-.mm__quick .ic { color: var(--blue-l); }
-.mm__foot { margin-top: auto; display: grid; gap: 12px; }
-.mm__mail { font-size: 14px; color: var(--light-2); text-align: center; }
 
 /* Barra flotante de contacto, como la de Dodox: Llamar · WhatsApp · Pide tu plan, centrada abajo en todas las pantallas.
    Sale al dejar atrás la portada y se retira sobre el formulario, sobre el chat (en móvil) y al llegar al pie: lo decide main.js.
@@ -870,14 +861,6 @@ main:has(> :is(.dark, .e404, .ph, .phero):last-child) ~ .foot { --foot-desde: va
 .mega__pic b { padding: 0 4px; font-size: 14.5px; font-weight: 600; letter-spacing: -.015em; }
 .mega__pic small { padding: 0 4px 4px; font-size: 12.5px; color: var(--light-2); }
 /* Menú móvil: los servicios en un desplegable */
-.mm__sub { border-bottom: 1px solid var(--dline); }
-.mm__sub summary { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font-size: 30px; font-weight: 600; letter-spacing: -.04em; list-style: none; cursor: pointer; }
-.mm__sub summary::-webkit-details-marker { display: none; }
-.mm__sub summary .ic { width: 22px; height: 22px; opacity: .5; transition: transform .3s var(--ease); }
-.mm__sub[open] summary .ic { transform: rotate(45deg); }
-.mm__sub > div { display: grid; gap: 2px; padding-bottom: 16px; }
-.mm__links .mm__sub > div a { justify-content: flex-start; gap: 14px; padding: 12px 4px; border-bottom: 0; font-size: 17px; font-weight: 550; letter-spacing: -.02em; }
-.mm__links .mm__sub > div a .ic { width: 20px; height: 20px; opacity: 1; color: var(--blue-l); }
 
 /* ---------- Páginas de servicio ---------- */
 .ph__proof { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 6px; font-size: 14px; color: var(--light-2); }
@@ -997,7 +980,6 @@ main:has(> :is(.dark, .e404, .ph, .phero):last-child) ~ .foot { --foot-desde: va
   .post__body { font-size: 17px; }
   .post__head { padding: 120px 0 36px; }
   .mm { padding-bottom: calc(24px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
-  .mm__links a, .mm__sub summary { font-size: clamp(24px, 7.4vw, 30px); }
   .cmp td { grid-template-columns: 104px 1fr; }
   .sv__body .btn { width: 100%; justify-content: space-between; }
 }
@@ -1969,3 +1951,30 @@ html:has(.pop[open]) { overflow: hidden; }
   .hero__proof b { font-size: 28px; }
   .hero__proof b small { margin-bottom: 3px; font-size: 10px; }
 }
+
+/* ---------- Menú móvil de fichas (27/12/2026) ----------
+   Mezcla 04 de lab-menus-mix.html, elegida por Álvaro: cada destino es una ficha con su foto y un velo, llamar y
+   WhatsApp en una fila baja y, al final, el botón del plan. Sustituye a la lista con acordeón de servicios (los seis
+   servicios se alcanzan desde «Servicios» y desde el pie). Las fichas entran una tras otra al abrir; las fotos no
+   se piden hasta que el menú se abre por primera vez (main.js). En tableta el bloque no pasa de 560 px. */
+.mm { gap: 8px; padding-top: 92px; }
+.mm > * { flex: none; width: min(100%, 560px); margin-inline: auto; }
+.mm > .mm__g { flex: 1 0 auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(112px, 1.35fr) minmax(92px, 1fr) minmax(84px, .9fr) 58px; gap: 8px; }
+.mm__t { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; padding: 16px; border-radius: 22px; background: var(--dark-2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); font-size: clamp(20px, 5.8vw, 24px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; opacity: 0; transform: scale(.9); transition: transform .3s, opacity .3s; }
+.menu-open .mm__t { opacity: 1; transform: none; transition: transform .6s var(--ease), opacity .4s; transition-delay: calc(var(--i, 0) * 55ms + .08s); }
+.mm__t img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.12); transition: transform 1.4s var(--ease); }
+.mm__t img:not([src]) { visibility: hidden; }
+.menu-open .mm__t img { transform: none; }
+.mm__t--f::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12, 13, 15, .18), rgba(12, 13, 15, .88)); }
+.mm__t small { font-size: 12.5px; font-weight: 450; letter-spacing: 0; line-height: 1.3; color: rgba(240, 240, 237, .82); }
+.mm__t--a, .mm__t--w { grid-column: 1 / -1; }
+.mm__t--a { font-size: clamp(28px, 8.4vw, 34px); }
+.mm__t--w { font-size: clamp(24px, 7vw, 28px); }
+.mm__fl { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; }
+.mm__t--q { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding-block: 0; font-size: 15.5px; letter-spacing: -.02em; }
+.mm__t--q .ic { width: 22px; height: 22px; color: var(--blue-l); }
+/* La página en la que se está: aro azul (con outline: la sombra interior quedaría tapada por la foto) */
+.mm__t[aria-current] { outline: 2px solid var(--blue-l); outline-offset: -2px; }
+.mm > .btn { opacity: 0; transform: translateY(14px); }
+.menu-open .mm > .btn { opacity: 1; transform: none; transition: opacity .5s var(--ease) .42s, transform .6s var(--ease) .42s, background .2s; }
+@media (prefers-reduced-motion: reduce) { .mm__t, .mm__t img, .mm > .btn, .menu-open .mm__t, .menu-open .mm__t img, .menu-open .mm > .btn { transition: none; } }

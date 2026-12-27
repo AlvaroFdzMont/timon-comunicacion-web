@@ -7,12 +7,19 @@
 
   /* Página actual marcada en los menús */
   var aqui = location.pathname.split('/').pop() || 'index.html';
-  $$('.nav__links a, .mm__links a').forEach(function (a) {
+  $$('.nav__links a, .mm__t').forEach(function (a) {
     if (a.getAttribute('href') === aqui) a.setAttribute('aria-current', 'page');
   });
 
-  /* Menú móvil */
+  /* Menú móvil. Las fotos de sus fichas no se piden hasta que se abre (o se toca el botón) por primera vez */
+  var mmFotos = false;
+  function fotosMenu() {
+    if (mmFotos) return;
+    mmFotos = true;
+    $$('#mm img[data-src]').forEach(function (i) { i.src = i.getAttribute('data-src'); });
+  }
   function menu(abrir) {
+    if (abrir) fotosMenu();
     doc.classList.toggle('menu-open', abrir);
     burger.setAttribute('aria-expanded', abrir ? 'true' : 'false');
     burger.setAttribute('aria-label', abrir ? 'Cerrar el menú' : 'Abrir el menú');
@@ -21,6 +28,7 @@
   }
   if (burger) {
     burger.addEventListener('click', function () { menu(!doc.classList.contains('menu-open')); });
+    burger.addEventListener('pointerdown', fotosMenu);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && doc.classList.contains('menu-open')) { menu(false); burger.focus(); } });
     window.addEventListener('resize', function () { if (window.innerWidth >= 960) menu(false); });
     $$('.mm a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });

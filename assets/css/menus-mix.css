@@ -1,0 +1,64 @@
+/* Mezclas de los menus 04 (Bento) y 06 (Foto de fondo) · lab-menus-mix.html. Va despues de menus.css.
+   .bx = telefono de mezcla · .ft = el menu lleva la foto del puerto de fondo · .t = ficha · .cr = ficha de cristal · .pv = ficha con foto propia */
+.bx .mn { overflow: hidden; background: var(--dark); opacity: 0; transition: opacity .45s; }
+.bx.on .mn { opacity: 1; }
+.bx .bgf, .bx .ph { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transition: transform 1.6s var(--ease); }
+.bx.on .bgf, .bx.on .ph { transform: none; }
+.ft .mn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12, 13, 15, .88), rgba(12, 13, 15, .42) 46%, rgba(12, 13, 15, .9)); }
+.bx .t, .bx .gran { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; padding: 16px; border-radius: 22px; background: var(--dark-2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); font-size: 19px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; transform: scale(.88); opacity: 0; transition: transform .3s, opacity .3s; }
+.bx.on .t, .bx.on .gran { transform: none; opacity: 1; transition: transform .6s var(--ease), opacity .4s; transition-delay: calc(var(--i, 0) * 55ms + .1s); }
+.bx .t small { font-size: 12.5px; font-weight: 450; letter-spacing: 0; color: rgba(240, 240, 237, .78); }
+.bx .t > .ic { position: absolute; top: 15px; left: 15px; width: 24px; height: 24px; color: var(--blue-l); }
+.bx .t > .fl { top: 12px; right: 12px; left: auto; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; }
+.bx .cr { background: rgba(16, 18, 21, .46); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .17); }
+.bx .pv::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12, 13, 15, .18), rgba(12, 13, 15, .88)); }
+.bx .t--a { grid-column: 1 / -1; font-size: 30px; letter-spacing: -.045em; }
+.bx .t--c { grid-column: 1 / -1; background: var(--cta); box-shadow: none; font-size: 23px; }
+.bx .t--c small { color: rgba(255, 255, 255, .85); }
+.bx .t--q { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; font-size: 15.5px; }
+.bx .t--q .ic { position: static; width: 22px; height: 22px; }
+.bx .gr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bx .tit a { display: block; font-weight: 600; letter-spacing: -.055em; line-height: 1.04; text-shadow: 0 2px 30px rgba(12, 13, 15, .55); }
+
+/* 01 · Bento de cristal sobre la foto */
+.x01 .mn, .x04 .mn, .x06 .mn { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.55fr 1fr 1fr .72fr; gap: 8px; padding: 84px 14px 14px; }
+
+/* 02 · Titulares sobre la foto, acciones en fichas */
+.x02 .mn { display: flex; flex-direction: column; padding: 100px 18px 18px; }
+.x02 .tit { padding-inline: 4px; }
+.x02 .tit a { padding: 5px 0; font-size: 43px; }
+.x02 .gr { margin-top: auto; }
+.x02 .t { min-height: 96px; }
+.x02 .t--c { min-height: 84px; }
+
+/* 03 · La foto, dentro de la ficha grande */
+.x03 .mn { display: flex; flex-direction: column; gap: 8px; padding: 84px 14px 14px; }
+.x03 .gran { flex: 1; padding: 22px 20px; border-radius: 28px; }
+.x03 .gran .et { position: absolute; top: 20px; left: 20px; color: rgba(240, 240, 237, .85); }
+.x03 .tit a { padding: 5px 0; font-size: 38px; }
+.x03 .t--q { min-height: 62px; }
+.x03 .t--c { min-height: 76px; }
+
+/* 04 · Cada ficha con su foto */
+.x04 .mn { grid-template-rows: 1.35fr 1fr .9fr 58px 52px; }
+.x04 .mn > .btn { grid-column: 1 / -1; }
+.x04 .t.t--w { grid-column: 1 / -1; font-size: 26px; }
+.x04 .t { font-size: 22px; letter-spacing: -.04em; }
+.x04 .t--a { font-size: 32px; }
+.x04 .t--q { font-size: 15.5px; letter-spacing: -.02em; }
+
+/* 05 · Foto de fondo y servicios en fichas */
+.x05 .mn { display: flex; flex-direction: column; gap: 12px; padding: 92px 16px 16px; }
+.x05 .et { padding-left: 4px; color: rgba(240, 240, 237, .85); }
+.x05 .G { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.x05 .G a { display: grid; align-content: space-between; gap: 12px; min-height: 80px; padding: 12px 13px; border-radius: 18px; font-size: 14.5px; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+.x05 .G .ic { width: 22px; height: 22px; color: var(--blue-l); }
+.x05 .tit { padding: 4px 4px 0; }
+.x05 .tit a { padding: 4px 0; font-size: 35px; }
+
+/* 06 · Mosaico: una sola foto vista a través de las fichas (main la coloca: cada ficha enseña su trozo) */
+.x06 .vn > img { position: absolute; z-index: -2; max-width: none; object-fit: cover; }
+.x06 .vn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12, 13, 15, .2), rgba(12, 13, 15, .82)); }
+.x06 .t { font-size: 22px; letter-spacing: -.04em; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.x06 .t--a { font-size: 32px; }
+.x06 .t--q { font-size: 15.5px; letter-spacing: -.02em; }
