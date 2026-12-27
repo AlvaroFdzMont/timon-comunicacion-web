@@ -2290,3 +2290,10 @@ html.menu-open .burger { background: rgba(255, 255, 255, .13); }
   .wc__intro { justify-self: end; padding-bottom: 8px; }
   .wc__tira { grid-column: 1 / -1; margin-top: 0; padding-top: 24px; }
 }
+
+/* Planes: tarjetas más bajas y el ahorro del plan anual en cifra (28/12/2026) */
+.plan__price { padding-top: 14px; }
+.plan__price b { font-size: clamp(54px, 5.6vw, 76px); }
+.plan__ticks b { font-weight: 650; }
+.plan--dark .plan__ticks b { color: var(--blue-l); }
+@media (min-width: 800px) { .plan { min-height: 0; padding: 32px 36px; } }
