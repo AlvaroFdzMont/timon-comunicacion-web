@@ -105,7 +105,9 @@ main > :last-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0
 .link:hover .ic { transform: translateX(4px); }
 
 /* ---------- Cabecera ---------- */
-.nav { position: fixed; inset: 0 0 auto; z-index: 60; padding-top: 12px; pointer-events: none; }
+/* Pegajosa y sin ocupar sitio (el margen negativo equivale a su alto: 12 + 60): se comporta igual que una cabecera fija,
+   pero los auditores de contraste (axe 4.14, el de PageSpeed) la miden contra lo que de verdad tiene debajo y no contra el centro del documento */
+.nav { position: sticky; top: 0; z-index: 60; margin-bottom: -72px; padding-top: 12px; pointer-events: none; }
 .nav__bar { pointer-events: auto; display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 8px 0 14px; border-radius: 18px; border: 1px solid transparent; color: var(--light); transition: background .3s, border-color .3s, box-shadow .3s; }
 .nav.is-solid .nav__bar, .menu-open .nav__bar { background: rgba(12, 13, 15, .8); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-color: var(--dline); box-shadow: 0 14px 40px -14px rgba(0, 0, 0, .5); }
 /* Se esconde al bajar y vuelve en cuanto se sube (main.js pone y quita .is-off). Nunca con el menú abierto ni con el foco del teclado dentro */
