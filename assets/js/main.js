@@ -131,6 +131,8 @@
     var btn = $('.mega__btn', m), t = null;
     function abrir(v) {
       clearTimeout(t);
+      /* Las miniaturas del panel se piden la primera vez que se abre */
+      if (v) $$('img[data-src]', m).forEach(function (i) { i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); });
       if (v) megas.forEach(function (o) { if (o !== m) { o.classList.remove('is-open'); $('.mega__btn', o).setAttribute('aria-expanded', 'false'); } });
       m.classList.toggle('is-open', v);
       btn.setAttribute('aria-expanded', v ? 'true' : 'false');
@@ -168,10 +170,24 @@
     /* El margen de arriba llega hasta el principio de la página: lo que queda por encima de la pantalla también cuenta como
        visto (saltos con enlaces, recargas a media página) sin tener que medir nada en cada scroll. Cada pieza entra en
        cuanto asoma por abajo (umbral 0, sin margen): con el 6 % de antes, las piezas altas (una lista entera, una rejilla)
-       seguían en blanco hasta llevar un buen trozo dentro de la pantalla */
+       seguían en blanco hasta llevar un buen trozo dentro de la pantalla.
+       Y se adelanta: en móvil y tableta la entrada empieza cuando a la pieza aún le falta el 70 % de una pantalla para
+       asomar (al desplazar con el dedo llegaba en blanco y aparecía tarde); en escritorio, un 10 % */
     io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { ver(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: '100000px 0px 0px 0px', threshold: 0 });
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        /* Si la pieza ya está bien dentro de la pantalla o por encima (recarga a media página, salto con un enlace,
+           desplazamiento muy rápido) se pone sin animación: verla llegar tarde es peor que no verla entrar.
+           .rv--sin se queda (anula las cascadas de dentro); .rv--ya solo dura dos fotogramas (anula las transiciones) */
+        var el = e.target;
+        if (e.boundingClientRect.top < window.innerHeight * .72) {
+          el.classList.add('rv--ya', 'rv--sin');
+          requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('rv--ya'); }); });
+        }
+        ver(el);
+        io.unobserve(el);
+      });
+    }, { rootMargin: '100000px 0px ' + (window.matchMedia('(max-width: 999px)').matches ? '70%' : '10%') + ' 0px', threshold: 0 });
     rv.forEach(function (el) { io.observe(el); });
     /* Las animaciones sin fin se paran fuera de pantalla */
     var ioOff = new IntersectionObserver(function (es) {
@@ -1015,7 +1031,8 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { ver(paneles.indexOf(e.target), e.intersectionRatio >= 0.25); });
-    }, { threshold: 0.25 });
+    /* Por debajo de 1000 px se adelanta media pantalla: al desplazar con el dedo el panel ya está puesto cuando asoma */
+    }, { threshold: 0.25, rootMargin: ancho.matches ? '0px' : '0px 0px 50% 0px' });
     paneles.forEach(function (p) { io.observe(p); });
   } else {
     paneles.forEach(function (p, i) { ver(i, true); });

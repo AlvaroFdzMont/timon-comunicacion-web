@@ -19,8 +19,8 @@
 <link rel="icon" href="assets/img/icono.png">
 <link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-inicio-1920.webp" imagesrcset="assets/img/hero-inicio-1280.webp 1280w, assets/img/hero-inicio-1920.webp 1920w" imagesizes="100vw" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228b">
-<link rel="stylesheet" href="assets/css/servicios.min.css?v=261228b">
+<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228d">
+<link rel="stylesheet" href="assets/css/servicios.min.css?v=261228d">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -89,25 +89,25 @@
             <div class="mega__card">
               <div class="mega__main">
                 <p class="mega__k">Servicios de comunicación</p>
-                <div class="mega__grid">
-                  <a class="mega__item" href="noticias-y-comunicados.html"><span class="mega__ic"><svg class="ic" aria-hidden="true"><use href="#i-noticia"/></svg></span><span><b>Noticias y comunicados</b><small>Notas de prensa que ponen en valor tus logros.</small></span></a>
-                  <a class="mega__item" href="articulos-y-entrevistas.html"><span class="mega__ic"><svg class="ic" aria-hidden="true"><use href="#i-micro"/></svg></span><span><b>Artículos y entrevistas</b><small>Contenido en profundidad que da voz a tu equipo.</small></span></a>
-                  <a class="mega__item" href="redes-sociales.html"><span class="mega__ic"><svg class="ic" aria-hidden="true"><use href="#i-redes"/></svg></span><span><b>Redes sociales</b><small>Perfiles gestionados con calendario y seguimiento.</small></span></a>
-                  <a class="mega__item" href="video-marketing.html"><span class="mega__ic"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></span><span><b>Vídeo marketing</b><small>Vídeos corporativos, de procesos y de eventos.</small></span></a>
-                  <a class="mega__item" href="cobertura-de-eventos.html"><span class="mega__ic"><svg class="ic" aria-hidden="true"><use href="#i-evento"/></svg></span><span><b>Cobertura de eventos</b><small>Ferias, congresos y misiones comerciales.</small></span></a>
-                  <a class="mega__item" href="web-y-newsletters.html"><span class="mega__ic"><svg class="ic" aria-hidden="true"><use href="#i-envio"/></svg></span><span><b>Web y newsletters</b><small>Tu web al día y boletines para tus clientes.</small></span></a>
+                <!-- Lista con miniaturas (la 20 de lab-mega.html), a juego con el menú móvil. Las fotos no se piden hasta que el menú se abre por primera vez (main.js) -->
+                <div class="mega__grid mega__grid--tm">
+                  <a class="mega__tm" style="--k:0" href="noticias-y-comunicados.html"><img data-src="assets/img/s-noticias.webp" width="48" height="48" alt="" decoding="async"><span><b>Noticias y comunicados</b><small>Notas de prensa que ponen en valor tus logros.</small></span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                  <a class="mega__tm" style="--k:1" href="articulos-y-entrevistas.html"><img data-src="assets/img/s-entrevistas.webp" width="48" height="48" alt="" decoding="async"><span><b>Artículos y entrevistas</b><small>Contenido en profundidad que da voz a tu equipo.</small></span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                  <a class="mega__tm" style="--k:2" href="redes-sociales.html"><img data-src="assets/img/s-redes.webp" width="48" height="48" alt="" decoding="async"><span><b>Redes sociales</b><small>Perfiles gestionados con calendario y seguimiento.</small></span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                  <a class="mega__tm" style="--k:3" href="video-marketing.html"><img data-src="assets/img/s-video.webp" width="48" height="48" alt="" decoding="async"><span><b>Vídeo marketing</b><small>Vídeos corporativos, de procesos y de eventos.</small></span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                  <a class="mega__tm" style="--k:4" href="cobertura-de-eventos.html"><img data-src="assets/img/s-eventos.webp" width="48" height="48" alt="" decoding="async"><span><b>Cobertura de eventos</b><small>Ferias, congresos y misiones comerciales.</small></span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+                  <a class="mega__tm" style="--k:5" href="web-y-newsletters.html"><img data-src="assets/img/s-web.webp" width="48" height="48" alt="" decoding="async"><span><b>Web y newsletters</b><small>Tu web al día y boletines para tus clientes.</small></span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
                 </div>
                 <div class="mega__foot">
                   <a class="mega__all" href="que-hacemos.html">Ver todos los servicios <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
                   <span class="mega__note">Plan adaptado a tu empresa</span>
                 </div>
               </div>
-              <a class="mega__promo" href="que-ofrecemos.html#precios">
-                <img src="assets/img/terminal-1200.webp" width="1200" height="750" alt="" loading="lazy" decoding="async">
+              <a class="mega__promo mega__promo--plain" href="contacto.html" data-al-form>
                 <span class="mega__pk">Plan a medida</span>
-                <span class="mega__pt">Desde 550 € al mes</span>
-                <span class="mega__pd">O empieza con la prueba de un mes, sin compromiso.</span>
-                <span class="mega__pc">Ver método y precios <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
+                <span class="mega__pt">Cuéntanos tu caso</span>
+                <span class="mega__pd">Diseñamos una estrategia de comunicación a medida para tu empresa. Sin compromiso.</span>
+                <span class="mega__pc">Pide tu plan <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
               </a>
             </div>
           </div>
@@ -892,7 +892,7 @@
   <a class="mbar__b mbar__b--cta" href="contacto.html" data-al-form><span>Pide tu plan</span><span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
 </nav>
 <!-- /pie -->
-<script src="assets/js/main.js?v=261228b" defer></script>
-<script src="assets/js/servicios.pack.js?v=261228b" defer></script>
+<script src="assets/js/main.js?v=261228d" defer></script>
+<script src="assets/js/servicios.pack.js?v=261228d" defer></script>
 </body>
 </html>

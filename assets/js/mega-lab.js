@@ -77,7 +77,7 @@
         var T = [['megafono', 'Servicios'], ['plan', 'Método y precios'], ['tel', 'Contacto']];
         var pics = '<div class="gr2 gr2--p"><a class="pc" href="que-ofrecemos.html#metodo"><span>' + img('equipo-1100.webp') + '</span><b>El método</b><small>Diagnóstico, plan, producción y seguimiento.</small></a><a class="pc" href="que-ofrecemos.html#precios"><span>' + img('gruas-1600.webp') + '</span><b>Precios</b><small>Prueba de un mes o plan anual.</small></a></div>';
         var con = '<div class="gr2">' + CONTACTO.map(function (c) { return '<a class="it" href="' + c[3] + '"><span class="ici">' + ic(c[0]) + '</span><span><b>' + c[1] + '</b><small>' + c[2] + '</small></span></a>'; }).join('') + '</div>';
-        return '<div class="cd tb"><div class="tb__t">' + T.map(function (t, i) { return '<button class="tb__b st" type="button" data-pv="' + i + '"' + k(i) + '>' + ic(t[0]) + t[1] + '</button>'; }).join('') + '<span class="nt">Plan adaptado a tu empresa</span></div><div class="tb__p">'
+        return '<div class="cd tb"><div class="tb__t">' + T.map(function (t, i) { return '<button class="tb__b st" type="button" data-pv="' + i + '"' + k(i) + '>' + ic(t[0]) + t[1] + '</button>'; }).join('') + '</div><div class="tb__p">'
           + '<div class="tb__pn" data-pw="0"><div class="gr2">' + its() + '</div>' + pie(all()) + '</div>'
           + '<div class="tb__pn" data-pw="1">' + pics + pie('<a class="all" href="que-ofrecemos.html">Ver método y precios' + ic('flecha') + '</a>', '<span class="nt">Desde 550 € al mes</span>') + '</div>'
           + '<div class="tb__pn" data-pw="2">' + con + pie('<a class="all" href="contacto.html">Ir a contacto' + ic('flecha') + '</a>', cta()) + '</div></div></div>';
@@ -101,7 +101,7 @@
     { n: 'Lista con miniaturas', d: 'A juego con el menú del móvil: cada servicio con la miniatura de su foto, entre filetes, y a la derecha la ficha «Cuéntanos tu caso».', w: 990,
       h: function () { return '<div class="cd g2p"><div class="mn">' + kk('Servicios de comunicación') + '<div class="gr2 tm">' + serv(function (s, i) { return '<a class="tm__a st"' + k(i) + ' href="' + s[4] + '">' + img(s[2]) + '<span><b>' + s[1] + '</b><small>' + s[3] + '</small></span>' + ic('flecha') + '</a>'; }) + '</div>' + pie(all()) + '</div>' + CASO + '</div>'; } },
     { n: 'Cortina completa', d: 'El menú ocupa toda la pantalla: baja una cortina oscura y los servicios aparecen como titulares gigantes, con el contacto y el botón del plan al pie.', alto: 680,
-      h: function () { return '<div class="ct"><div class="ct__g">' + serv(function (s, i) { return '<a class="ct__a st"' + k(i) + ' href="' + s[4] + '"><b>' + s[1] + '</b><small>' + s[3] + '</small></a>'; }) + '</div><div class="ct__f st"' + k(7) + '>' + tel() + wa() + '<a class="lk" href="' + MAIL + '">' + ic('mail') + 'hola@timoncomunicacion.com</a>' + cta() + '</div></div>'; } },
+      h: function () { return '<div class="ct"><div class="ct__g">' + serv(function (s, i) { return '<a class="ct__a st"' + k(i) + ' href="' + s[4] + '"><b>' + s[1] + '</b><small>' + s[3] + '</small></a>'; }) + '</div><div class="ct__f st"' + k(7) + '>' + tel() + wa() + '<a class="lk" href="' + MAIL + '">' + ic('mail') + 'hola@timoncomunicacion.com</a><button class="ct__x" type="button" data-c>Cerrar' + ic('x') + '</button>' + cta() + '</div></div>'; } },
     { n: 'Panel lateral', d: 'Los servicios entran desde la derecha en un panel claro, con miniatura y descripción, y el botón del plan fijo abajo. La página se oscurece.', cl: 'sc', alto: 690,
       h: function () { return '<div class="dw"><div class="dw__h"><b>Servicios</b><button type="button" data-c aria-label="Cerrar los servicios">' + ic('x') + '</button></div><div class="dw__l">' + serv(function (s, i) { return '<a class="dw__a st"' + k(i) + ' href="' + s[4] + '">' + img(s[2]) + '<span><b>' + s[1] + '</b><small>' + s[3] + '</small></span>' + ic('flecha') + '</a>'; }) + '</div><div class="dw__f st"' + k(6) + '>' + cta('btn--cta btn--full') + '<a class="lk" href="' + TEL + '">' + ic('tel') + '615 87 23 49</a></div></div>'; } },
     { n: 'Fila de seis', d: 'Una sola fila de iconos grandes, como un muelle de aplicaciones. Debajo, una línea que explica el servicio por el que pasas.', w: 960, alto: 520,
@@ -134,7 +134,7 @@
 
   /* Escala de cada ventana: la maqueta mide 1240 px; por debajo de la mitad ya no encoge más y se desplaza de lado */
   function escala(vn) { vn.style.setProperty('--s', Math.max(.5, Math.min(1, vn.clientWidth / ANCHO)).toFixed(4)); }
-  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function (es) { es.forEach(function (x) { escala(x.target); }); }); vns.forEach(function (vn) { ro.observe(vn); }); }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function (es) { requestAnimationFrame(function () { es.forEach(function (x) { escala(x.target); }); }); }); vns.forEach(function (vn) { escala(vn); ro.observe(vn); }); }
   else { vns.forEach(escala); window.addEventListener('resize', function () { vns.forEach(escala); }); }
 
   /* Elemento activo de las versiones con vista previa, pestañas, acordeón o foto que sigue (data-pv = quién manda, data-pw = qué se ve) */
@@ -163,7 +163,7 @@
   vns.forEach(function (vn) {
     if (vn.querySelector('[data-pv]')) activar(vn, 0);
     /* Con ratón, pasar por «Servicios» abre; cerrar es con clic (así no se cierran solas al recorrer la galería) */
-    vn.querySelector('[data-t]').addEventListener('mouseenter', function () { if (!vn.classList.contains('on')) abrir(vn, true); });
+    vn.querySelector('[data-t]').addEventListener('mouseenter', function () { if (!vn.classList.contains('on')) { abrir(vn, true); vn._h = Date.now(); } });
     todos(vn, '[data-pv]').forEach(function (el) {
       var i = el.getAttribute('data-pv');
       el.addEventListener('mouseenter', function () { activar(vn, i); });
@@ -180,7 +180,11 @@
     if (pv) activar(vn, pv.getAttribute('data-pv'));
     var car = ev.target.closest('[data-car]');
     if (car) { var tr = vn.querySelector('[data-track]'); tr.scrollBy({ left: 520 * car.getAttribute('data-car'), behavior: 'smooth' }); return; }
-    if (ev.target.closest('[data-t]')) { abrir(vn, !vn.classList.contains('on')); return; }
+    if (ev.target.closest('[data-t]')) {
+      /* si el ratón lo acaba de abrir al pasar, el clic que llega justo después no lo cierra */
+      if (vn.classList.contains('on') && Date.now() - (vn._h || 0) < 500) return;
+      abrir(vn, !vn.classList.contains('on')); return;
+    }
     if (ev.target.closest('[data-c]')) { abrir(vn, false); return; }
     if (vn.classList.contains('on') && !ev.target.closest('.mg') && !ev.target.closest('.hd')) abrir(vn, false);
   });
@@ -196,4 +200,13 @@
     }, { threshold: .3 });
     vns.forEach(function (vn) { io.observe(vn); });
   } else vns.forEach(function (vn) { abrir(vn, true); });
+
+  /* El vídeo de la 11 solo corre mientras su ventana está en pantalla */
+  var vid = gg.querySelector('video');
+  if (vid && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) { vid.pause(); return; }
+      if (vid.closest('[data-vn]').classList.contains('on') && vid.getAttribute('src')) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    }).observe(vid);
+  }
 })();

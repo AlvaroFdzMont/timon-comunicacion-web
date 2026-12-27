@@ -294,12 +294,25 @@
       else if (!this.corre) { if (this.sobre || this.foco) this.activar(); else if (!this.quieta) this.fijar(); }
       return;
     }
-    if (!visible) { this.parar(); return; }
+    /* Táctil: fuera de pantalla la escena vuelve a su imagen final, para que al desplazar nunca llegue una caja vacía
+       o a medio dibujar; cuando ya se ve (30 %), un fundido corto y empieza de cero */
+    var yo = this;
+    if (!visible) {
+      this.parar();
+      clearTimeout(this.tFija);
+      this.tFija = setTimeout(function () { if (!yo.visto && !yo.corre && !yo.congelada) { yo.fijar(); yo.stage.classList.remove('is-out'); } }, 160);
+      return;
+    }
+    clearTimeout(this.tFija);
     if (this.corre) return;
-    var yo = this, espera = this.estrenada ? 0 : this.n % 3 * op.escalon;
+    var espera = this.estrenada ? 0 : this.n % 3 * op.escalon;
     this.estrenada = true;
     this.corre = true;
-    this.timer = setTimeout(function () { yo.ciclo(); }, espera);
+    this.timer = setTimeout(function () {
+      if (!yo.quieta) { yo.ciclo(); return; }
+      yo.stage.classList.add('is-out');
+      yo.timer = setTimeout(function () { yo.ciclo(); }, 170);
+    }, espera);
   };
 
   /* --- Montaje --- */
@@ -313,7 +326,8 @@
       vivas.push(inst);
       if (reduce) inst.fijar();
       else {
-        if (conHover()) inst.fijar();
+        /* Imagen final desde el principio, con ratón o sin él: las escenas no se ven vacías antes de su primera vuelta */
+        inst.fijar();
         if (io) io.observe(s); else inst.ver(true);
       }
     }

@@ -2083,3 +2083,36 @@ html.menu-open .burger { background: rgba(255, 255, 255, .13); }
   .pq--m .pq__panel { margin: 104px 10px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .pq--m .pq__item, .pq--m .pq__go, .pq--m .pq__dw, .pq--m .pq__d, .pq--m .pq__view { transition: none; } }
+
+/* ---------- Mega menú de «Servicios»: lista con miniaturas (28/12/2026) ----------
+   La 20 de lab-mega.html, elegida por Álvaro: cada servicio con la miniatura de su foto, entre filetes, a juego con el
+   menú móvil, y a la derecha la ficha «Cuéntanos tu caso» (la misma pieza .mega__promo--plain del menú de contacto).
+   Las piezas entran escalonadas (--k) al abrirse el panel. */
+.mega:not(.mega--s):not(.mega--m) .mega__panel { width: min(990px, calc(100vw - 48px)); }
+.mega__grid--tm { gap: 0 20px; padding: 0 12px; }
+.nav__links .mega__tm { display: flex; align-items: center; gap: 13px; padding: 10px 0; border-radius: 0; border-top: 1px solid var(--dline); background: none; color: var(--light); font-weight: 400; }
+.nav__links .mega__tm:nth-child(-n+2) { border-top-color: transparent; }
+.nav__links .mega__tm:hover, .nav__links .mega__tm[aria-current] { background: none; color: var(--light); }
+.mega__tm img { flex: none; width: 48px; height: 48px; border-radius: 13px; object-fit: cover; background: rgba(255, 255, 255, .06); transition: transform .5s var(--ease); }
+.mega__tm img:not([src]) { visibility: hidden; }
+.mega__tm > span { min-width: 0; }
+.mega__tm b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; transition: color .2s; }
+.mega__tm small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--light-2); }
+.mega__tm > .ic { margin-left: auto; width: 15px; height: 15px; opacity: .4; transition: opacity .2s, transform .3s var(--ease), color .2s; }
+.mega__tm:hover b, .mega__tm:focus-visible b, .mega__tm[aria-current] b { color: var(--blue-l); }
+.mega__tm:hover img { transform: scale(1.06); }
+.mega__tm:hover > .ic, .mega__tm:focus-visible > .ic { opacity: 1; transform: translateX(3px); color: var(--blue-l); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .mega__tm { opacity: 0; translate: 0 10px; transition: opacity .15s, translate .15s, color .2s; }
+  .js .mega.is-open .mega__tm, .js .mega:focus-within .mega__tm { opacity: 1; translate: none; transition: opacity .4s var(--ease) calc(var(--k, 0) * 40ms + .06s), translate .5s var(--ease) calc(var(--k, 0) * 40ms + .06s), color .2s; }
+}
+
+/* Entradas en móvil y tableta: más cortas y con menos recorrido. main.js las adelanta (empiezan antes de que la pieza
+   asome), así al desplazar con el dedo el contenido ya está en su sitio en vez de llegar en blanco */
+@media (max-width: 999px) {
+  .js .rv { transform: translateY(10px); transition: opacity .32s ease-out, transform .4s var(--ease); transition-delay: 0s; }
+  .anima .pw > span { transition-duration: .42s; transition-delay: calc(min(var(--i, 0), 6) * 18ms); }
+}
+/* Piezas que ya estaban en pantalla cuando se las vio (main.js): sin entrada, ni suya ni de lo que llevan dentro */
+.js .rv.rv--ya, .anima .rv--ya .pw > span { transition: none !important; }
+.rv--sin :is(.fact__ticks, .chips, .plan__ticks, .wc__nums) > li, .waq__qs.rv--sin > *, .wc.rv--sin > .wc__c, .plan.rv--sin .plan__ticks .ic, .plan.rv--sin .plan__badge, .eyebrow.rv--sin::before { animation: none !important; }
