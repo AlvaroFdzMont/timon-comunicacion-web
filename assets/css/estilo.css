@@ -2355,3 +2355,10 @@ html.menu-open .burger { background: rgba(255, 255, 255, .13); }
 /* Vídeo de la portada: entra de golpe sobre su primer fotograma, sin fundido (28/12/2026) */
 .hero__vid { transition: none; }
 .hero__vid.is-suave { transition: opacity .5s ease; }
+
+/* El timón de la marca (cabecera, pie, formulario y avatar del chat) es el del logo de Timón Comunicación:
+   el propio archivo del logo hace de máscara y toma el color que ya tenía cada sitio. Los navegadores sin :has()
+   siguen viendo el timón dibujado (28/12/2026) */
+svg:has(> use[href="#i-timon"]) { background: currentColor; -webkit-mask: url("../img/icono.png") center / contain no-repeat; mask: url("../img/icono.png") center / contain no-repeat; }
+svg:has(> use[href="#i-timon"]) > use { display: none; }
+.wa__av svg:has(> use[href="#i-timon"]) { color: #6cb8ff; }
