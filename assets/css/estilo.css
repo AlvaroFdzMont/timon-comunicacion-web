@@ -127,9 +127,13 @@ main > :last-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0
 .nav__tel:hover { background: rgba(255, 255, 255, .08); }
 .nav__tel .ic { width: 16px; height: 16px; color: var(--blue-l); }
 .burger { margin-left: auto; display: inline-flex; flex-direction: column; justify-content: center; gap: 6px; width: 44px; height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .1); }
-.burger span { height: 2px; background: var(--light); border-radius: 2px; transition: transform .3s var(--ease); }
-.menu-open .burger span:first-child { transform: translateY(4px) rotate(45deg); }
-.menu-open .burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
+/* Las dos rayas son un trazo de icono (SVG), no cajas con fondo claro: el «modo oscuro» que algunos navegadores de
+   móvil aplican por su cuenta oscurece los fondos claros y las hacía desaparecer; los trazos los respeta. */
+.burger { color: var(--light); }
+.burger svg { display: block; width: 20px; height: 20px; overflow: visible; }
+.burger path { transform-origin: 10px 10px; transition: transform .3s var(--ease); }
+.menu-open .burger path:first-child { transform: rotate(45deg) translateY(4px); }
+.menu-open .burger path:last-child { transform: rotate(-45deg) translateY(-4px); }
 @media (min-width: 960px) { .nav__links, .nav__side { display: flex; } .burger { display: none; } }
 @media (min-width: 1140px) { .nav__tel { display: inline-flex; } }
 
