@@ -481,21 +481,22 @@
       var i = cola.shift(), q = qs[i], a = as[i];
       menu.hidden = true;
       sacar(q, true);
-      setTimeout(function () { q.classList.add('is-read'); }, 450 * K);
+      setTimeout(function () { q.classList.add('is-read'); }, 180 * K);
       setTimeout(function () {
-        escribir(Math.max(900, Math.min(2200, a.textContent.length * 9)), function () {
+        /* Respuesta ágil: «escribiendo…» dura entre 0,35 y 0,7 s según lo larga que sea la respuesta */
+        escribir(Math.max(350, Math.min(700, a.textContent.length * 3)), function () {
           sacar(a, false, q);
           hechas++;
           ocupado = false;
           if (cola.length) { seguir(); return; }
           setTimeout(function () {
             if (ocupado) return;
-            if (hechas === qs.length) escribir(800, function () { sacar(fin, false, fin); });
+            if (hechas === qs.length) escribir(450, function () { sacar(fin, false, fin); });
             /* Las preguntas que quedan salen con la conversación bajada del todo, para que se vean todas */
             else ofrecer('¿Algo más? Toca otra pregunta 👇');
-          }, 1100 * K);
+          }, 450 * K);
         });
-      }, 650 * K);
+      }, 200 * K);
     }
     function preguntar(i) {
       var antes = saludado;
@@ -565,13 +566,13 @@
       sacar(li, true);
       setTimeout(function () { campo.value = ''; }, 60);
       setTimeout(function () {
-        escribir(900, function () {
+        escribir(450, function () {
           var r = document.createElement('li');
           r.className = 'wa__m wa__m--in';
           r.innerHTML = '<p>Te hemos abierto <b>WhatsApp</b> con tu mensaje para seguir la conversación allí.</p>';
           sacar(r);
         });
-      }, 600 * K);
+      }, 250 * K);
     });
 
     /* Volumen: tras la entrada, el móvil queda algo girado hacia las preguntas, acompaña un poco al cursor y se
