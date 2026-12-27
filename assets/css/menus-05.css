@@ -1,0 +1,107 @@
+/* 12 versiones del desplegable de «Servicios» dentro del menú 05 (giro 3D a la derecha) · lab-menus-05.html.
+   Va después de menus.css y menus-10.css, de donde salen el teléfono (.vt), el botón (.ds__b) y la ficha de la 01 (.ds__c).
+   .sub en el teléfono = desplegable abierto. --k = turno de entrada de cada servicio. */
+.ds__p { width: var(--pw, 240px); }
+.ds__p a, .n2 a, .hj a { text-decoration: none; }
+/* Entrada común de los servicios: de izquierda a derecha, uno tras otro */
+.it { opacity: 0; transform: var(--de, translateX(-16px)); transition: opacity .2s, transform .2s, background .2s; }
+.sub .it { opacity: 1; transform: none; transition: opacity .45s var(--ease), transform .6s var(--ease), background .2s; transition-delay: calc(var(--k) * 50ms + .14s), calc(var(--k) * 50ms + .14s), 0s; }
+.todos { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 550; color: var(--blue-l); }
+.todos .ic { width: 16px; height: 16px; }
+
+/* 02 · Lista con línea: la línea se dibuja de arriba abajo */
+.dl { position: relative; display: grid; margin: 2px 0 12px; padding-left: 16px; }
+.dl::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, var(--blue-l), rgba(108, 184, 255, .15)); transform: scaleY(0); transform-origin: 50% 0; transition: transform .7s var(--ease) .1s; }
+.sub .dl::before { transform: none; }
+.dl a { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 15px; font-weight: 550; letter-spacing: -.015em; line-height: 1.15; }
+.dl a > .ic { flex: none; width: 18px; height: 18px; color: var(--blue-l); }
+.dl .todos { margin-top: 2px; justify-content: flex-start; font-size: 13px; }
+
+/* 03 · Rejilla de fichas */
+.dg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 12px; }
+.dg a { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 66px; padding: 10px 11px; border-radius: 14px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+.dg a > .ic { width: 19px; height: 19px; color: var(--blue-l); }
+.dg { --de: scale(.86); }
+.dg .todos { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 38px; background: none; box-shadow: none; padding: 0 4px; font-size: 13px; }
+
+/* 04 · Carrusel con fotos: pasa por debajo de la página */
+.d04 { --pw: 316px; }
+.dc { display: flex; gap: 8px; margin: 6px 0 14px; padding-right: 60px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.dc::-webkit-scrollbar { display: none; }
+.dc a { position: relative; isolation: isolate; overflow: hidden; flex: none; display: flex; align-items: flex-end; width: 122px; height: 156px; padding: 11px; border-radius: 16px; scroll-snap-align: start; font-size: 13.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.12; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.dc a img, .df a img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.dc a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12, 13, 15, .05) 30%, rgba(12, 13, 15, .9)); }
+.dc { --de: translateX(40px); }
+.d04 .pista { display: flex; align-items: center; gap: 6px; margin: -6px 0 12px; font-size: 11.5px; font-weight: 550; color: rgba(240, 240, 237, .6); opacity: 0; transition: opacity .3s; }
+.d04.sub .pista { opacity: 1; transition-delay: .5s; }
+.d04 .pista .ic { width: 14px; height: 14px; }
+
+/* 05 · Lista con miniaturas */
+.dm { display: grid; margin: 2px 0 10px; }
+.dm a { display: flex; align-items: center; gap: 12px; padding: 5px 0; font-size: 14.5px; font-weight: 550; letter-spacing: -.015em; line-height: 1.15; }
+.dm a + a { border-top: 1px solid rgba(255, 255, 255, .08); }
+.dm a img { flex: none; width: 38px; height: 38px; border-radius: 11px; object-fit: cover; }
+.dm a > .ic { margin-left: auto; width: 15px; height: 15px; opacity: .5; }
+
+/* 06 · Editorial: texto grande con filetes */
+.de { display: grid; margin: 2px 0 12px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.de a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 2px; border-bottom: 1px solid rgba(255, 255, 255, .14); font-size: 16.5px; font-weight: 550; letter-spacing: -.03em; line-height: 1.1; }
+.de a > .ic { width: 15px; height: 15px; color: var(--blue-l); }
+.de { --de: translateY(12px); }
+
+/* 07 · Ficha azul */
+.da { display: grid; margin: 4px 0 12px; padding: 8px; border-radius: 20px; background: linear-gradient(160deg, #2c8bf2, #1a6fd6 60%, #1355aa); color: #fff; }
+.da a { display: flex; align-items: center; gap: 11px; padding: 3px 8px 3px 5px; border-radius: 12px; font-size: 14px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+.da a > .ic { flex: none; width: 30px; height: 30px; padding: 7px; border-radius: 10px; background: rgba(255, 255, 255, .2); }
+.da .todos { justify-content: space-between; margin-top: 6px; padding: 0 6px 0 14px; min-height: 40px; border-radius: 12px; background: var(--light); color: var(--ink); font-size: 13px; }
+.da .todos > .ic { width: 28px; height: 28px; padding: 7px; border-radius: 8px; background: rgba(19, 20, 22, .09); }
+
+/* 08 · Con descripción */
+.dd { display: grid; margin: 4px 0 10px; padding: 6px; border-radius: 18px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.dd a { display: flex; align-items: center; gap: 11px; padding: 5px 8px 5px 5px; border-radius: 12px; font-size: 14px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+.dd a > .ic { flex: none; width: 32px; height: 32px; padding: 8px; border-radius: 10px; background: rgba(39, 147, 242, .18); color: var(--blue-l); }
+.dd a small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 450; letter-spacing: 0; color: rgba(240, 240, 237, .62); }
+
+/* 09 · Filas con foto de fondo */
+.df { display: grid; gap: 5px; margin: 4px 0 12px; }
+.df a { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px 0 14px; border-radius: 13px; font-size: 14px; font-weight: 600; letter-spacing: -.015em; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.df a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12, 13, 15, .93) 38%, rgba(12, 13, 15, .3)); }
+.df a > .ic { width: 15px; height: 15px; }
+
+/* 10 · Segundo nivel: la lista se va a la izquierda y entran los servicios */
+.nv { position: relative; }
+.n1 { transition: opacity .4s var(--ease), transform .6s var(--ease); }
+.sub .n1 { opacity: 0; transform: translateX(-46px); pointer-events: none; }
+.n2 { position: absolute; top: 0; left: 0; width: 240px; display: grid; opacity: 0; transform: translateX(46px); pointer-events: none; transition: opacity .3s, transform .5s var(--ease); }
+.sub .n2 { opacity: 1; transform: none; pointer-events: auto; transition: opacity .5s var(--ease) .12s, transform .7s var(--ease) .12s; }
+.n2__v { display: inline-flex; align-items: center; gap: 7px; justify-self: start; height: 30px; padding: 0 12px 0 8px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .1); color: inherit; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.n2__v .ic { width: 15px; height: 15px; transform: rotate(180deg); }
+.n2 > b { margin: 12px 0 8px; font-size: 25px; font-weight: 600; letter-spacing: -.045em; line-height: 1.06; }
+.n2 a { display: flex; align-items: center; gap: 11px; padding: 5px 0; font-size: 15px; font-weight: 550; letter-spacing: -.015em; line-height: 1.15; }
+.n2 a > .ic { flex: none; width: 30px; height: 30px; padding: 7px; border-radius: 10px; background: rgba(39, 147, 242, .18); color: var(--blue-l); }
+.n2 .todos { margin-top: 8px; justify-content: flex-start; font-size: 13px; }
+.n2 .todos > .ic { width: 16px; height: 16px; padding: 0; background: none; }
+.d10 .ds__x { background: rgba(255, 255, 255, .1); }
+.d10.sub .ds__x { transform: none; }
+
+/* 11 · Hoja desde abajo, por encima de todo */
+.hj { position: absolute; z-index: 4; left: 8px; right: 8px; bottom: 8px; padding: 10px 14px 14px; border-radius: 30px; background: #1d2126; box-shadow: 0 -20px 60px -10px #000, inset 0 0 0 1px rgba(255, 255, 255, .1); transform: translateY(108%); transition: transform .5s var(--ease); }
+.sub .hj { transform: none; transition: transform .7s var(--ease); }
+.hj__a { display: block; width: 40px; height: 4px; margin: 0 auto 12px; padding: 0; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .28); cursor: pointer; }
+.hj__h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 20px; font-weight: 600; letter-spacing: -.04em; }
+.hj__g { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.hj__g a { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 12px; border-radius: 15px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); font-size: 13px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+.hj__g a > .ic { flex: none; width: 20px; height: 20px; color: var(--blue-l); }
+.hj { --de: translateY(14px); }
+.d11.sub .hj .it { transition-delay: calc(var(--k) * 40ms + .25s), calc(var(--k) * 40ms + .25s), 0s; }
+.vt.v05.d11.sub.on .pg0 { transform: translateX(60%) rotateY(-34deg) scale(.8); filter: brightness(.55); }
+.d11 .pg0 { transition: transform .65s var(--ease), border-radius .65s var(--ease), box-shadow .65s, filter .5s; }
+.d11.sub .zi { opacity: .35; }
+.d11 .zi { transition: opacity .4s; }
+
+/* 12 · Segundo nivel de titulares: lo demás se atenúa */
+.dt { display: grid; margin: 0 0 8px; }
+.dt a { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; font-size: 18px; font-weight: 550; letter-spacing: -.035em; line-height: 1.1; }
+.dt a::before { content: ""; flex: none; width: 14px; height: 2px; border-radius: 2px; background: var(--blue-l); transform: translateY(-5px); }
+.vt.d12.sub .ti a { opacity: .32; }
+.vt.d12 .ti a { transition: opacity .4s, transform .65s var(--ease); }

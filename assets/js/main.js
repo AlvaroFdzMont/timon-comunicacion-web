@@ -7,31 +7,62 @@
 
   /* Página actual marcada en los menús */
   var aqui = location.pathname.split('/').pop() || 'index.html';
-  $$('.nav__links a, .mm__t').forEach(function (a) {
+  $$('.nav__links a, .mm__a, .mm__s a').forEach(function (a) {
     if (a.getAttribute('href') === aqui) a.setAttribute('aria-current', 'page');
   });
 
-  /* Menú móvil. Las fotos de sus fichas no se piden hasta que se abre (o se toca el botón) por primera vez */
-  var mmFotos = false;
+  /* Menú móvil: la página (#pag) se recorta a lo que se ve, gira y se aparta, y el menú queda detrás (estilo.css, «Menú móvil»).
+     Las miniaturas de los servicios no se piden hasta que se abre (o se toca el botón) por primera vez */
+  var mmFotos = false, mmT = 0, pag = $('#pag'), mmServ = $('#mm-serv');
   function fotosMenu() {
     if (mmFotos) return;
     mmFotos = true;
     $$('#mm img[data-src]').forEach(function (i) { i.src = i.getAttribute('data-src'); });
   }
+  /* Dónde cae la pantalla dentro de la página: de ahí salen el recorte y el centro del giro */
+  function medidasMenu() {
+    if (!pag) return;
+    var r = pag.getBoundingClientRect(), h = window.innerHeight, y = Math.max(0, -r.top);
+    doc.style.setProperty('--my', y + 'px');
+    doc.style.setProperty('--mh', h + 'px');
+    doc.style.setProperty('--mb', Math.max(0, r.height - y - h) + 'px');
+  }
+  function subMenu(si) {
+    doc.classList.toggle('menu-sub', si);
+    if (mmServ) mmServ.setAttribute('aria-expanded', si ? 'true' : 'false');
+  }
   function menu(abrir) {
-    if (abrir) fotosMenu();
+    if (abrir === doc.classList.contains('menu-open')) return;
+    clearTimeout(mmT);
+    if (abrir) {
+      fotosMenu();
+      medidasMenu();
+      doc.classList.add('menu-vivo');
+      if (pag) { void pag.offsetWidth; pag.setAttribute('inert', ''); }
+      var col = $('.mm__col');
+      if (col) col.scrollTop = 0;
+    } else {
+      subMenu(false);
+      if (pag) pag.removeAttribute('inert');
+      /* .menu-vivo se queda hasta que la página ha vuelto a su sitio */
+      mmT = setTimeout(function () { doc.classList.remove('menu-vivo'); }, reduce ? 0 : 700);
+    }
     doc.classList.toggle('menu-open', abrir);
     burger.setAttribute('aria-expanded', abrir ? 'true' : 'false');
     burger.setAttribute('aria-label', abrir ? 'Cerrar el menú' : 'Abrir el menú');
-    var mm = $('#mm');
-    if (abrir && mm) mm.scrollTop = 0;
   }
   if (burger) {
     burger.addEventListener('click', function () { menu(!doc.classList.contains('menu-open')); });
     burger.addEventListener('pointerdown', fotosMenu);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && doc.classList.contains('menu-open')) { menu(false); burger.focus(); } });
-    window.addEventListener('resize', function () { if (window.innerWidth >= 960) menu(false); });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 960) menu(false);
+      else if (doc.classList.contains('menu-open')) medidasMenu();
+    });
     $$('.mm a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+    if (mmServ) mmServ.addEventListener('click', function () { subMenu(!doc.classList.contains('menu-sub')); });
+    var mmPag = $('.mm__pag');
+    if (mmPag) mmPag.addEventListener('click', function () { menu(false); });
   }
 
   /* Vídeo de fondo de la portada: se pide cuando la página ya ha cargado y aparece con un fundido sobre la foto.
@@ -122,7 +153,7 @@
     var t0 = null;
     (function paso(t) {
       if (!t0) t0 = t || performance.now();
-      var p = Math.min(1, ((t || t0) - t0) / 1300);
+      var p = Math.min(1, ((t || t0) - t0) / 900);
       el.textContent = pre + Math.round(fin * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(paso);
     })();
@@ -135,10 +166,12 @@
   var io = null;
   if ('IntersectionObserver' in window) {
     /* El margen de arriba llega hasta el principio de la página: lo que queda por encima de la pantalla también cuenta como
-       visto (saltos con enlaces, recargas a media página) sin tener que medir nada en cada scroll */
+       visto (saltos con enlaces, recargas a media página) sin tener que medir nada en cada scroll. Cada pieza entra en
+       cuanto asoma por abajo (umbral 0, sin margen): con el 6 % de antes, las piezas altas (una lista entera, una rejilla)
+       seguían en blanco hasta llevar un buen trozo dentro de la pantalla */
     io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { ver(e.target); io.unobserve(e.target); } });
-    }, { rootMargin: '100000px 0px -7% 0px', threshold: 0.06 });
+    }, { rootMargin: '100000px 0px 0px 0px', threshold: 0 });
     rv.forEach(function (el) { io.observe(el); });
     /* Las animaciones sin fin se paran fuera de pantalla */
     var ioOff = new IntersectionObserver(function (es) {
@@ -274,8 +307,11 @@
      ratón: en pantallas táctiles, con «reducir movimiento» o con ahorro de datos queda la foto. */
   if (!reduce && !ahorro) $$('.wc__c[data-vid]').forEach(function (c) {
     var v = null, dentro = false, parar = null;
-    c.addEventListener('pointerenter', function (e) {
-      if (e.pointerType !== 'mouse') return;
+    /* El vídeo se enseña en cuanto corre. No basta con esperar a «playing»: si se vuelve a entrar antes de que se pare
+       (medio segundo tras salir) ya está corriendo y ese aviso no se repite, y la tarjeta se quedaba con la foto */
+    var mostrar = function () { if (dentro && v && !v.paused && v.readyState > 2) c.classList.add('is-vid'); };
+    var entrar = function (e) {
+      if (e.pointerType !== 'mouse' || dentro) return;
       dentro = true;
       clearTimeout(parar);
       if (!v) {
@@ -287,15 +323,20 @@
         v.setAttribute('muted', '');
         v.setAttribute('playsinline', '');
         v.setAttribute('aria-hidden', 'true');
-        v.addEventListener('playing', function () { if (dentro) c.classList.add('is-vid'); });
+        v.addEventListener('playing', mostrar);
+        v.addEventListener('timeupdate', mostrar);
         v.src = c.getAttribute('data-vid');
         /* data-vid-pos (opcional): qué parte del vídeo se ve cuando no tiene la forma de la tarjeta */
         if (c.getAttribute('data-vid-pos')) v.style.objectPosition = c.getAttribute('data-vid-pos');
         var foto = $('img', c);
         c.insertBefore(v, foto ? foto.nextSibling : c.firstChild);
       }
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    });
+      var p = v.play(); if (p && p.then) p.then(mostrar, function () {});
+      mostrar();
+    };
+    c.addEventListener('pointerenter', entrar);
+    /* Si la tarjeta llega bajo un cursor quieto (al cargar o al mover el carrusel) no hay «pointerenter»: vale el primer movimiento */
+    c.addEventListener('pointermove', entrar);
     c.addEventListener('pointerleave', function () {
       dentro = false;
       c.classList.remove('is-vid');
@@ -314,6 +355,64 @@
     var qs = $$('[data-wa-q]', chat), as = $$('[data-wa-a]', chat), hola = $('[data-wa-hola]', chat), fin = $('[data-wa-fin]', chat), tip = $('[data-wa-typing]', chat);
     var menu = $('[data-wa-menu]', chat), menuT = $('[data-wa-menu-t]', chat), ops = $('[data-wa-ops]', chat), pista = $('[data-wa-hint]', chat), pistaBase = pista ? pista.textContent : '';
     var cola = [], ocupado = false, hechas = 0, saludado = false, K = reduce ? 0 : 1;
+    /* En móvil (menos de 700 px) el teléfono se cambia por un bloque sencillo (estilo.css, «FAQ en móvil»): las mismas
+       preguntas y respuestas del chat, en fichas que se abren al tocarlas, y al final las dos formas de seguir hablando.
+       Se monta a partir de la conversación, así el texto está escrito una sola vez */
+    (function () {
+      if (!qs.length || qs.length !== as.length || !zona.classList.contains('waq')) return;
+      var caja = document.createElement('div'), fichas = [];
+      caja.className = 'fq';
+      /* «a<br>• b<br>• c<br><br>d» pasa a párrafo, lista y párrafo */
+      function formato(html) {
+        var out = '', lista = '', tipo = '';
+        function cierra() { if (lista) { out += '<' + tipo + '>' + lista + '</' + tipo + '>'; lista = ''; } }
+        html.split(/<br\s*\/?>/i).forEach(function (l) {
+          l = l.replace(/^\s+|\s+$/g, '');
+          var m = /^(?:•|\d+\.)\s*/.exec(l);
+          if (!l) { cierra(); return; }
+          if (m) {
+            var t = l.charAt(0) === '•' ? 'ul' : 'ol';
+            if (lista && t !== tipo) cierra();
+            tipo = t;
+            lista += '<li>' + l.slice(m[0].length) + '</li>';
+          } else { cierra(); out += '<p>' + l + '</p>'; }
+        });
+        cierra();
+        return out;
+      }
+      function abrir(i) {
+        fichas.forEach(function (f, k) {
+          f.it.classList.toggle('is-ab', k === i);
+          f.b.setAttribute('aria-expanded', k === i ? 'true' : 'false');
+        });
+        /* Si al cerrarse la de arriba la pregunta tocada se ha ido bajo la cabecera, se trae a la vista */
+        if (i >= 0) setTimeout(function () {
+          if (fichas[i].b.getBoundingClientRect().top < 76) fichas[i].it.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+        }, reduce ? 0 : 520);
+      }
+      qs.forEach(function (q, i) {
+        var it = document.createElement('div'), r = $('p', as[i]).cloneNode(true), hora = $('.wa__t', r);
+        if (hora) r.removeChild(hora);
+        it.className = 'fq__i';
+        it.innerHTML = '<h3 class="fq__h"><button class="fq__b" type="button" id="fq-b' + i + '" aria-controls="fq-p' + i + '" aria-expanded="false"><span></span><i class="fq__x" aria-hidden="true"><svg class="ic"><use href="#i-mas"/></svg></i></button></h3>' +
+          '<div class="fq__p" id="fq-p' + i + '" role="region" aria-labelledby="fq-b' + i + '"><div class="fq__in"><div class="fq__r">' + formato(r.innerHTML) + '</div></div></div>';
+        $('.fq__b span', it).textContent = $('p', q).textContent;
+        var b = $('.fq__b', it);
+        b.addEventListener('click', function () { abrir(it.classList.contains('is-ab') ? -1 : i); });
+        fichas.push({ it: it, b: b });
+        caja.appendChild(it);
+      });
+      if (fin) {
+        var cierre = document.createElement('div'), acts = $('.wa__acts', fin);
+        cierre.className = 'fq__fin';
+        cierre.innerHTML = '<p class="fq__ft">' + $('p', fin).innerHTML + '</p>' + (acts ? '<div class="fq__acts">' + acts.innerHTML + '</div>' : '');
+        caja.appendChild(cierre);
+      }
+      abrir(0);
+      zona.insertBefore(caja, chat);
+      zona.classList.add('waq--fq');
+    })();
+
     var TICK = '<svg viewBox="0 0 20 13" aria-hidden="true"><path d="M1 7l4 4.500L13.500 1.500M8.500 10.200l1.300 1.300L18.500 1.500"/></svg>';
     function hora() { var d = new Date(); return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
     /* Baja la conversación; con «ancla», deja a la vista el principio de ese mensaje (para leer la respuesta desde arriba) */
@@ -796,6 +895,8 @@
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ancho = window.matchMedia('(min-width: 1000px)');
+  /* Por debajo de 720 px cada razón es un desplegable: se ve su título y, al tocarlo, su texto y su vista (.pq--m, .is-ab) */
+  var chico = window.matchMedia('(max-width: 719px)'), abierto = 0;
   var SALIDA = 700;   /* ms que la vista anterior sigue entera debajo de la nueva (el fundido dura 600) */
   var vivo = false, tocado = false, visto = false, turno = 0, relojes = [];
 
@@ -820,6 +921,17 @@
     });
   }
 
+  /* Móvil: se abre la razón i y se cierran las demás; tocar la abierta la cierra */
+  function abrirM(i) {
+    abierto = i;
+    var m = chico.matches;
+    items.forEach(function (it, k) {
+      it.classList.toggle('is-ab', m && k === i);
+      if (m) btns[k].setAttribute('aria-expanded', k === i ? 'true' : 'false');
+      else btns[k].removeAttribute('aria-expanded');
+    });
+  }
+
   /* Alguien interviene: se acaba la rotación automática */
   function tocar(i) {
     if (!vivo) return;
@@ -835,8 +947,14 @@
     pq.classList.remove('pq--mov');
     btns.forEach(function (b) {
       if (vivo) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); }
-      else { b.removeAttribute('role'); b.removeAttribute('tabindex'); b.removeAttribute('aria-current'); }
+      else {
+        b.removeAttribute('aria-current');
+        if (chico.matches) { b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0'); }
+        else { b.removeAttribute('role'); b.removeAttribute('tabindex'); }
+      }
     });
+    pq.classList.toggle('pq--m', chico.matches);
+    abrirM(abierto);
     pq.classList.toggle('pq--en', vivo && vistas[0].classList.contains('is-en'));
     vistas.forEach(function (v, k) {
       if (vivo && k !== turno) retirar(k, true);
@@ -856,14 +974,21 @@
     if (!vivo || i === turno) vistas[i].classList.add('is-on');
   }
 
+  function tocarM(i) {
+    abrirM(abierto === i ? -1 : i);
+    /* Si al cerrarse la de arriba el título tocado se ha ido bajo la cabecera, se trae a la vista */
+    if (abierto === i) setTimeout(function () {
+      if (filas[i].getBoundingClientRect().top < 76) items[i].scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    }, reduce ? 0 : 560);
+  }
   filas.forEach(function (f, i) {
     f.addEventListener('mouseenter', function () { tocar(i); });
-    f.addEventListener('click', function () { tocar(i); });
+    f.addEventListener('click', function () { if (chico.matches) tocarM(i); else tocar(i); });
     btns[i].addEventListener('focus', function () { tocar(i); });
     btns[i].addEventListener('keydown', function (e) {
-      if (!vivo || (e.key !== 'Enter' && e.key !== ' ')) return;
+      if ((!vivo && !chico.matches) || (e.key !== 'Enter' && e.key !== ' ')) return;
       e.preventDefault();
-      tocar(i);
+      if (chico.matches) tocarM(i); else tocar(i);
     });
   });
 
@@ -882,6 +1007,8 @@
   if (!reduce) pq.classList.add('pq--auto');
   modo();
   if (ancho.addEventListener) ancho.addEventListener('change', modo);
+  if (chico.addEventListener) chico.addEventListener('change', modo);
+  else if (chico.addListener) chico.addListener(modo);
   else if (ancho.addListener) ancho.addListener(modo);
 
   /* Se mira el panel (no el escenario entero): su entrada tiene que verse, no ocurrir bajo el borde de la pantalla */
@@ -983,16 +1110,25 @@
       if (vivo) rafI = requestAnimationFrame(mover);
     };
     var pide = function () { if (!rafI) rafI = requestAnimationFrame(mover); };
+    /* Solo se deja atraer el botón más cercano al cursor, y menos de lo que mide el hueco entre botones (10 px):
+       antes, con el cursor entre dos, se atraían los dos y se montaban uno sobre otro */
+    var soltar = function () { ims.forEach(function (m) { m.tx = m.ty = 0; }); pide(); };
     zona.addEventListener('pointermove', function (ev) {
+      var mejor = null, dMejor = 1e9;
       ims.forEach(function (m) {
         var r = m.el.getBoundingClientRect(), dx = ev.clientX - (r.left - m.x + r.width / 2), dy = ev.clientY - (r.top - m.y + r.height / 2);
-        var cerca = Math.abs(dx) < r.width / 2 + 56 && Math.abs(dy) < r.height / 2 + 56;
-        m.tx = cerca ? entre(dx * .2, -18, 18) : 0;
-        m.ty = cerca ? entre(dy * .32, -12, 12) : 0;
+        var fx = Math.max(0, Math.abs(dx) - r.width / 2), fy = Math.max(0, Math.abs(dy) - r.height / 2), d = fx + fy;
+        m.tx = m.ty = 0;
+        if (fx < 56 && fy < 56 && d < dMejor) { dMejor = d; mejor = { m: m, dx: dx, dy: dy }; }
       });
+      if (mejor) { mejor.m.tx = entre(mejor.dx * .12, -8, 8); mejor.m.ty = entre(mejor.dy * .32, -10, 10); }
       pide();
     });
-    zona.addEventListener('pointerleave', function () { ims.forEach(function (m) { m.tx = m.ty = 0; }); pide(); });
+    zona.addEventListener('pointerleave', soltar);
+    /* Al desplazar la página con la rueda o al salir de la ventana no hay pointerleave: se sueltan igualmente */
+    window.addEventListener('scroll', soltar, { passive: true });
+    window.addEventListener('blur', soltar);
+    document.addEventListener('pointerleave', soltar);
   }
 })();
 

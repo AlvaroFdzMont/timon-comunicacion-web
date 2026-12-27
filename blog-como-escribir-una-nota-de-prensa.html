@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#0c0d0f">
 <link rel="icon" href="assets/img/icono.png">
 <link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilo.min.css?v=261227e">
+<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228a">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://timoncomunicacion.com/blog/como-escribir-una-nota-de-prensa/#articulo","headline":"Cómo escribir una nota de prensa que los medios quieran publicar","description":"Titular, entradilla, cuerpo y datos de contacto: la estructura de una nota de prensa y los errores que hacen que acabe en la papelera.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"es","image":"https://timoncomunicacion.com/assets/img/s-noticias.webp","mainEntityOfPage":"https://timoncomunicacion.com/blog/como-escribir-una-nota-de-prensa/","author":{"@id":"https://timoncomunicacion.com/#organizacion"},"publisher":{"@id":"https://timoncomunicacion.com/#organizacion"},"articleSection":"Noticias"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://timoncomunicacion.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://timoncomunicacion.com/blog/"},{"@type":"ListItem","position":3,"name":"Cómo escribir una nota de prensa que los medios quieran publicar"}]}]}
@@ -161,17 +161,37 @@
   </div>
 </header>
 <div class="mm" id="mm">
-  <!-- Menú móvil de fichas (mezcla 04 de lab-menus-mix.html). Las fotos llevan data-src: main.js las pide al abrir el menú por primera vez -->
-  <nav class="mm__g" aria-label="Menú móvil">
-    <a class="mm__t mm__t--f mm__t--a" style="--i:0" href="que-hacemos.html"><img data-src="assets/img/s-video.webp" alt=""><svg class="ic mm__fl" aria-hidden="true"><use href="#i-flecha"/></svg>Servicios<small>Noticias, artículos, redes, vídeo, eventos y web</small></a>
-    <a class="mm__t mm__t--f" style="--i:1" href="que-ofrecemos.html"><img data-src="assets/img/manos.webp" alt="">Método y precios</a>
-    <a class="mm__t mm__t--f" style="--i:2" href="blog.html"><img data-src="assets/img/s-noticias.webp" alt="">Blog</a>
-    <a class="mm__t mm__t--f mm__t--w" style="--i:3" href="contacto.html"><img data-src="assets/img/bahia-700.webp" alt=""><svg class="ic mm__fl" aria-hidden="true"><use href="#i-flecha"/></svg>Contacto</a>
-    <a class="mm__t mm__t--q" style="--i:4" href="tel:+34615872349"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>615 87 23 49</a>
-    <a class="mm__t mm__t--q" style="--i:5" href="https://wa.me/34615872349" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
-  </nav>
-  <a class="btn btn--cta btn--full" href="contacto.html">Pide tu plan a medida <span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+  <!-- Menú móvil (el 05 de lab-menus-10.html con el desplegable 05 de lab-menus-05.html): la página (#pag) gira y se aparta
+       a la derecha y el menú queda detrás. Las miniaturas llevan data-src: main.js las pide al abrir el menú por primera vez -->
+  <div class="mm__col">
+    <nav class="mm__l" aria-label="Menú móvil">
+      <div class="mm__e" style="--i:0">
+        <button class="mm__b" id="mm-serv" type="button" aria-expanded="false" aria-controls="mm-sub">Servicios<sup aria-hidden="true">6</sup><span class="mm__x"><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></span></button>
+        <div class="mm__p" id="mm-sub"><div class="mm__in"><div class="mm__s">
+          <a style="--k:0" href="noticias-y-comunicados.html"><img data-src="assets/img/s-noticias.webp" alt="" width="38" height="38"><span>Noticias y comunicados</span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a style="--k:1" href="articulos-y-entrevistas.html"><img data-src="assets/img/s-entrevistas.webp" alt="" width="38" height="38"><span>Artículos y entrevistas</span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a style="--k:2" href="redes-sociales.html"><img data-src="assets/img/s-redes.webp" alt="" width="38" height="38"><span>Redes sociales</span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a style="--k:3" href="video-marketing.html"><img data-src="assets/img/s-video.webp" alt="" width="38" height="38"><span>Vídeo marketing</span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a style="--k:4" href="cobertura-de-eventos.html"><img data-src="assets/img/s-eventos.webp" alt="" width="38" height="38"><span>Cobertura de eventos</span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a style="--k:5" href="web-y-newsletters.html"><img data-src="assets/img/s-web.webp" alt="" width="38" height="38"><span>Web y newsletters</span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <a class="mm__todos" style="--k:6" href="que-hacemos.html"><span>Ver todos los servicios</span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        </div></div></div>
+      </div>
+      <a class="mm__a mm__e" style="--i:1" href="que-ofrecemos.html">Método y precios</a>
+      <a class="mm__a mm__e" style="--i:2" href="blog.html">Blog</a>
+      <a class="mm__a mm__e" style="--i:3" href="contacto.html">Contacto</a>
+    </nav>
+    <div class="mm__fin">
+      <a class="mm__c mm__e" style="--i:4" href="tel:+34615872349"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>615 87 23 49</a>
+      <a class="mm__c mm__e" style="--i:5" href="https://wa.me/34615872349" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="mm__cta mm__e" style="--i:6" href="contacto.html" data-al-form>Pide tu plan a medida<svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </div>
+  </div>
+  <!-- La parte de la pantalla que ocupa la página apartada: tocarla cierra el menú -->
+  <button class="mm__pag" type="button" tabindex="-1" aria-label="Cerrar el menú"></button>
 </div>
+<!-- Envoltorio de la página (contenido y pie): es lo que el menú móvil gira y aparta. Se cierra en pie.html, tras el pie -->
+<div class="pag" id="pag">
 <!-- /cabecera -->
 
 <main id="contenido">
@@ -311,6 +331,7 @@
     </div>
   </div>
 </footer>
+</div><!-- /pag -->
 <!-- Ventana del formulario por pasos: la abren todos los botones «Pide tu plan» (sin JavaScript van a contacto.html) -->
 <dialog class="pop" id="pop" aria-labelledby="pop-t">
   <div class="pop__card">
@@ -437,6 +458,6 @@
   <a class="mbar__b mbar__b--cta" href="contacto.html" data-al-form><span>Pide tu plan</span><span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
 </nav>
 <!-- /pie -->
-<script src="assets/js/main.js?v=261227e" defer></script>
+<script src="assets/js/main.js?v=261228a" defer></script>
 </body>
 </html>
