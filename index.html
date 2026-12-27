@@ -19,8 +19,8 @@
 <link rel="icon" href="assets/img/icono.png">
 <link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-inicio-1920.webp" imagesrcset="assets/img/hero-inicio-1280.webp 1280w, assets/img/hero-inicio-1920.webp 1920w" imagesizes="100vw" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228g">
-<link rel="stylesheet" href="assets/css/servicios.min.css?v=261228g">
+<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228h">
+<link rel="stylesheet" href="assets/css/servicios.min.css?v=261228h">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -307,24 +307,14 @@
   <!-- Con quién trabajamos: sustituye a los logos de clientes, que no hay publicados -->
   <section class="sec dark whoband" aria-labelledby="who-t">
     <div class="wrap">
-      <!-- Cabecera a dos columnas (titular, flechas y avance · texto, cifras y botón) y carrusel de tarjetas con foto -->
+      <!-- Cabecera limpia (titular · una frase), carrusel de tarjetas con foto y, debajo, el botón y las flechas.
+           Las cifras +20 y +10 no se repiten aquí: ya están en la portada y en «El punto de partida» -->
       <div class="wc__head">
         <div class="wc__l">
           <p class="eyebrow rv">Con quién trabajamos</p>
           <h2 class="h2 rv" id="who-t">Comunicación para quienes mueven el puerto</h2>
-          <div class="wc__nav rv">
-            <button class="wc__btn" type="button" data-wc="-1" aria-label="Sectores anteriores" disabled><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
-            <button class="wc__btn" type="button" data-wc="1" aria-label="Sectores siguientes"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
-          </div>
         </div>
-        <div class="wc__r rv">
-          <p class="txt">Más de una década ofreciendo nuestros servicios a empresas y colectivos del ámbito marítimo y portuario, y también a pymes de otros sectores.</p>
-          <ul class="wc__nums">
-            <li><b data-count="20" data-pre="+">+20</b><span>empresas del sector logístico y portuario</span></li>
-            <li><b data-count="10" data-pre="+">+10</b><span>años gestionando comunicación externa e interna</span></li>
-          </ul>
-          <a class="btn btn--cta" href="contacto.html" data-al-form>¿Y tu empresa? Cuéntanos tu caso <span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
-        </div>
+        <p class="txt wc__intro rv">Más de una década ofreciendo nuestros servicios a empresas y colectivos del ámbito marítimo y portuario, y también a pymes de otros sectores.</p>
       </div>
       <ul class="wc rv" data-wc-track>
         <li class="wc__c" data-vid="assets/video/sectores/navieras.mp4" data-vid-pos="50% 100%"><img src="assets/img/puerto-buque.webp" width="640" height="478" alt="Buque portacontenedores atracado al atardecer" loading="lazy" decoding="async"><p class="wc__top"><span class="wc__ic"><svg class="ic" aria-hidden="true"><use href="#i-buque"/></svg></span></p><div class="wc__b"><p class="wc__k">Sector marítimo</p><h3 class="wc__t">Navieras</h3><p class="wc__d">Noticias, redes y vídeo para dar a conocer tu actividad dentro y fuera del puerto.</p></div></li>
@@ -335,6 +325,13 @@
         <li class="wc__c" data-vid="assets/video/sectores/sindicatos.mp4"><img src="assets/img/s-eventos.webp" width="1000" height="666" alt="Público asistiendo a un congreso" loading="lazy" decoding="async"><p class="wc__top"><span class="wc__ic"><svg class="ic" aria-hidden="true"><use href="#i-megafono"/></svg></span></p><div class="wc__b"><p class="wc__k">Colectivos</p><h3 class="wc__t">Sindicatos</h3><p class="wc__d">Mensajes claros y eficaces para informar a tu colectivo.</p></div></li>
         <li class="wc__c" data-vid="assets/video/sectores/pymes.mp4"><img src="assets/img/equipo-1100.webp" width="1100" height="734" alt="Equipo de trabajo reunido alrededor de un portátil" loading="lazy" decoding="async" style="object-position:46% 50%"><p class="wc__top"><span class="wc__ic"><svg class="ic" aria-hidden="true"><use href="#i-tienda"/></svg></span></p><div class="wc__b"><p class="wc__k">También de otros sectores</p><h3 class="wc__t">Pymes</h3><p class="wc__d">Un plan a la medida de las necesidades y posibilidades de tu empresa.</p></div></li>
       </ul>
+      <div class="wc__foot rv">
+        <a class="btn btn--cta" href="contacto.html" data-al-form>¿Y tu empresa? Cuéntanos tu caso <span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+        <div class="wc__nav">
+        <button class="wc__btn" type="button" data-wc="-1" aria-label="Sectores anteriores" disabled><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        <button class="wc__btn" type="button" data-wc="1" aria-label="Sectores siguientes"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -471,7 +468,7 @@
         </li>
         <li class="met__p">
           <span class="met__n" aria-hidden="true">04</span>
-          <span class="met__r" aria-hidden="true"><i class="met__cola"></i><b class="met__pt"></b><span class="met__timon"><span class="met__casco"><svg class="met__barco" viewBox="0 0 56 32" aria-hidden="true"><path class="b1" d="M8 4h4v5H8z"/><path class="b2" d="M5 9h10v10H5z"/><path class="b3" d="M7.5 11.5h5V14h-5z"/><path class="b4" d="M18 13h7v6h-7zM34 13h7v6h-7zM26 7h7v6h-7z"/><path class="b5" d="M26 13h7v6h-7zM42 13h7v6h-7zM34 7h7v6h-7z"/><path class="b6" d="M18 7h7v6h-7z"/><path class="b0" d="M1 19h54l-6 9H6z"/></svg></span><i class="met__olas"></i></span></span>
+          <span class="met__r" aria-hidden="true"><i class="met__cola"></i><b class="met__pt"></b><span class="met__timon"><span class="met__casco"><svg class="met__barco" viewBox="0 0 96 48" aria-hidden="true"><path class="b8" d="M14 10.5V4.5M11 4.5h6M12.5 7.2h3M84 27v-8"/><path class="b4" d="M84 19l5 2-5 2z"/><path class="b0" d="M22 16h5.5v14H22z"/><path class="b4" d="M22 18.5h5.5v3H22z"/><path class="b2" d="M8 14h12.5v16H8zM6.5 10.5H22V14H6.5z"/><path class="b3" d="M8 11.6h12.5v1.3H8zM10 17h8.5v1.4H10zM10 21h8.5v1.4H10zM10 25h8.5v1.4H10z"/><path class="b4" d="M30 25h8v5h-8zM55.8 25h8v5h-8zM38.6 19.6h8v5h-8zM64.4 19.6h8v5h-8zM47.2 14.2h8v5h-8z"/><path class="b5" d="M47.2 25h8v5h-8zM30 19.6h8v5h-8zM55.8 14.2h8v5h-8z"/><path class="b6" d="M38.6 25h8v5h-8zM55.8 19.6h8v5h-8z"/><path class="b7" d="M64.4 25h8v5h-8zM47.2 19.6h8v5h-8zM38.6 14.2h8v5h-8z"/><path class="b0" d="M3 30h71l2-3h17l-7.6 13.4q-.9 1.6-2.9 1.6H10.5q-2.6 0-3.4-2.2z"/><path class="b1" d="M6.3 38h80.5l-1.4 2.4q-.9 1.6-2.9 1.6H10.5q-2.6 0-3.4-2.2z"/><path class="b9" d="M5.9 37h81.4l-.5 1H6.3z"/><circle class="b9" cx="86.6" cy="31.4" r="1"/></svg><i class="met__olas"></i></span></span></span>
           <svg class="ic met__ic" aria-hidden="true"><use href="#i-grafica"/></svg>
           <h3 class="met__t">Seguimiento</h3>
           <p class="met__d">Evaluamos resultados y ajustamos para mejorar.</p>
@@ -899,7 +896,7 @@
   <a class="mbar__b mbar__b--cta" href="contacto.html" data-al-form><span>Pide tu plan</span><span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
 </nav>
 <!-- /pie -->
-<script src="assets/js/main.js?v=261228g" defer></script>
-<script src="assets/js/servicios.pack.js?v=261228g" defer></script>
+<script src="assets/js/main.js?v=261228h" defer></script>
+<script src="assets/js/servicios.pack.js?v=261228h" defer></script>
 </body>
 </html>

@@ -1564,22 +1564,27 @@ html:has(.pop[open]) { overflow: hidden; }
    redonda; en la horizontal va suelto, con la línea como superficie del agua. Se mece y lleva olas bajo el casco */
 .met__timon { position: absolute; z-index: 2; left: 0; top: calc(var(--met-y) - var(--met-t) / 2); width: var(--met-t); height: var(--met-t); display: grid; place-items: center; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 4px var(--met-fondo), 0 0 0 5px rgba(26, 111, 214, .3); overflow: hidden; }
 .met--viva .met__timon { will-change: transform; }
-.met__casco { display: block; transition: transform .4s var(--ease); }
+.met__casco { position: relative; display: block; transition: transform .4s var(--ease); }
 .met__timon.is-popa .met__casco { transform: scaleX(-1); }
-.met__barco { display: block; width: 30px; height: auto; margin-top: -3px; overflow: visible; transform-origin: 50% 85%; }
+.met__barco { display: block; width: 34px; height: auto; margin-top: -2px; overflow: visible; transform-origin: 50% 85%; }
 .met__barco .b0 { fill: var(--ink); }
 .met__barco .b1, .met__barco .b4 { fill: var(--cta); }
-.met__barco .b2 { fill: #fff; stroke: var(--ink); stroke-width: 1; }
-.met__barco .b3 { fill: var(--ink); opacity: .75; }
+.met__barco .b2 { fill: #fff; stroke: var(--ink); stroke-width: .9; stroke-linejoin: round; }
+.met__barco .b3 { fill: var(--ink); opacity: .8; }
 .met__barco .b5 { fill: var(--blue-l); }
 .met__barco .b6 { fill: #3b4350; }
-.met__olas { position: absolute; left: 0; right: 0; bottom: 7px; height: 5px; overflow: hidden; pointer-events: none; }
+.met__barco .b7 { fill: #dfe6ee; }
+.met__barco .b8 { fill: none; stroke: var(--ink); stroke-width: 1; stroke-linecap: round; }
+.met__barco .b9 { fill: #fff; opacity: .92; }
+/* Olas bajo el casco: van dentro del casco para virar con él */
+.met__olas { position: absolute; left: -8%; right: -4%; top: 72%; height: 5px; overflow: hidden; pointer-events: none; }
 .met__olas::before { content: ""; position: absolute; left: 0; top: 0; width: calc(100% + 12px); height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5' viewBox='0 0 12 5'%3E%3Cpath d='M0 3q3-3.4 6 0t6 0' fill='none' stroke='%232793f2' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 12px 5px repeat-x; }
 .met--viva .met__barco { animation: met-mece 2.6s ease-in-out infinite alternate; }
 .met--viva .met__olas::before { animation: met-ola 1.1s linear infinite; }
 .met.is-off .met__barco, .met.is-off .met__olas::before { animation-play-state: paused; }
 @keyframes met-mece { from { transform: rotate(-2.6deg) translateY(.7px); } to { transform: rotate(2.6deg) translateY(-.9px); } }
 @keyframes met-ola { to { transform: translateX(-12px); } }
+@keyframes met-ola-g { to { transform: translateX(-14px); } }
 
 /* Móvil ancho: la ruta no se estira, para que el icono no quede lejos de su número */
 @media (max-width: 699px) {
@@ -1603,9 +1608,12 @@ html:has(.pop[open]) { overflow: hidden; }
   .met__r::before, .met__tz, .met__cola { left: calc(var(--met-pt) / 2); top: calc(50% - .5px); width: 100%; height: 1px; }
   .met__pt { left: calc(var(--met-pt) / 2); top: 50%; }
   /* Suelto sobre la línea: la línea de la ruta corta el casco por la flotación */
-  .met__timon { left: calc(var(--met-pt) / 2 - 35px); top: -10px; width: 70px; height: 40px; display: block; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
-  .met__barco { width: 70px; margin-top: 0; }
-  .met__olas { left: 2px; right: 2px; top: 30px; bottom: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+  .met__timon { left: calc(var(--met-pt) / 2 - 30px); top: -14px; width: 88px; height: 44px; display: block; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .met__barco { width: 88px; margin-top: 0; }
+  /* En ancho las olas se alargan por la popa: es la estela */
+  .met__olas { left: -26px; right: -3px; top: 73%; height: 6px; -webkit-mask: linear-gradient(90deg, transparent, #000 32%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 32%, #000 90%, transparent); }
+  .met__olas::before { background-size: 14px 6px; width: calc(100% + 14px); }
+  .met--viva .met__olas::before { animation-name: met-ola-g; }
   .met__cola { width: calc(100% - var(--met-pt) / 2); -webkit-mask: linear-gradient(90deg, #000 25%, transparent); mask: linear-gradient(90deg, #000 25%, transparent); }
   .met__cola::before { left: -10px; top: 0; width: calc(100% + 10px); height: 100%; background: repeating-linear-gradient(90deg, var(--met-gris) 0 4px, transparent 4px 10px); animation-name: met-deriva-h; }
   .met__ic { display: block; }
@@ -2257,3 +2265,16 @@ html.menu-open .burger { background: rgba(255, 255, 255, .13); }
 .fact__marcas--p i { width: 7px; height: 7px; }
 .fact__marcas--p::after { bottom: -4px; }
 @media (max-width: 759px) { .fact__marcas { gap: 4px; } .fact__marcas i { width: 3px; height: 15px; } .fact__marcas--p { gap: 5px; max-width: 105px; } .fact__marcas--p i { width: 6px; height: 6px; } }
+
+/* «Con quién trabajamos», más limpia: arriba solo el titular y una frase; debajo del carrusel, el botón y las flechas.
+   Las cifras salen de aquí (se repetían por tercera vez) (28/12/2026) */
+.wc__head { gap: 14px; margin-bottom: 28px; }
+.wc__intro { max-width: 30em; font-size: clamp(16px, 1.3vw, 18px); }
+.wc__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
+.wc__foot .wc__nav { margin: 0; padding: 0; align-self: auto; }
+@media (min-width: 900px) {
+  .wc__head { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: end; gap: 56px; margin-bottom: 40px; }
+  .wc__l { grid-template-rows: none; align-content: start; }
+  .wc__intro { justify-self: end; padding-bottom: 8px; }
+  .wc__foot { margin-top: 28px; }
+}
