@@ -155,3 +155,7 @@
 /* La tarjeta fija su color de texto: en una sección oscura (precios, agencia en Algeciras) heredaba el claro y el titular no se leía */
 .sx__c, .dark .sx__c { color: var(--ink); }
 .dark .sx__t, .dark .sx__t a { color: var(--ink); }
+
+/* La tarjeta de la página en la que se está, dentro del bloque completo de servicios */
+.sx__c--aqui { box-shadow: 0 0 0 2px var(--cta), 0 22px 38px -26px rgba(12, 13, 15, .34); }
+.sx__c--aqui .sx__go { visibility: hidden; }

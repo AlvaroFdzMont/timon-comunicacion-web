@@ -312,6 +312,8 @@
     var wcPaso = function () { var c = $('.wc__c', wc); return c ? c.getBoundingClientRect().width + 8 : 310; };
     var wcPintar = function () {
       var max = wc.scrollWidth - wc.clientWidth - 2;
+      /* Si caben todas las tarjetas, las flechas sobran */
+      if (wcb[0].parentNode) wcb[0].parentNode.classList.toggle('is-quieta', max <= 0);
       wcb.forEach(function (b) { b.disabled = b.getAttribute('data-wc') < 0 ? wc.scrollLeft <= 2 : wc.scrollLeft >= max; });
       /* Última tarjeta que se ve entera */
       var ult = Math.max(1, Math.min(wcTotal, Math.floor((wc.scrollLeft + wc.clientWidth - parseFloat(getComputedStyle(wc).paddingLeft) + 8) / wcPaso())));

@@ -3062,3 +3062,26 @@ main .dark .split .txt a:not([class]) { color: var(--light); }
 .mega--s .mega__panel { width: min(880px, calc(100vw - 48px)); }
 .mega__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .mega__grid--3 .mega__pic { align-content: start; }
+
+/* ===== Bloques de las interiores con la identidad de la portada (dic. 2026) ===== */
+/* Carrusel de sectores fuera de la portada: la franja solo lleva el botón; las flechas se van si caben todas las tarjetas */
+.wc__tira--solo { display: flex; justify-content: flex-start; }
+@media (min-width: 900px) { .wc__tira--solo { justify-content: flex-end; } }
+.wc__nav.is-quieta { visibility: hidden; }
+/* Preguntas frecuentes de las interiores: mismos dos bloques que en la portada, con titulares más largos */
+.waq--int .waq__l .h2 { max-width: 13em; text-wrap: balance; }
+.post + .post-faq { padding-top: calc(var(--sec) * .6); }
+/* Fichas numeradas: la tarjeta blanca de los servicios, el número fino y el punto de la ruta del barco */
+.tiles .tile { position: relative; isolation: isolate; overflow: hidden; gap: 10px; min-height: 0; padding: 26px 26px 30px; border-radius: 24px; background: var(--white); color: var(--ink); box-shadow: 0 1px 1px rgba(12, 13, 15, .05), 0 22px 38px -26px rgba(12, 13, 15, .34); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.tiles .tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(rgba(26, 111, 214, .16) 1px, transparent 1.4px) 0 0 / 14px 14px; -webkit-mask: radial-gradient(75% 62% at 100% 0, #000, transparent 70%); mask: radial-gradient(75% 62% at 100% 0, #000, transparent 70%); pointer-events: none; }
+.tiles .tile__n { position: relative; display: block; align-self: stretch; margin: 0 0 16px; padding-bottom: 24px; font: 300 46px/1 var(--num); letter-spacing: -.045em; color: var(--ink); transition: color .3s; }
+.tiles .tile__n::before { content: ""; position: absolute; left: 0; right: -26px; bottom: 4px; height: 1px; background: var(--line); }
+.tiles .tile__n::after { content: ""; position: absolute; left: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--cta); box-shadow: 0 0 0 4px rgba(26, 111, 214, .14); transition: transform .5s var(--ease); }
+.tiles .tile p { color: var(--ink-2); }
+@media (hover: hover) {
+  .tiles .tile:hover { background: var(--white); color: var(--ink); transform: translateY(-4px); box-shadow: 0 1px 1px rgba(12, 13, 15, .05), 0 30px 46px -26px rgba(12, 13, 15, .42); }
+  .tiles .tile:hover .tile__n { color: var(--cta); }
+  .tiles .tile:hover .tile__n::after { transform: translateX(46px) scale(1.15); }
+  .tiles .tile:hover p { color: var(--ink-2); }
+}
+@media (prefers-reduced-motion: reduce) { .tiles .tile, .tiles .tile__n::after { transition: none; } }
