@@ -2266,15 +2266,27 @@ html.menu-open .burger { background: rgba(255, 255, 255, .13); }
 .fact__marcas--p::after { bottom: -4px; }
 @media (max-width: 759px) { .fact__marcas { gap: 4px; } .fact__marcas i { width: 3px; height: 15px; } .fact__marcas--p { gap: 5px; max-width: 105px; } .fact__marcas--p i { width: 6px; height: 6px; } }
 
-/* «Con quién trabajamos», más limpia: arriba solo el titular y una frase; debajo del carrusel, el botón y las flechas.
-   Las cifras salen de aquí (se repetían por tercera vez) (28/12/2026) */
+/* «Con quién trabajamos», ordenada en filas: titular · frase; debajo, una franja con las dos cifras a la izquierda y
+   el botón a la derecha; luego el carrusel y, bajo él, las flechas (28/12/2026) */
 .wc__head { gap: 14px; margin-bottom: 28px; }
 .wc__intro { max-width: 30em; font-size: clamp(16px, 1.3vw, 18px); }
-.wc__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
-.wc__foot .wc__nav { margin: 0; padding: 0; align-self: auto; }
+.wc__tira { display: grid; gap: 20px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--dline); }
+.wc__tira .wc__nums { max-width: none; border-top: 0; }
+.wc__tira .wc__nums li { gap: 8px; padding: 0 16px 0 0; }
+.wc__tira .wc__nums li + li { padding-left: 18px; }
+.wc__tira .wc__nums b { font-size: clamp(38px, 3.6vw, 52px); }
+.wc__tira .btn { justify-self: start; }
+.wc ~ .wc__nav { justify-content: flex-end; margin-top: 20px; padding: 0; align-self: auto; }
+@media (min-width: 700px) {
+  .wc__tira { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+  .wc__tira .wc__nums { display: flex; width: auto; }
+  .wc__tira .wc__nums li { display: flex; align-items: center; gap: 14px; padding: 2px 28px 2px 0; }
+  .wc__tira .wc__nums li + li { padding-left: 28px; }
+  .wc__tira .wc__nums span { max-width: 11.5em; }
+}
 @media (min-width: 900px) {
-  .wc__head { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: end; gap: 56px; margin-bottom: 40px; }
+  .wc__head { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: end; gap: 28px 56px; margin-bottom: 40px; }
   .wc__l { grid-template-rows: none; align-content: start; }
   .wc__intro { justify-self: end; padding-bottom: 8px; }
-  .wc__foot { margin-top: 28px; }
+  .wc__tira { grid-column: 1 / -1; margin-top: 0; padding-top: 24px; }
 }
