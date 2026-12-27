@@ -1,0 +1,74 @@
+Fotos de assets/img/f/ (banco para las paginas interiores)
+
+Fuente: Pexels (https://www.pexels.com). Licencia de Pexels: uso gratuito, tambien comercial, sin atribucion obligatoria
+(https://www.pexels.com/license/). Descargadas el 27/12/2026 en WebP, a 1400 y 700 px de ancho.
+No se pueden revender tal cual ni usar de forma que las personas que aparecen parezcan avalar la marca.
+Son fotos de banco: ninguna es de Timon, de sus clientes ni del puerto de Algeciras salvo donde se indica el lugar.
+
+Archivo (NOMBRE-1400.webp y NOMBRE-700.webp) | Pagina de la foto en Pexels | Que se ve
+
+contenedores-en-muelle | https://www.pexels.com/photo/14020705/ | Contenedores apilados en el muelle de una terminal portuaria
+puerto-contenedores-y-gruas | https://www.pexels.com/photo/13025947/ | Terminal de contenedores con grúas pórtico vista desde el aire
+contenedores-cenital | https://www.pexels.com/photo/4570835/ | Patio de contenedores visto desde arriba
+contenedores-apilados | https://www.pexels.com/photo/15346128/ | Contenedores de colores apilados en una terminal
+buque-en-puerto | https://www.pexels.com/photo/12841119/ | Buque portacontenedores atracado en un puerto
+gruas-cargando | https://www.pexels.com/photo/24702864/ | Grúas pórtico cargando contenedores en un buque
+puerto-atardecer | https://www.pexels.com/photo/14126934/ | Grúas de un puerto al atardecer
+muelle-atardecer | https://www.pexels.com/photo/33587048/ | Muelle de carga con grúas a la caída del sol
+buque-atracado-noche | https://www.pexels.com/photo/26100273/ | Buque atracado en una terminal iluminada de noche
+gruas-hora-azul | https://www.pexels.com/photo/5833649/ | Grúas portuarias iluminadas al anochecer
+entrevista-reportera | https://www.pexels.com/photo/7859553/ | Una periodista entrevista a una mujer con un micrófono
+estudio-radio | https://www.pexels.com/photo/6878169/ | Micrófono en un estudio de radio
+equipo-portatil | https://www.pexels.com/photo/3860809/ | Dos personas revisan un texto delante de un portátil
+oficina-equipo | https://www.pexels.com/photo/7792836/ | Equipo de trabajo reunido en una oficina
+mesa-de-trabajo | https://www.pexels.com/photo/6147022/ | Mesa de trabajo con portátil, cuaderno y documentos
+equipo-con-portatiles | https://www.pexels.com/photo/7698822/ | Varias personas trabajan con sus portátiles en una mesa compartida
+trabajo-en-oficina | https://www.pexels.com/photo/8117407/ | Personas trabajando en una oficina luminosa
+reunion-oficina | https://www.pexels.com/photo/7653569/ | Reunión de trabajo alrededor de una mesa
+camion-autopista | https://www.pexels.com/photo/39000647/ | Camión circulando por una autopista
+camion-cabina | https://www.pexels.com/photo/10963747/ | Camión blanco con su conductor en la cabina
+camion-carretera | https://www.pexels.com/photo/16706765/ | Camión en una carretera entre montañas
+almacen-pasillo | https://www.pexels.com/photo/4487383/ | Pasillo de un almacén logístico con estanterías altas
+almacen-carretilla | https://www.pexels.com/photo/36398150/ | Carretilla elevadora moviendo palés en un almacén
+almacen-cajas | https://www.pexels.com/photo/10834810/ | Cajas apiladas en las estanterías de un almacén
+prensa-declaraciones | https://www.pexels.com/photo/6950232/ | Un portavoz atiende a los micrófonos de varios periodistas
+prensa-entrevista | https://www.pexels.com/photo/6950229/ | Periodistas con micrófonos y grabadoras durante unas declaraciones
+periodicos | https://www.pexels.com/photo/5505718/ | Periódicos apilados
+periodicos-pila | https://www.pexels.com/photo/3866816/ | Pila de periódicos sobre una mesa
+feria-pabellon | https://www.pexels.com/photo/35138560/ | Pabellón de una feria profesional con expositores y visitantes
+feria-cenital | https://www.pexels.com/photo/37503303/ | Vista desde arriba de los expositores de una feria
+video-camara | https://www.pexels.com/photo/13811053/ | Cámara de vídeo profesional durante una grabación
+video-evento | https://www.pexels.com/photo/15143119/ | Operador de cámara grabando un acto
+terminal-camion | https://www.pexels.com/photo/38305348/ | Camión entre contenedores en una terminal portuaria
+terminal-patio | https://www.pexels.com/photo/28438331/ | Patio de una terminal de contenedores con maquinaria
+puerto-camiones-cenital | https://www.pexels.com/photo/13766346/ | Camiones y contenedores en un puerto, vistos desde el aire
+publico-congreso | https://www.pexels.com/photo/26202153/ | Público sentado en un congreso profesional
+publico-ponencia | https://www.pexels.com/photo/9275222/ | Asistentes escuchan una ponencia
+auditorio | https://www.pexels.com/photo/20733081/ | Auditorio lleno durante una jornada
+jornada-asistentes | https://www.pexels.com/photo/8761524/ | Asistentes a una jornada profesional toman notas
+bahia-gibraltar | https://www.pexels.com/photo/40401363/ | Buques fondeados en la bahía de Algeciras, vista aérea
+estrecho-tarifa | https://www.pexels.com/photo/31833424/ | El estrecho de Gibraltar con la costa africana al fondo
+campo-de-gibraltar | https://www.pexels.com/photo/8160834/ | El Peñón y la bahía vistos desde las sierras del Campo de Gibraltar
+bahia-buques | https://www.pexels.com/photo/34681508/ | Buques mercantes en una bahía
+bandera-ue | https://www.pexels.com/photo/12541596/ | Bandera de la Unión Europea
+estibador-contenedores | https://www.pexels.com/photo/28438355/ | Trabajador portuario junto a contenedores
+amarre | https://www.pexels.com/photo/38739420/ | Cabo de amarre de un buque en un noray
+portatil-correo | https://www.pexels.com/photo/7821760/ | Persona revisando el correo en un portátil
+portatil-tecleando | https://www.pexels.com/photo/5386485/ | Manos escribiendo en el teclado de un portátil
+movil-redes | https://www.pexels.com/photo/607812/ | Móvil con iconos de redes sociales en la pantalla
+movil-linkedin | https://www.pexels.com/photo/16450744/ | Persona consultando LinkedIn en el móvil
+conductor-camion | https://www.pexels.com/photo/6720527/ | Conductor al volante de un camión
+albaran-documentos | https://www.pexels.com/photo/6169647/ | Documentos y albaranes sobre una mesa
+pizarra-plan | https://www.pexels.com/photo/7693103/ | Equipo planificando con notas adhesivas en una pizarra
+pizarra-notas | https://www.pexels.com/photo/7869303/ | Notas adhesivas ordenadas en un tablero
+calendario-planificacion | https://www.pexels.com/photo/6172482/ | Calendario y agenda para planificar el mes
+fotografo-evento | https://www.pexels.com/photo/13521541/ | Fotógrafo trabajando durante un evento
+prensa-grafica | https://www.pexels.com/photo/32957317/ | Fotógrafos de prensa cubriendo un acto
+buque-mar | https://www.pexels.com/photo/37828492/ | Buque portacontenedores navegando
+buque-casco | https://www.pexels.com/photo/262353/ | Casco de un buque mercante visto desde el muelle
+buque-aereo | https://www.pexels.com/photo/3277769/ | Buque portacontenedores cargado, visto desde el aire
+llamada-crisis | https://www.pexels.com/photo/8428099/ | Persona atendiendo una llamada con gesto de preocupación
+ponente-escenario | https://www.pexels.com/photo/29708258/ | Ponente hablando en un escenario ante el público
+reachstacker-contenedores | https://www.pexels.com/photo/37464437/ | Máquina apiladora moviendo un contenedor en una terminal
+terminal-ferroviaria | https://www.pexels.com/photo/12464231/ | Contenedores sobre vagones en una terminal ferroviaria
+cuaderno-cafe | https://www.pexels.com/photo/414565/ | Cuaderno, bolígrafo y café sobre una mesa

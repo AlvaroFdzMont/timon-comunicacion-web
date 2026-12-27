@@ -1,0 +1,116 @@
+﻿PLANTILLA DE COMUNICADO DE CRISIS
+Timón Comunicación · timoncomunicacion.com
+
+CÓMO SE USA
+Rellena lo que va entre [CORCHETES]. Lo que va entre paréntesis son instrucciones: bórralas, junto con este bloque, antes de enviar.
+Hay tres textos: el primer comunicado, la actualización y el cierre. Tenlos guardados y a medio rellenar antes de necesitarlos: el día que hacen falta no hay tiempo de empezar de cero.
+Sirve para un accidente, una avería, un vertido, un incendio, un fallo informático, una paralización de la actividad o un conflicto laboral. No sustituye al asesoramiento jurídico ni a los avisos obligatorios a las autoridades.
+
+TRES REGLAS
+1. Solo hechos confirmados. Lo que no se sabe, se dice que no se sabe y cuándo se volverá a informar.
+2. Primero las personas, después la operativa y, al final, la empresa.
+3. Una sola versión: un portavoz, un texto aprobado y lo mismo para medios, plantilla, clientes y redes.
+
+ANTES DE REDACTAR, CONFIRMA
+- Qué ha pasado, dónde y a qué hora. Lo confirma: [quién, dentro de la empresa]
+- Si hay personas afectadas y cómo están. Lo confirma: [responsable de prevención o servicios de emergencia]
+- Qué servicios de emergencia o autoridades intervienen: [cuáles]
+- Qué parte de la actividad está parada y cuál funciona: [detalle]
+- Quién aprueba el texto: [nombre y cargo]. Quién es el portavoz: [nombre y cargo]
+- A qué hora se dará la siguiente información: [hora]
+
+==================================================
+
+1. PRIMER COMUNICADO
+(Objetivo: que salga en la primera hora, aunque sea corto. Cinco o seis frases.)
+
+COMUNICADO DE [EMPRESA]
+[Ciudad], [día] de [mes] de [año], [hora] h
+
+[Empresa] informa de que hoy, a las [hora] h, se ha producido [qué: descripción breve y sin calificativos] en [lugar exacto].
+
+(Personas. Elige una de las tres frases y borra las otras.)
+[No hay personas heridas.]
+[Como consecuencia, [número] personas han sido atendidas por [servicio] y [trasladadas a / dadas de alta en] [lugar]. La empresa está en contacto con ellas y con sus familias.]
+[En este momento no podemos confirmar si hay personas afectadas.]
+(No des nombres ni detalles médicos.)
+
+Desde el primer momento se ha activado [el plan de emergencia / el protocolo previsto] y trabajan en el lugar [servicios de emergencia, autoridad competente, equipos propios].
+
+[ACTIVIDAD: qué está interrumpido y qué sigue funcionando. Forma que funciona: «La actividad en [zona] está suspendida. El resto de [la terminal / el almacén / las rutas] opera con normalidad».]
+
+Las causas se están investigando y [Empresa] colabora con [autoridad]. Volveremos a informar a las [hora] h, o antes si hay novedades.
+
+Contacto para medios: [nombre] · [teléfono] · [correo]
+(Si esperas muchas llamadas de clientes o de familiares, da un teléfono distinto para ellos.)
+
+==================================================
+
+2. ACTUALIZACIÓN
+(Cada vez que cambie un hecho relevante y siempre a la hora que anunciaste, aunque no haya novedades.)
+
+ACTUALIZACIÓN [número] · [día] de [mes], [hora] h
+
+Sobre [el incidente] ocurrido [hoy / el día] en [lugar], [Empresa] informa de lo siguiente:
+
+- Personas: [situación actual, sin datos personales]
+- Situación: [controlada / en curso / en investigación]
+- Actividad: [qué se ha reanudado, qué sigue parado y hasta cuándo se prevé]
+- Clientes y proveedores: [qué tienen que hacer y a quién deben dirigirse]
+- Medidas adoptadas: [qué se ha hecho desde el comunicado anterior]
+
+(Si un dato anterior era inexacto, corrígelo de forma expresa: «En el comunicado de las [hora] h se indicó [dato]. El dato correcto es [dato]».)
+
+Próxima información: [hora o condición].
+Contacto para medios: [nombre] · [teléfono] · [correo]
+
+==================================================
+
+3. COMUNICADO DE CIERRE
+
+COMUNICADO DE [EMPRESA]
+[Ciudad], [día] de [mes] de [año], [hora] h
+
+[Empresa] informa de que [la actividad se ha restablecido por completo / la situación ha quedado resuelta] a las [hora] h del [día].
+
+[Balance en dos o tres frases: personas afectadas y cómo están, duración de la interrupción, alcance para los clientes.]
+
+[Qué se sabe de las causas y quién las investiga. Si todavía no hay conclusiones, se dice.]
+
+[Qué va a hacer la empresa: revisión, medidas y plazos. Solo compromisos que se vayan a cumplir.]
+
+[Agradecimiento concreto a quienes intervinieron: servicios de emergencia, plantilla, autoridad portuaria, clientes.]
+
+Contacto para medios: [nombre] · [teléfono] · [correo]
+
+==================================================
+
+VERSIONES CORTAS
+
+Para redes sociales
+[Empresa] informa: a las [hora] h se ha producido [qué] en [lugar]. [Situación de las personas]. [Estado de la actividad]. Próxima información a las [hora] h. Comunicado completo: [enlace]
+
+Para clientes
+Asunto: [Qué ha pasado] en [lugar]: situación a las [hora] h
+[Qué ha pasado, en una frase.] [Cómo afecta a su mercancía, a sus escalas o a sus entregas.] [Qué tiene que hacer y qué no.] Su contacto es [nombre], [teléfono]. Volveremos a escribirle a las [hora] h.
+
+Para la plantilla
+(Antes que a los medios o a la vez, nunca después.)
+[Qué ha pasado.] [Cómo están los compañeros afectados.] [Qué turnos o tareas cambian.] Si te pregunta un periodista, pásale este contacto: [nombre], [teléfono].
+
+==================================================
+
+LO QUE NO VA EN UN COMUNICADO
+- Causas sin confirmar, hipótesis o culpables.
+- Nombres, edades o datos médicos de las personas afectadas.
+- Cifras de daños o plazos de reapertura que no estén cerrados.
+- «Sin comentarios». Si de algo no se puede informar, se explica por qué.
+- Adjetivos para quitar importancia: «pequeño», «leve», «puntual».
+- Promesas que dependan de terceros.
+
+REPASO ANTES DE ENVIAR
+- Lleva fecha y hora, y cada dato tiene a alguien que lo confirma.
+- Lo ha aprobado [quien decide] y lo ha leído [asesoría jurídica].
+- La plantilla y los clientes afectados lo reciben antes que los medios o a la vez.
+- La web y los perfiles de la empresa dicen lo mismo, y las publicaciones programadas están en pausa.
+- Queda anotado a quién se envió y a qué hora.

@@ -6,14 +6,16 @@
   var nav = $('#nav'), burger = $('#burger'), mbar = $('#mbar');
 
   /* Página actual marcada en los menús */
-  var aqui = location.pathname.split('/').pop() || 'index.html';
+  var aqui = location.pathname.split('/').pop() || 'index.html', ruta = location.pathname.replace(/index\.html$/, '');
   $$('.nav__links a, .mm__a, .mm__s a').forEach(function (a) {
-    if (a.getAttribute('href') === aqui) a.setAttribute('aria-current', 'page');
+    var h = a.getAttribute('href') || '';
+    /* Vale para la maqueta (archivos sueltos: precios.html) y para el sitio exportado (carpetas: /precios/) */
+    if (h === aqui || (h.charAt(0) === '/' && h === ruta)) a.setAttribute('aria-current', 'page');
   });
 
   /* Menú móvil: la página (#pag) se recorta a lo que se ve, gira y se aparta, y el menú queda detrás (estilo.css, «Menú móvil»).
      Las miniaturas de los servicios no se piden hasta que se abre (o se toca el botón) por primera vez */
-  var mmFotos = false, mmT = 0, pag = $('#pag'), mmServ = $('#mm-serv');
+  var mmFotos = false, mmT = 0, pag = $('#pag'), mmBtns = $$('.mm__b');
   function fotosMenu() {
     if (mmFotos) return;
     mmFotos = true;
@@ -27,9 +29,15 @@
     doc.style.setProperty('--mh', h + 'px');
     doc.style.setProperty('--mb', Math.max(0, r.height - y - h) + 'px');
   }
-  function subMenu(si) {
-    doc.classList.toggle('menu-sub', si);
-    if (mmServ) mmServ.setAttribute('aria-expanded', si ? 'true' : 'false');
+  /* Desplegables del menú móvil (Servicios, Sectores): solo uno abierto a la vez. Sin botón, se cierran todos */
+  function subMenu(b) {
+    var abre = !!b && b.getAttribute('aria-expanded') !== 'true';
+    mmBtns.forEach(function (x) {
+      var si = abre && x === b;
+      x.setAttribute('aria-expanded', si ? 'true' : 'false');
+      x.parentNode.classList.toggle('is-sub', si);
+    });
+    doc.classList.toggle('menu-sub', abre);
   }
   function menu(abrir) {
     if (abrir === doc.classList.contains('menu-open')) return;
@@ -42,7 +50,7 @@
       var col = $('.mm__col');
       if (col) col.scrollTop = 0;
     } else {
-      subMenu(false);
+      subMenu(null);
       if (pag) pag.removeAttribute('inert');
       /* .menu-vivo se queda hasta que la página ha vuelto a su sitio */
       mmT = setTimeout(function () { doc.classList.remove('menu-vivo'); }, reduce ? 0 : 700);
@@ -60,7 +68,7 @@
       else if (doc.classList.contains('menu-open')) medidasMenu();
     });
     $$('.mm a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
-    if (mmServ) mmServ.addEventListener('click', function () { subMenu(!doc.classList.contains('menu-sub')); });
+    mmBtns.forEach(function (b) { b.addEventListener('click', function () { subMenu(b); }); });
     var mmPag = $('.mm__pag');
     if (mmPag) mmPag.addEventListener('click', function () { menu(false); });
   }
@@ -609,7 +617,7 @@
   })();
 
   /* Formulario por pasos: empresa, servicios, plan y contacto. Sirve igual para el de la página y el de la ventana. */
-  var CLAVES = ['noticias', 'entrevistas', 'redes', 'deo', 'eventos', 'newsletters'];
+  var CLAVES = ['notas', 'entrevistas', 'redes', 'deo', 'eventos', 'newsletters'];
   function montarPf(pf) {
     var pasos = $$('.pf__step', pf), segs = $$('.pf__seg li', pf), barra = $('.pf__bar i', pf), num = $('[data-pf-n]', pf);
     var err = $('.form__err', pf), sum = $('[data-pf-sum]', pf), i = 0, N = 4, saltaPlan = false;
@@ -703,6 +711,7 @@
     });
     /* Lo que ya se sabe por el botón pulsado: el plan (precios) o el servicio (páginas de servicio) */
     pf._pre = function (o) {
+      if (o.tipo) $$('[name="tipo"]', pf).forEach(function (r) { r.checked = r.value === o.tipo; });
       if (o.plan) { $$('[name="interes"]', pf).forEach(function (r) { r.checked = r.value === o.plan; }); saltaPlan = valor('interes').length > 0; }
       if (o.servicio) {
         var s = o.servicio.toLowerCase();
@@ -730,10 +739,10 @@
     if (!pop.open) pop.showModal();
     return true;
   }
-  $$('a[data-al-form], a[data-plan], a[data-servicio], a.btn[href^="contacto.html"], a.mega__promo[href^="contacto.html"]').forEach(function (a) {
+  $$('a[data-al-form], a[data-plan], a[data-servicio], a.btn[href^="contacto.html"], a.mega__promo[href^="contacto.html"], a.btn[href^="/contacto/"], a.mega__promo[href^="/contacto/"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      if (pedirPlan({ plan: a.getAttribute('data-plan'), servicio: a.getAttribute('data-servicio') || a.getAttribute('data-servicio-auto') })) e.preventDefault();
+      if (pedirPlan({ plan: a.getAttribute('data-plan'), servicio: a.getAttribute('data-servicio') || a.getAttribute('data-servicio-auto'), tipo: a.getAttribute('data-tipo') })) e.preventDefault();
     });
   });
   if (pop) {
@@ -1212,5 +1221,28 @@
     copia.classList.add('is-copia');
     copia.setAttribute('aria-hidden', 'true');
     lista.appendChild(copia);
+  });
+})();
+
+/* Plantillas (bloque .tpl): el botón «Copiar» lleva al portapapeles el texto de la plantilla que tiene debajo */
+(function () {
+  Array.prototype.slice.call(document.querySelectorAll('[data-copiar]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var caja = b.closest('.tpl'), txt = caja && caja.querySelector('.tpl__txt');
+      if (!txt) return;
+      var fin = function () {
+        var s = b.querySelector('span'), antes = s ? s.textContent : '';
+        b.classList.add('is-ok');
+        if (s) s.textContent = 'Copiado';
+        setTimeout(function () { b.classList.remove('is-ok'); if (s) s.textContent = antes; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt.textContent).then(fin, function () {});
+      else {
+        var r = document.createRange(), sel = window.getSelection();
+        r.selectNodeContents(txt); sel.removeAllRanges(); sel.addRange(r);
+        try { document.execCommand('copy'); fin(); } catch (e) {}
+        sel.removeAllRanges();
+      }
+    });
   });
 })();

@@ -1,0 +1,71 @@
+﻿PLANTILLA DE NOTA DE PRENSA
+Timón Comunicación · timoncomunicacion.com
+
+CÓMO SE USA
+Rellena lo que va entre [CORCHETES]. Lo que va entre paréntesis son instrucciones: bórralas, junto con este bloque, antes de enviar.
+Extensión: una página, entre 300 y 450 palabras. El texto va pegado en el cuerpo del correo, no solo como adjunto.
+
+ANTES DE ESCRIBIR
+(Completa esta frase. Si no te sale, todavía no hay nota.)
+[QUIÉN] ha [HECHO QUÉ] en [DÓNDE] el [CUÁNDO], y eso cambia [QUÉ] para [A QUIÉN LE AFECTA].
+
+==================================================
+
+NOTA DE PRENSA
+(Solo si la información no puede publicarse antes de un momento concreto, escribe aquí: EMBARGADA HASTA EL [DÍA] A LAS [HORA]. Si no, no pongas nada.)
+
+[TITULAR: sujeto, verbo y dato. Menos de 90 caracteres, sin adjetivos y sin mayúsculas de énfasis]
+(Forma que funciona: «[Empresa] abre una línea semanal de grupaje entre [origen] y [destino]».)
+
+[Subtítulo, opcional: un segundo dato que el titular no da. Una línea]
+
+[Ciudad], [día] de [mes] de [año]. [ENTRADILLA: de 40 a 60 palabras con qué ha pasado, quién lo hace, cuándo, dónde y por qué importa. Quien solo lea este párrafo tiene que poder contar la noticia.]
+
+[SEGUNDO PÁRRAFO: el dato que da la medida del hecho. Toneladas, TEU, escalas, vehículos, metros cuadrados, empleos, inversión o plazo, siempre con su unidad y su periodo.]
+(Una cifra comprobable vale más que tres adjetivos. Si no puedes dar la cifra, da la comparación: «el doble que el año anterior», «la primera en el puerto».)
+
+«[DECLARACIÓN: una o dos frases que aporten lo que los datos no dicen: por qué se ha hecho, qué se espera, a quién se agradece]», explica [Nombre y apellidos], [cargo] de [Empresa].
+(Tiene que sonar a una persona hablando. Si la frase la podría firmar cualquier empresa, cámbiala.)
+
+[CONTEXTO: qué había antes, cómo encaja en la actividad de la empresa o en lo que está pasando en el puerto o en el sector, y qué viene después.]
+
+[DATOS PRÁCTICOS, si los hay: fecha de inicio, frecuencia, horarios, a quién dirigirse para contratar o ampliar información.]
+
+Sobre [Empresa]
+[Tres líneas que se repiten igual en todas las notas: a qué se dedica, desde qué año, dónde opera y un dato de tamaño (plantilla, flota, delegaciones, tráfico anual).]
+(Sin «líder» ni «referente» si no hay un dato que lo sostenga.)
+
+Contacto para medios
+[Nombre y apellidos], [cargo]
+[Teléfono móvil que alguien va a coger] · [Correo electrónico]
+[Dirección de la web]
+
+Imágenes
+[Foto 1: qué se ve, quién aparece de izquierda a derecha y a quién hay que citar como autor]
+[Foto 2, o enlace a una carpeta con las fotos en alta resolución y el logotipo]
+
+==================================================
+
+EL CORREO CON EL QUE SE ENVÍA
+
+Asunto: [El titular, tal cual o algo más corto]
+(Sin «NOTA DE PRENSA» en mayúsculas y sin «urgente».)
+
+Hola, [nombre, si lo conoces]:
+Te envío una nota sobre [el hecho, en ocho o diez palabras]. [Una frase que diga por qué interesa a los lectores de ese medio en concreto.]
+Va el texto debajo y [número] fotos adjuntas. Para ampliar datos o hablar con [portavoz], estoy en el [teléfono].
+Un saludo,
+[Nombre, cargo y empresa]
+
+==================================================
+
+REPASO ANTES DE ENVIAR
+- El titular se entiende sin leer nada más.
+- La entradilla responde a qué, quién, cuándo, dónde y por qué.
+- Hay al menos una cifra con su unidad y su fecha.
+- La declaración lleva nombre, apellidos y cargo, y esa persona la ha leído.
+- Los nombres propios, los cargos y las cifras están comprobados dos veces.
+- Las siglas se explican la primera vez que aparecen.
+- Hay una foto horizontal, nítida y con pie.
+- El teléfono de contacto lo va a atender alguien hoy y mañana.
+- Cada medio la recibe en un correo propio o con los destinatarios en copia oculta.
