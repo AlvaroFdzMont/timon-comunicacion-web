@@ -1110,7 +1110,7 @@
       if (vivo) rafI = requestAnimationFrame(mover);
     };
     var pide = function () { if (!rafI) rafI = requestAnimationFrame(mover); };
-    /* Solo se deja atraer el botón más cercano al cursor, y menos de lo que mide el hueco entre botones (10 px):
+    /* Solo se deja atraer el botón más cercano al cursor, y como mucho la mitad del hueco entre botones (5 de 10 px):
        antes, con el cursor entre dos, se atraían los dos y se montaban uno sobre otro */
     var soltar = function () { ims.forEach(function (m) { m.tx = m.ty = 0; }); pide(); };
     zona.addEventListener('pointermove', function (ev) {
@@ -1121,7 +1121,7 @@
         m.tx = m.ty = 0;
         if (fx < 56 && fy < 56 && d < dMejor) { dMejor = d; mejor = { m: m, dx: dx, dy: dy }; }
       });
-      if (mejor) { mejor.m.tx = entre(mejor.dx * .12, -8, 8); mejor.m.ty = entre(mejor.dy * .32, -10, 10); }
+      if (mejor) { mejor.m.tx = entre(mejor.dx * .1, -5, 5); mejor.m.ty = entre(mejor.dy * .32, -10, 10); }
       pide();
     });
     zona.addEventListener('pointerleave', soltar);
