@@ -2484,4 +2484,8 @@ svg:has(> use[href="#i-timon"]) > use { display: none; }
   html.js:not(.sin-video) .hero:has(> .hero__vid) > .hero__bg { display: none; }
 }
 .hero__vid { filter: blur(26px); scale: 1.08; transition: none; }
-.hero__vid.is-on, .hero__vid.is-suave.is-on { filter: none; scale: 1; transition: opacity 1s ease, filter 1.7s cubic-bezier(.22, .7, .2, 1), scale 1.9s cubic-bezier(.22, .7, .2, 1); }
+.hero__vid.is-on { filter: none; scale: 1; }
+/* El enfoque de entrada lo anima el script (enfocar, en main.js); esta transición es la versión corta: sin la API de
+   animaciones o al cambiar de versión del vídeo. La máscara del diafragma solo está puesta mientras dura la entrada. */
+.hero__vid.is-css.is-on, .hero__vid.is-suave.is-on { transition: opacity 1s ease, filter 1.7s cubic-bezier(.22, .7, .2, 1), scale 1.9s cubic-bezier(.22, .7, .2, 1); }
+.hero__vid.con-iris { -webkit-mask-image: radial-gradient(circle at 62% 43%, #000 calc(var(--iris) - 30%), transparent var(--iris)); mask-image: radial-gradient(circle at 62% 43%, #000 calc(var(--iris) - 30%), transparent var(--iris)); }

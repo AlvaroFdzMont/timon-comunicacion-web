@@ -66,7 +66,7 @@
   }
 
   /* Vídeo de fondo de la portada: la portada empieza en negro; el vídeo se pide cuando la página ya ha cargado y
-     aparece desenfocado hasta quedar nítido (lo hace el CSS al ponerle .is-on). La foto solo queda de reserva.
+     aparece como una cámara que busca el foco (función enfocar). La foto solo queda de reserva.
      No se carga con «reducir movimiento» ni con ahorro de datos, y se para fuera de pantalla. */
   var vid = $('.hero__vid');
   var ahorro = navigator.connection && navigator.connection.saveData;
@@ -84,6 +84,29 @@
       return vid.getAttribute(w > 1000 && w * dpr > 1400 ? 'data-h-xl' : 'data-h');
     }
     function reproducir() { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    /* Entrada del vídeo, como una cámara que busca el foco: aparece muy desenfocado, luminoso y ampliado, casi enfoca,
+       se le va un poco el foco y lo clava mientras el plano se abre. En pantallas anchas, además, la imagen se abre
+       desde el buque como un diafragma. Va con la API de animaciones para no pisar la animación de scroll del fondo;
+       al terminar no queda ningún filtro ni máscara puestos. */
+    var iris = false;
+    try {
+      if (window.CSS && CSS.registerProperty) { CSS.registerProperty({ name: '--iris', syntax: '<percentage>', inherits: false, initialValue: '150%' }); iris = true; }
+    } catch (e) {}
+    function enfocar() {
+      if (!vid.animate) { vid.classList.add('is-css'); return; }
+      vid.animate([
+        { offset: 0, opacity: 0, filter: 'blur(48px) brightness(1.75) saturate(1.55)', scale: '1.22', easing: 'cubic-bezier(.3, 0, .25, 1)' },
+        { offset: 0.14, opacity: 1, filter: 'blur(40px) brightness(1.55) saturate(1.5)', scale: '1.19', easing: 'cubic-bezier(.45, 0, .25, 1)' },
+        { offset: 0.56, opacity: 1, filter: 'blur(3px) brightness(1.1) saturate(1.15)', scale: '1.07', easing: 'ease-in-out' },
+        { offset: 0.72, opacity: 1, filter: 'blur(13px) brightness(1.2) saturate(1.22)', scale: '1.045', easing: 'cubic-bezier(.2, .7, .2, 1)' },
+        { offset: 1, opacity: 1, filter: 'blur(0px) brightness(1) saturate(1)', scale: '1' }
+      ], { duration: 2800 });
+      if (iris && window.matchMedia && window.matchMedia('(min-width: 900px)').matches) {
+        vid.classList.add('con-iris');
+        var ab = vid.animate([{ '--iris': '0%' }, { '--iris': '150%' }], { duration: 2200, easing: 'cubic-bezier(.3, .55, .2, 1)' });
+        ab.onfinish = ab.oncancel = function () { vid.classList.remove('con-iris'); };
+      }
+    }
     function poner(src, desde) {
       actual = src;
       vid.classList.remove('is-on');
@@ -91,7 +114,11 @@
       vid.classList.toggle('is-suave', !!desde);
       vid.src = src;
       vid.addEventListener('loadedmetadata', function () { if (desde && isFinite(vid.duration)) vid.currentTime = desde % vid.duration; }, { once: true });
-      var ver = function () { vid.classList.add('is-on'); };
+      var ver = function () {
+        if (vid.classList.contains('is-on')) return;
+        vid.classList.add('is-on');
+        if (!desde) enfocar();   /* al cambiar de versión a mitad de vídeo basta el enfoque corto del CSS */
+      };
       vid.addEventListener('playing', ver, { once: true });
       if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(ver);
       reproducir();
