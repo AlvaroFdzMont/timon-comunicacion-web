@@ -749,7 +749,7 @@
   if (!ruta || !window.requestAnimationFrame || !window.matchMedia) return;
   var $$ = function (s) { return Array.prototype.slice.call(ruta.querySelectorAll(s)); };
   var paradas = $$('.met__p'), puntos = $$('.met__pt'), trazos = $$('.met__tz');
-  var timon = ruta.querySelector('.met__timon'), rueda = timon && timon.querySelector('svg');
+  var timon = ruta.querySelector('.met__timon'), rueda = timon && timon.querySelector('.met__casco');
   if (paradas.length < 2 || puntos.length !== paradas.length || trazos.length !== paradas.length - 1 || !rueda) return;
 
   var ENTRA = 0.86, LLEGA = 0.52;   /* ruta horizontal: arranca con la línea al 86 % del alto de la ventana y llega al final al 52 % */
@@ -758,7 +758,7 @@
   var VIAJE = 1000;                  /* ms: lo mínimo que tarda en recorrer la ruta entera (tope de velocidad) */
   var FRENO = 0.75;                  /* 0–1: cuánto frena al llegar a cada parada */
   var TOCA = 12;                     /* px: a esa distancia de una parada el timón ya la toca y la enciende */
-  var GIRO = 135;                    /* grados que gira el timón entre parada y parada */
+  var rumbo = 1, mAntes = null;     /* hacia dónde mira el barco (1 = avanza) y dónde estaba en el fotograma anterior */
 
   var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var viva = false, vert = false, pos = [], largo = 0, enc = [], fin = null;
@@ -822,8 +822,9 @@
       if (i < n - 1) trazos[i].style.transform = (vert ? 'scaleY(' : 'scaleX(') + parte(x, i).toFixed(4) + ')';
     }
     timon.style.transform = 'translate3d(' + (vert ? '0,' + m.toFixed(2) + 'px' : m.toFixed(2) + 'px,0') + ',0)';
-    i = tramo(m + largo);
-    rueda.style.transform = 'rotate(' + ((i + parte(m + largo, i) - (n - 1)) * GIRO).toFixed(1) + 'deg)';
+    /* El barco mira hacia donde va: si retrocede (scroll hacia arriba, o va a la parada que señala el cursor), vira */
+    i = mAntes === null ? 0 : m - mAntes; mAntes = m;
+    if (Math.abs(i) > 0.4 && (i < 0 ? -1 : 1) !== rumbo) { rumbo = i < 0 ? -1 : 1; timon.classList.toggle('is-popa', rumbo < 0); }
     on = largo - x < 0.5;
     if (on !== fin) { fin = on; ruta.classList.toggle('is-fin', on); }
   }
@@ -861,7 +862,7 @@
     ruta.classList.remove('met--viva', 'is-fin');
     paradas.forEach(function (p) { p.classList.remove('is-on'); });
     trazos.forEach(function (tz) { tz.style.transform = ''; });
-    timon.style.transform = rueda.style.transform = '';
+    timon.style.transform = ''; timon.classList.remove('is-popa'); rumbo = 1; mAntes = null;
   }
   function modo() { if (mq.matches) apagar(); else encender(); }
 
