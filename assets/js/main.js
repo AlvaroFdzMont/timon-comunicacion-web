@@ -772,7 +772,6 @@
   var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var viva = false, vert = false, pos = [], largo = 0, enc = [], fin = null;
   var x = 0, obj = 0;               /* hasta dónde está trazada la ruta y hasta dónde toca (px desde la primera parada) */
-  var dx = 0, sitio = -1, tSitio;   /* desvío del timón hacia la parada que señala el cursor */
   var cerca = !('IntersectionObserver' in window), listo = false, sucio = true, pend = false, tAntes = 0;
 
   /* Dónde cae cada parada a lo largo de la ruta y si la ruta va en vertical */
@@ -788,7 +787,7 @@
   function remedir() {
     var antes = largo || 1;
     medir();
-    x *= largo / antes; dx *= largo / antes;
+    x *= largo / antes;
   }
 
   /* Tramo en el que cae un punto de la ruta y cuánto lleva recorrido de él (0–1) */
@@ -829,44 +828,38 @@
   }
 
   function pintar() {
-    var n = paradas.length, m = x + dx - largo, i, on;
+    var n = paradas.length, m = x - largo, i, on;
     for (i = 0; i < n; i++) {
       on = listo && x >= pos[i] - TOCA;   /* la primera también se enciende: en cuanto se ve el bloque */
       if (on !== enc[i]) { enc[i] = on; paradas[i].classList.toggle('is-on', on); }
       if (i < n - 1) trazos[i].style.transform = (vert ? 'scaleY(' : 'scaleX(') + parte(x, i).toFixed(4) + ')';
     }
     timon.style.transform = 'translate3d(' + (vert ? '0,' + m.toFixed(2) + 'px' : m.toFixed(2) + 'px,0') + ',0)';
-    /* El barco mira hacia donde va: si retrocede (scroll hacia arriba, o va a la parada que señala el cursor), vira */
+    /* El barco mira hacia donde va: si retrocede (scroll hacia arriba), vira */
     i = mAntes === null ? 0 : m - mAntes; mAntes = m;
     if (Math.abs(i) > 0.4 && (i < 0 ? -1 : 1) !== rumbo) { rumbo = i < 0 ? -1 : 1; timon.classList.toggle('is-popa', rumbo < 0); ruta.classList.toggle('is-sube', rumbo < 0); }
     on = largo - x < 0.5;
     if (on !== fin) { fin = on; ruta.classList.toggle('is-fin', on); }
   }
 
-  /* Un fotograma: la ruta se acerca a su objetivo y, si el cursor señala una parada ya recorrida, el timón va hacia ella */
+  /* Un fotograma: la ruta se acerca a su objetivo. Al barco solo lo mueve el scroll: pasar el cursor por una parada no lo desplaza */
   function frame(t) {
     pend = false;
     if (!viva) return;
-    var dt = tAntes ? Math.min(64, t - tAntes) : 16, dObj;
+    var dt = tAntes ? Math.min(64, t - tAntes) : 16;
     if (sucio) remedir();
     obj = objetivo();
     x = cerca && !vert ? hacia(x, obj, dt, VIAJE) : obj;   /* fuera de pantalla no hay nada que animar */
-    dObj = sitio > -1 && largo - x < 0.5 ? pos[sitio] - x : 0;
-    dx = cerca ? hacia(dx, dObj, dt, VIAJE * 0.7) : dObj;
     pintar();
-    if (x !== obj || dx !== dObj) { tAntes = t; pedir(); } else tAntes = 0;
+    if (x !== obj) { tAntes = t; pedir(); } else tAntes = 0;
   }
   function pedir() { if (viva && !pend) { pend = true; requestAnimationFrame(frame); } }
   function alScroll() { if (cerca) pedir(); }
   function alCambiar() { sucio = true; pedir(); }
-  function senalar(i) {
-    clearTimeout(tSitio);
-    tSitio = setTimeout(function () { sitio = i; pedir(); }, i > -1 ? 140 : 0);
-  }
 
   function encender() {
     if (viva) return;
-    viva = true; x = dx = 0; enc = []; fin = null; tAntes = 0;
+    viva = true; x = 0; enc = []; fin = null; tAntes = 0;
     ruta.classList.add('met--viva');
     medir(); pintar(); pedir();
   }
@@ -901,11 +894,6 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { cerca = es[es.length - 1].isIntersecting; pedir(); }, { rootMargin: '30% 0px' }).observe(ruta);
   }
-  /* Con ratón: el timón se acerca a la parada por la que pasa el cursor y vuelve a su sitio al salir */
-  paradas.forEach(function (p, i) {
-    p.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') senalar(i); });
-  });
-  ruta.addEventListener('pointerleave', function () { senalar(-1); });
   if (mq.addEventListener) mq.addEventListener('change', modo); else if (mq.addListener) mq.addListener(modo);
   modo();
 })();
