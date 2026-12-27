@@ -19,8 +19,8 @@
 <link rel="icon" href="assets/img/icono.png">
 <link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-inicio-1920.webp" imagesrcset="assets/img/hero-inicio-1280.webp 1280w, assets/img/hero-inicio-1920.webp 1920w" imagesizes="100vw" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228j">
-<link rel="stylesheet" href="assets/css/servicios.min.css?v=261228j">
+<link rel="stylesheet" href="assets/css/estilo.min.css?v=261228l">
+<link rel="stylesheet" href="assets/css/servicios.min.css?v=261228l">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -228,10 +228,11 @@
             <a class="btn btn--glass" href="que-hacemos.html">Ver servicios</a>
           </div>
         </div>
+        <!-- Cifras de la portada: dos datos de confianza arriba y, debajo, el precio de partida como acceso a los planes -->
         <ul class="hero__proof">
-          <li><b data-cuenta="20" data-pre="+">+20</b><span>empresas del sector logístico y portuario</span></li>
-          <li><b data-cuenta="10" data-pre="+">+10</b><span>años gestionando comunicación externa e interna</span></li>
-          <li><b><small>Desde</small><span data-cuenta="550">550</span> €</b><span>al mes, con un plan a medida</span></li>
+          <li class="hp__n"><svg class="ic hp__ic" aria-hidden="true"><use href="#i-buque"/></svg><b data-cuenta="20" data-pre="+">+20</b><span>empresas del sector logístico y portuario</span></li>
+          <li class="hp__n"><svg class="ic hp__ic" aria-hidden="true"><use href="#i-grafica"/></svg><b data-cuenta="10" data-pre="+">+10</b><span>años gestionando comunicación externa e interna</span></li>
+          <li class="hp__p"><a href="#precios"><span class="hp__pk">Plan a medida desde</span><b><span data-cuenta="550">550</span>&nbsp;€<small>/ mes + IVA</small></b><i class="hp__go" aria-hidden="true"><svg class="ic"><use href="#i-flecha"/></svg></i><span class="hp__sr">Ver los planes</span></a></li>
         </ul>
       </div>
 
@@ -260,7 +261,7 @@
       </div>
       <div class="facts">
         <article class="fact fact--txt rv" data-anim>
-          <svg class="fact__wm" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-timon"/></svg>
+          <span class="fact__wm" aria-hidden="true"></span>
           <p class="fact__top">Timón Comunicación</p>
           <p class="fact__big">Una buena estrategia de comunicación no solo informa, también <em>protege tu reputación</em>, <em>refuerza tu imagen</em> y <em>te diferencia</em> en un entorno competitivo.</p>
           <p class="txt">Llevamos más de una década ayudando a las empresas a crear y difundir mensajes:</p>
@@ -560,8 +561,8 @@
                 <div class="pq__panel">
                   <p class="pq__pt"><svg class="ic" aria-hidden="true"><use href="#i-euro"/></svg>Planes</p>
                   <ul class="pq__plans">
-                    <li><b class="pq__pn">Prueba 1 mes</b> <p class="pq__price"><small>Desde</small> <b>625 €</b> <small>/ mes</small></p></li>
-                    <li><b class="pq__pn">Plan 1 año</b> <p class="pq__price"><small>Desde</small> <b>550 €</b> <small>/ mes</small></p></li>
+                    <li><b class="pq__pn">Prueba 1 mes</b> <p class="pq__price"><small>Desde</small> <b>625 €</b> <small>/ mes + IVA</small></p></li>
+                    <li><b class="pq__pn">Plan 1 año</b> <p class="pq__price"><small>Desde</small> <b>550 €</b> <small>/ mes + IVA</small></p></li>
                   </ul>
                 </div>
               </div>
@@ -586,20 +587,22 @@
         <article class="plan rv">
           <div class="plan__top"><h3 class="h3">Prueba 1 mes</h3><span class="plan__badge">Sin compromiso</span></div>
           <p class="txt">Ideal si quieres comprobar el impacto de una comunicación profesional.</p>
-          <p class="plan__price"><small>Desde</small><b><span data-cuenta="625">625</span>&nbsp;€</b><small>/ mes</small></p>
+          <p class="plan__price"><small>Desde</small><b><span data-cuenta="625">625</span>&nbsp;€</b><small>/ mes + IVA</small></p>
           <ul class="plan__ticks">
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Plan diseñado a medida</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Decides al terminar el mes si continúas</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Un solo mes, sin permanencia</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Decides al terminar si continúas</li>
           </ul>
           <a class="btn btn--full" href="contacto.html?plan=1-mes" data-plan="Prueba 1 mes">Quiero probar un mes <span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
         </article>
         <article class="plan plan--dark rv" style="--d:.08s">
           <div class="plan__top"><h3 class="h3">Plan 1 año</h3><span class="plan__badge">Mejor precio al mes</span></div>
           <p class="txt">Ideal si quieres apostar por una estrategia sólida y coherente.</p>
-          <p class="plan__price"><small>Desde</small><b><span data-cuenta="550">550</span>&nbsp;€</b><small>/ mes</small></p>
+          <p class="plan__price"><small>Desde</small><b><span data-cuenta="550">550</span>&nbsp;€</b><small>/ mes + IVA</small></p>
           <ul class="plan__ticks">
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Plan diseñado a medida</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><b>75&nbsp;€ menos al mes</b> que la prueba</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pago mes a mes, con permanencia de un año</li>
           </ul>
           <a class="btn btn--cta btn--full" href="contacto.html?plan=1-ano" data-plan="Plan 1 año">Quiero el plan anual <span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
         </article>
@@ -766,8 +769,8 @@
           <a href="tel:+34615872349"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>615 87 23 49</a>
           <a href="https://wa.me/34615872349" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
         </div>
-        <!-- RELLENO: horario de atencion real de Timon (dias y horas). Hasta tenerlo, la linea no se muestra -->
-        <p class="pop__hor" hidden></p>
+        <!-- Horario de atencion: dato de ejemplo dado por el cliente el 28/12/2026, sujeto a cambios -->
+        <p class="pop__hor"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lunes a viernes, de 10:00 a 18:00</p>
       </div>
     </aside>
     <div class="pop__main">
@@ -870,7 +873,7 @@
   <a class="mbar__b mbar__b--cta" href="contacto.html" data-al-form><span>Pide tu plan</span><span class="btn__ic"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
 </nav>
 <!-- /pie -->
-<script src="assets/js/main.js?v=261228j" defer></script>
-<script src="assets/js/servicios.pack.js?v=261228j" defer></script>
+<script src="assets/js/main.js?v=261228l" defer></script>
+<script src="assets/js/servicios.pack.js?v=261228l" defer></script>
 </body>
 </html>

@@ -65,7 +65,8 @@
     if (mmPag) mmPag.addEventListener('click', function () { menu(false); });
   }
 
-  /* Vídeo de fondo de la portada: se pide cuando la página ya ha cargado y aparece con un fundido sobre la foto.
+  /* Vídeo de fondo de la portada: se pide cuando la página ya ha cargado y sustituye a la foto de golpe, sin fundido:
+     la foto es su primer fotograma, así que solo se nota que la imagen echa a andar.
      No se carga con «reducir movimiento» ni con ahorro de datos, y se para fuera de pantalla. */
   var vid = $('.hero__vid');
   var ahorro = navigator.connection && navigator.connection.saveData;
@@ -85,9 +86,13 @@
     function poner(src, desde) {
       actual = src;
       vid.classList.remove('is-on');
+      /* Solo al cambiar de versión a mitad de vídeo (giro del móvil) entra con un fundido corto */
+      vid.classList.toggle('is-suave', !!desde);
       vid.src = src;
       vid.addEventListener('loadedmetadata', function () { if (desde && isFinite(vid.duration)) vid.currentTime = desde % vid.duration; }, { once: true });
-      vid.addEventListener('playing', function () { vid.classList.add('is-on'); }, { once: true });
+      var ver = function () { vid.classList.add('is-on'); };
+      vid.addEventListener('playing', ver, { once: true });
+      if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(ver);
       reproducir();
     }
     function arrancar() {
