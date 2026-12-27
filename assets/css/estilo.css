@@ -2512,3 +2512,10 @@ svg:has(> use[href="#i-timon"]) > use { display: none; }
 @media (max-width: 339px) { .mm__fin { grid-template-columns: auto; } }
 /* El botón del menú (y la zona de la página que lo cierra) no dejan el destello azul del navegador al tocarlos */
 .burger, .mm__pag, .nav .logo { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Sin «modo oscuro» automático del navegador (28/12/2026) ----------
+   Algunos navegadores de móvil, con el teléfono en modo oscuro, recolorean por su cuenta las webs que no dicen nada:
+   oscurecen los fondos claros y aquí se comían el botón del menú, el de «Ver servicios» y apagaban el azul.
+   La web ya trae sus propios colores: se declara así (aquí y en la etiqueta meta color-scheme de cada página)
+   para que la dejen tal cual. La primera declaración es la reserva para navegadores que no entienden «only». */
+:root { color-scheme: light; color-scheme: only light; }
